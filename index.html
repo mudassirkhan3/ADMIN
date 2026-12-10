@@ -1,1472 +1,1489 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Unit IV: Communication & Therapeutic Play | Pediatric Health Nursing I</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg-abyss: #040e1d;
-    --bg-surface: rgba(8, 22, 45, 0.99);
-    --psych-teal: #0d9488;
-    --psych-mint: #2dd4bf;
-    --psych-sky: #38bdf8;
-    --psych-lavender: #a78bfa;
-    --psych-warmth: #fbbf24;
-    --psych-coral: #fb7185;
-    --text-white: #ffffff;
-    --text-soft: #f8fafc;
-    --text-muted: #cbd5e1;
-    --border-glow: rgba(45, 212, 191, 0.5);
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background: radial-gradient(circle at 75% 15%, #0d3258, #040e1d 85%);
-    color: var(--text-white);
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    touch-action: pan-y;
-  }
-
-  /* Password Gate Overlay */
-  #passwordGate {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: radial-gradient(circle at center, #0e2a4d, #040914 90%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .gate-card {
-    background: rgba(11, 29, 62, 0.98);
-    border: 2px solid var(--psych-mint);
-    border-radius: 22px;
-    padding: 36px 42px;
-    max-width: 440px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 25px 60px rgba(0,0,0,0.85);
-    animation: gatePop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  @keyframes gatePop {
-    from { opacity: 0; transform: scale(0.92); }
-    to { opacity: 1; transform: scale(1); }
-  }
-  .gate-input {
-    width: 100%;
-    padding: 14px 18px;
-    margin: 16px 0;
-    border-radius: 12px;
-    border: 1.5px solid rgba(255,255,255,0.25);
-    background: rgba(255,255,255,0.08);
-    color: var(--text-white);
-    font-size: 1.15rem;
-    font-family: inherit;
-    text-align: center;
-    font-weight: 700;
-  }
-  .gate-input:focus { outline: none; border-color: var(--psych-mint); }
-  .gate-error { color: var(--psych-coral); font-size: 0.94rem; font-weight: 700; margin-top: 8px; display: none; }
-
-  /* Ambient Orbs */
-  .ambient-layer {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-  }
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(140px);
-    opacity: 0.28;
-    animation: orbPulse 9s ease-in-out infinite alternate;
-  }
-  .orb-1 { width: 600px; height: 600px; background: var(--psych-teal); top: -150px; left: -140px; }
-  .orb-2 { width: 520px; height: 520px; background: var(--psych-sky); bottom: -140px; right: -120px; animation-delay: 3s; }
-  @keyframes orbPulse {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.15) translate(15px, -15px); }
-  }
-
-  /* Header */
-  header {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: 64px;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 26px;
-    background: rgba(4, 14, 29, 0.98);
-    backdrop-filter: blur(16px);
-    border-bottom: 2px solid var(--border-glow);
-  }
-  .header-left { display: flex; align-items: center; gap: 14px; }
-  .header-logo { height: 42px; width: auto; object-fit: contain; background: #fff; padding: 3px; border-radius: 8px; }
-  .header-title { font-weight: 800; font-size: 1.08rem; color: var(--psych-mint); letter-spacing: 0.4px; }
-  .header-badge { background: rgba(45, 212, 191, 0.22); border: 1.5px solid var(--psych-mint); color: #99f6e4; padding: 5px 14px; border-radius: 20px; font-size: 0.88rem; font-weight: 800; }
-  
-  .progress-track { flex: 1; max-width: 380px; margin: 0 24px; height: 10px; background: rgba(255,255,255,0.15); border-radius: 10px; overflow: hidden; }
-  .progress-fill { height: 100%; width: 5.55%; background: linear-gradient(90deg, var(--psych-mint), var(--psych-sky), var(--psych-warmth)); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-
-  .header-right { display: flex; align-items: center; gap: 14px; }
-  .slide-counter { font-weight: 800; font-size: 1.12rem; color: var(--text-white); min-width: 75px; text-align: right; }
-  .hdr-btn { background: rgba(255,255,255,0.12); border: 1.5px solid var(--border-glow); color: var(--text-white); padding: 8px 16px; border-radius: 10px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; font-family: inherit; }
-  .hdr-btn:hover { background: rgba(45, 212, 191, 0.3); border-color: var(--psych-mint); }
-
-  /* Deck & Directional Slide Transitions */
-  .deck {
-    position: fixed;
-    top: 64px;
-    bottom: 76px;
-    left: 0; right: 0;
-    z-index: 10;
-    max-width: 1480px;
-    margin: 0 auto;
-    padding: 18px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .slide {
-    display: none;
-    width: 100%;
-    height: 100%;
-    background: var(--bg-surface);
-    border: 2px solid var(--border-glow);
-    border-radius: 24px;
-    padding: 32px 48px;
-    box-shadow: 0 40px 90px rgba(0,0,0,0.8);
-    overflow-y: auto;
-    position: relative;
-  }
-  .slide.active {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .slide.anim-next {
-    animation: slideInNext 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  .slide.anim-prev {
-    animation: slideInPrev 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  @keyframes slideInNext {
-    from { opacity: 0; transform: translateX(36px) scale(0.985); }
-    to { opacity: 1; transform: translateX(0) scale(1); }
-  }
-  @keyframes slideInPrev {
-    from { opacity: 0; transform: translateX(-36px) scale(0.985); }
-    to { opacity: 1; transform: translateX(0) scale(1); }
-  }
-
-  /* Auditorium Typography — Enhanced for Projectors */
-  .pill-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-  .pill { padding: 6px 18px; border-radius: 30px; font-size: 0.95rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.1px; background: rgba(56, 189, 248, 0.22); color: var(--psych-sky); border: 1.5px solid rgba(56, 189, 248, 0.55); }
-  .pill.mint { background: rgba(45, 212, 191, 0.25); color: var(--psych-mint); border-color: rgba(45, 212, 191, 0.6); }
-  .pill.warm { background: rgba(251, 191, 36, 0.25); color: var(--psych-warmth); border-color: rgba(251, 191, 36, 0.6); }
-  .pill.coral { background: rgba(251, 113, 133, 0.28); color: #fda4af; border-color: rgba(251, 113, 133, 0.6); }
-
-  h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.4rem;
-    line-height: 1.15;
-    margin-bottom: 14px;
-    background: linear-gradient(135deg, #ffffff 20%, #5eead4 65%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  h2 { font-size: 2.25rem; font-weight: 800; color: var(--text-white); margin-bottom: 14px; line-height: 1.25; }
-  p.lead { font-size: 1.26rem; color: var(--text-soft); line-height: 1.55; margin-bottom: 16px; }
-
-  /* Responsive Grids & Cards Optimized for Back-Row Visibility */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .grid-2-weighted { display: grid; grid-template-columns: 1.24fr 0.76fr; gap: 26px; align-items: center; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-
-  .card {
-    background: rgba(255, 255, 255, 0.075);
-    border: 1.5px solid rgba(255, 255, 255, 0.2);
-    border-radius: 18px;
-    padding: 18px 22px;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: var(--psych-mint);
-    box-shadow: 0 16px 36px rgba(13, 148, 136, 0.28);
-  }
-  .card h3 { font-size: 1.32rem; font-weight: 800; color: var(--psych-mint); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
-  .card p, .card li { font-size: 1.12rem; line-height: 1.52; color: var(--text-soft); }
-
-  ul.bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  ul.bullet-list li { position: relative; padding-left: 26px; font-size: 1.12rem; line-height: 1.5; }
-  ul.bullet-list li::before { content: "✦"; position: absolute; left: 0; color: var(--psych-mint); font-weight: 800; font-size: 1.1rem; }
-
-  /* Title Layout */
-  .title-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center; }
-  .institute-header-box { display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,0.09); border: 2px solid rgba(45, 212, 191, 0.5); padding: 16px 20px; border-radius: 18px; margin-bottom: 16px; }
-  .logo-frame { width: 80px; height: 80px; background: #fff; border-radius: 14px; padding: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 8px 22px rgba(0,0,0,0.4); }
-  .logo-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-  .team-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
-  .team-chip { background: rgba(255,255,255,0.09); border: 1.5px solid rgba(255,255,255,0.25); padding: 7px 15px; border-radius: 11px; font-size: 1.02rem; font-weight: 700; color: var(--text-white); }
-  .team-chip.leader { background: linear-gradient(135deg, rgba(13, 148, 136, 0.4), rgba(56, 189, 248, 0.35)); border: 2px solid var(--psych-warmth); color: #fef08a; }
-
-  /* Objectives */
-  .obj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .obj-item { display: flex; align-items: flex-start; gap: 16px; background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 15px 18px; }
-  .obj-num { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--psych-mint), var(--psych-sky)); color: var(--bg-abyss); font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .obj-item p { font-size: 1.12rem; line-height: 1.48; }
-
-  /* Interactive Hook & Buttons */
-  .hook-option { width: 100%; text-align: left; padding: 16px 20px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: var(--text-white); font-size: 1.1rem; font-weight: 700; font-family: inherit; cursor: pointer; margin-bottom: 12px; transition: all 0.25s ease; display: flex; align-items: center; gap: 14px; }
-  .hook-option:hover { background: rgba(56, 189, 248, 0.25); border-color: var(--psych-sky); transform: translateX(5px); }
-  .hook-option.wrong { background: rgba(251, 113, 133, 0.28); border-color: var(--psych-coral); }
-  .hook-option.correct { background: rgba(45, 212, 191, 0.3); border-color: var(--psych-mint); box-shadow: 0 0 20px rgba(45, 212, 191, 0.35); }
-
-  .stress-meter-wrap { margin: 12px 0; background: rgba(0,0,0,0.45); border-radius: 14px; padding: 12px 16px; border: 1.5px solid rgba(255,255,255,0.2); }
-  .stress-bar-bg { height: 16px; background: rgba(255,255,255,0.14); border-radius: 9px; overflow: hidden; margin-top: 8px; }
-  .stress-bar-fill { height: 100%; width: 88%; background: linear-gradient(90deg, #f43f5e, #fb7185); transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.7s ease; }
-
-  .reveal-panel { display: none; margin-top: 12px; padding: 16px 20px; border-radius: 16px; background: rgba(45, 212, 191, 0.18); border: 2px solid var(--psych-mint); font-size: 1.05rem; line-height: 1.52; }
-  .reveal-panel.show { display: block; animation: cardFadeIn 0.35s ease; }
-  @keyframes cardFadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .primary-action-btn { background: linear-gradient(135deg, var(--psych-mint), var(--psych-sky)); color: var(--bg-abyss); border: none; padding: 14px 24px; border-radius: 12px; font-weight: 800; font-size: 1.12rem; cursor: pointer; font-family: inherit; transition: transform 0.2s ease; }
-  .primary-action-btn:hover { transform: scale(1.03); }
-
-  /* Age Timeline */
-  .age-box { background: rgba(255,255,255,0.07); border: 1.5px solid rgba(255,255,255,0.18); border-top: 6px solid var(--psych-sky); border-radius: 16px; padding: 15px 18px; }
-  .age-box h4 { font-size: 1.16rem; color: var(--psych-warmth); margin-bottom: 8px; font-weight: 800; }
-  .age-box ul { padding-left: 18px; font-size: 1.02rem; line-height: 1.45; color: var(--text-soft); }
-  .age-box .ex { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.25); font-size: 0.94rem; color: #7dd3fc; font-weight: 700; }
-
-  /* Workflow */
-  .workflow-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 16px; }
-  .wf-node { background: linear-gradient(145deg, rgba(13, 148, 136, 0.35), rgba(56, 189, 248, 0.25)); border: 2px solid var(--psych-mint); border-radius: 14px; padding: 13px 10px; text-align: center; font-weight: 800; font-size: 1.02rem; animation: pulseNode 4s infinite ease-in-out; }
-  .wf-node:nth-child(2) { animation-delay: 0.8s; }
-  .wf-node:nth-child(3) { animation-delay: 1.6s; }
-  .wf-node:nth-child(4) { animation-delay: 2.4s; }
-  .wf-node:nth-child(5) { animation-delay: 3.2s; }
-  @keyframes pulseNode {
-    0%, 100% { transform: translateY(0); border-color: var(--psych-mint); }
-    50% { transform: translateY(-5px); border-color: var(--psych-warmth); }
-  }
-
-  /* Slide 16 Simulation Styles */
-  .sim-container { background: rgba(7, 25, 52, 0.96); border: 2px solid var(--psych-mint); border-radius: 20px; padding: 24px; text-align: center; }
-  .sim-options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
-  .sim-opt-card { background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 16px 14px; color: #fff; font-weight: 700; font-size: 1.02rem; cursor: pointer; text-align: left; font-family: inherit; transition: all 0.25s ease; }
-  .sim-opt-card:hover { border-color: var(--psych-mint); background: rgba(45, 212, 191, 0.22); transform: translateY(-3px); }
-  .sim-opt-card.correct-reveal { border-color: var(--psych-mint); background: rgba(45, 212, 191, 0.4); box-shadow: 0 0 24px rgba(45, 212, 191, 0.45); }
-  .sim-opt-card.wrong-reveal { opacity: 0.4; }
-
-  /* Slide 17 Comfort Journey */
-  .journey-stage { background: linear-gradient(145deg, rgba(7, 25, 52, 0.98), rgba(13, 52, 78, 0.98)); border: 2px solid var(--psych-mint); border-radius: 22px; padding: 26px 30px; text-align: center; }
-  .journey-steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 20px; }
-  .j-step-btn { padding: 16px 12px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.07); color: var(--text-white); font-weight: 800; font-size: 1.04rem; cursor: pointer; font-family: inherit; transition: all 0.3s ease; }
-  .j-step-btn.active-step { border-color: var(--psych-warmth); background: linear-gradient(135deg, rgba(45, 212, 191, 0.45), rgba(56, 189, 248, 0.4)); transform: translateY(-4px); box-shadow: 0 12px 28px rgba(45, 212, 191, 0.4); }
-
-  /* Finale Animations */
-  .finale-anim { animation: floatSlow 3.2s ease-in-out infinite; }
-  @keyframes floatSlow {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-8px) scale(1.03); }
-  }
-  .heartbeat-icon { display: inline-block; animation: heartPulse 1.4s ease-in-out infinite; }
-  @keyframes heartPulse {
-    0%, 100% { transform: scale(1); }
-    25% { transform: scale(1.22); }
-    50% { transform: scale(1); }
-    75% { transform: scale(1.15); }
-  }
-  .glow-quote { animation: quoteGlow 4s ease-in-out infinite alternate; }
-  @keyframes quoteGlow {
-    0% { box-shadow: 0 0 16px rgba(45, 212, 191, 0.25); }
-    100% { box-shadow: 0 0 35px rgba(251, 191, 36, 0.48); }
-  }
-
-  /* Footer Controls & Highlighted Next Slide Button */
-  footer.nav-footer {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    height: 76px;
-    z-index: 60;
-    padding: 0 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(4, 14, 29, 0.99);
-    backdrop-filter: blur(16px);
-    border-top: 2px solid var(--border-glow);
-  }
-  .nav-group { display: flex; gap: 12px; align-items: center; }
-  .nav-btn {
-    background: rgba(255,255,255,0.15);
-    border: 1.5px solid rgba(255,255,255,0.3);
-    color: var(--text-white);
-    padding: 12px 20px;
-    border-radius: 12px;
-    font-weight: 800;
-    font-size: 1rem;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.25s ease;
-    white-space: nowrap;
-  }
-  .nav-btn:hover:not(:disabled) {
-    background: rgba(45, 212, 191, 0.32);
-    border-color: var(--psych-mint);
-  }
-  .nav-btn.next-highlight {
-    background: linear-gradient(135deg, #2dd4bf, #38bdf8, #fbbf24);
-    background-size: 200% 200%;
-    color: #041022;
-    border: 2px solid #ffffff;
-    padding: 13px 26px;
-    font-size: 1.08rem;
-    font-weight: 900;
-    box-shadow: 0 0 25px rgba(45, 212, 191, 0.7), 0 4px 16px rgba(0, 0, 0, 0.5);
-    animation: nextPulse 2.4s ease-in-out infinite;
-  }
-  .nav-btn.next-highlight:hover:not(:disabled) {
-    transform: translateY(-2px) scale(1.04);
-    box-shadow: 0 0 35px rgba(251, 191, 36, 0.9);
-  }
-  @keyframes nextPulse {
-    0%, 100% { box-shadow: 0 0 18px rgba(45, 212, 191, 0.6); }
-    50% { box-shadow: 0 0 32px rgba(56, 189, 248, 0.95); }
-  }
-  .nav-btn:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-    animation: none;
-    box-shadow: none;
-  }
-
-  /* Overview Modal */
-  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(4, 12, 28, 0.92); backdrop-filter: blur(8px); z-index: 200; align-items: center; justify-content: center; padding: 24px; }
-  .modal-overlay.open { display: flex; }
-  .modal-box { background: #0b1f44; border: 2px solid var(--psych-mint); border-radius: 20px; max-width: 960px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 28px 34px; box-shadow: 0 25px 60px rgba(0,0,0,0.85); }
-  .overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
-  .ov-item { background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.22); padding: 14px; border-radius: 14px; cursor: pointer; text-align: left; color: var(--text-white); font-family: inherit; }
-  .ov-item:hover, .ov-item.current { border-color: var(--psych-mint); background: rgba(45, 212, 191, 0.25); }
-
-  /* Mobile Adjustments */
-  @media (max-width: 920px) {
-    .deck { padding: 8px 10px; bottom: 78px; }
-    .slide { padding: 16px 14px; }
-    .slide.active { justify-content: flex-start; }
-    .title-layout, .grid-2, .grid-2-weighted, .grid-3, .grid-4, .grid-5, .obj-grid, .workflow-steps, .journey-steps-row, .sim-options-grid, .overview-grid {
-      grid-template-columns: 1fr;
-    }
-    h1 { font-size: 2.1rem; }
-    h2 { font-size: 1.45rem; }
-    p.lead { font-size: 1.02rem; }
-    .progress-track, .header-title, .desktop-only { display: none; }
-    .nav-btn { padding: 10px 14px; font-size: 0.9rem; }
-    .nav-btn.next-highlight { padding: 11px 20px; font-size: 0.98rem; }
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Study Hub by Mudassir Khan | UHS BSN Semester 3 Pharmacology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#0f4c5c',
+                            dark: '#09323d',
+                            light: '#196c82',
+                            gold: '#d97706',
+                            goldLight: '#fef3c7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* Custom scrollbar for filter tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            body {
+                background-color: #ffffff;
+            }
+            .mcq-card {
+                break-inside: avoid;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                margin-bottom: 1rem !important;
+            }
+        }
+    </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-<!-- Password Gate Modal -->
-<div id="passwordGate">
-  <div class="gate-card">
-    <div style="font-size: 3rem; margin-bottom: 10px;">🔒🩺</div>
-    <h2 style="font-size: 1.6rem; margin-bottom: 6px;">Presentation Access</h2>
-    <p style="color: var(--text-muted); font-size: 0.98rem; margin-bottom: 14px;">Enter presentation password to unlock:</p>
-    <input type="password" id="gatePassInput" class="gate-input" placeholder="Enter password" autocomplete="current-password">
-    <button class="primary-action-btn" type="button" onclick="verifyPassword()" style="width: 100%;">Unlock Presentation ✨</button>
-    <div id="gateError" class="gate-error">Incorrect password. Please try again.</div>
-  </div>
-</div>
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-40 bg-[#0f4c5c] text-white shadow-lg border-b border-teal-800">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+                <!-- Brand Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-[#09323d] flex items-center justify-center font-extrabold text-lg shadow-inner shrink-0">
+                        MK
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">MK Study Hub <span class="text-amber-300 font-semibold">by Mudassir Khan</span></span>
+                            <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-teal-900/80 text-amber-300 border border-amber-400/30 rounded-full">VVVVIP Edition</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-teal-100 font-medium">UHS BSN Semester 3 Pharmacology — 60 High-Yield MCQs (Lippincott &amp; Katzung)</p>
+                    </div>
+                </div>
 
-<div class="ambient-layer">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-</div>
+                <!-- Live Stats & Controls -->
+                <div class="flex items-center justify-between md:justify-end gap-2 sm:gap-3 pt-1 md:pt-0 border-t border-teal-700/60 md:border-none no-print">
+                    <div class="flex items-center gap-2 bg-[#09323d] px-3 py-1.5 rounded-lg border border-teal-700/70">
+                        <span class="text-xs text-teal-200 font-medium">Score:</span>
+                        <span id="scoreDisplay" class="text-sm font-bold text-emerald-400">0</span>
+                        <span class="text-xs text-teal-300">/</span>
+                        <span id="attemptedDisplay" class="text-sm font-bold text-white">0</span>
+                        <span class="text-[11px] text-teal-300 hidden sm:inline">(of 60)</span>
+                    </div>
 
-<!-- Header -->
-<header>
-  <div class="header-left">
-    <img src="logo.png" alt="New Life Institute of Nursing Logo" class="header-logo" onerror="this.style.display='none'">
-    <span class="header-title">NEW LIFE INSTITUTE OF NURSING MULTAN</span>
-    <span class="header-badge">UNIT IV • GROUP 04</span>
-  </div>
-  <div class="progress-track">
-    <div class="progress-fill" id="progressBar"></div>
-  </div>
-  <div class="header-right">
-    <button class="hdr-btn" type="button" onclick="openOverview()">📑 All Slides</button>
-    <span class="slide-counter" id="slideCounter">1 / 18</span>
-  </div>
-</header>
+                    <!-- Mode Switcher -->
+                    <button id="modeToggleBtn" onclick="toggleExamMode()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-[#09323d] transition shadow-sm flex items-center gap-1.5 cursor-pointer" title="Switch between Instant Practice Mode and Timed Mock Exam Mode">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span id="modeLabel">Practice Mode</span>
+                    </button>
 
-<!-- Deck -->
-<main class="deck" id="deck">
-
-  <!-- SLIDE 1 -->
-  <section class="slide active anim-next">
-    <div class="title-layout">
-      <div>
-        <div class="institute-header-box">
-          <div class="logo-frame">
-            <img src="logo.png" alt="New Life Institute of Nursing Multan Official Logo" onerror="this.alt='NLIN Logo'">
-          </div>
-          <div>
-            <div style="font-size: 1.25rem; font-weight: 800; color: var(--text-white);">NEW LIFE INSTITUTE OF NURSING MULTAN</div>
-            <div style="font-size: 1.05rem; color: var(--psych-mint); font-weight: 700;">Subject: Pediatric Health Nursing I • Unit IV</div>
-          </div>
-        </div>
-
-        <div class="pill-row">
-          <span class="pill mint">Unit IV</span>
-          <span class="pill warm">Group 04</span>
-        </div>
-
-        <h1>COMMUNICATION &amp; THERAPEUTIC PLAY</h1>
-        <p class="lead" style="font-size: 1.32rem; color: #e0f2fe; font-weight: 600;">
-          While Caring for Children with Various Disease Processes
-        </p>
-
-        <div style="margin-top: 12px;">
-          <div style="font-size: 1rem; font-weight: 800; color: var(--psych-warmth); text-transform: uppercase; letter-spacing: 0.8px;">
-            Group 04 Members (Group Leader: Mudassir Khan)
-          </div>
-          <div class="team-chips">
-            <span class="team-chip">1. Iqra Anwar</span>
-            <span class="team-chip">2. Bithiah Shahid</span>
-            <span class="team-chip">3. Rimsha Maryam</span>
-            <span class="team-chip">4. Kisa Zahra</span>
-            <span class="team-chip">5. Ahmad</span>
-            <span class="team-chip leader">6. Mudassir Khan — Group Leader</span>
-            <span class="team-chip">7. Nimra Gill</span>
-          </div>
-        </div>
-
-        <div style="margin-top: 18px; font-size: 1.05rem; color: var(--psych-mint); font-weight: 800;">
-          Created &amp; Managed by Mudassir Khan
-        </div>
-      </div>
-
-      <div class="card" style="background: linear-gradient(155deg, rgba(13,148,136,0.28), rgba(6,18,37,0.92)); text-align: center; padding: 28px;">
-        <svg viewBox="0 0 280 220" style="width: 100%; max-height: 210px;">
-          <rect x="15" y="15" width="250" height="190" rx="18" fill="rgba(56,189,248,0.1)" stroke="#2dd4bf" stroke-width="2"/>
-          <g class="finale-anim">
-            <rect x="35" y="42" width="95" height="42" rx="12" fill="#0d9488"/>
-            <text x="82.5" y="68" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">💬 Trust</text>
-          </g>
-          <g class="finale-anim" style="animation-delay: 0.5s;">
-            <rect x="150" y="42" width="95" height="42" rx="12" fill="#fbbf24"/>
-            <text x="197.5" y="68" text-anchor="middle" fill="#061225" font-size="13" font-weight="800">🧸 Play</text>
-          </g>
-          <g class="finale-anim" style="animation-delay: 1s;">
-            <rect x="92" y="112" width="96" height="42" rx="12" fill="#38bdf8"/>
-            <text x="140" y="138" text-anchor="middle" fill="#061225" font-size="13" font-weight="800">🛡️ Safety</text>
-          </g>
-          <text x="140" y="185" text-anchor="middle" fill="#5eead4" font-size="13" font-weight="800">Pediatric Psychological Care</text>
-        </svg>
-        <div style="font-size: 1.08rem; font-weight: 800; color: var(--psych-mint); margin-top: 10px;">
-          Child-Centered Therapeutic Environment
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 2 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill mint">Unit IV Roadmap</span></div>
-    <h2>Learning Objectives</h2>
-    <p class="lead">By the end of this presentation, students will be able to:</p>
-    <div class="obj-grid">
-      <div class="obj-item"><div class="obj-num">1</div><p><strong>Explain</strong> the importance of effective communication with children and their families.</p></div>
-      <div class="obj-item"><div class="obj-num">2</div><p><strong>Identify</strong> age-appropriate communication techniques for different developmental stages.</p></div>
-      <div class="obj-item"><div class="obj-num">3</div><p><strong>Describe</strong> the role of play in children's growth and development.</p></div>
-      <div class="obj-item"><div class="obj-num">4</div><p><strong>Explain</strong> the major functions of play for hospitalized children.</p></div>
-      <div class="obj-item"><div class="obj-num">5</div><p><strong>Differentiate</strong> between therapeutic play and play therapy.</p></div>
-      <div class="obj-item"><div class="obj-num">6</div><p><strong>Explain</strong> how nurses use play as a tool in pediatric nursing management.</p></div>
-      <div class="obj-item" style="grid-column: 1 / -1;"><div class="obj-num">7</div><p><strong>Apply</strong> communication and therapeutic play techniques in common pediatric clinical situations.</p></div>
-    </div>
-  </section>
-
-  <!-- SLIDE 3 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill coral">🤔 Quick Question — Think Like a Nurse!</span></div>
-    <h2>Why Did 4-Year-Old Ali Refuse His Medicine?</h2>
-    <div class="grid-2-weighted">
-      <div>
-        <div class="card" style="border-left: 6px solid var(--psych-warmth); background: rgba(251, 191, 36, 0.13); margin-bottom: 14px;">
-          <p style="font-size: 1.15rem; font-weight: 700; color: var(--text-white); line-height: 1.5;">
-            💊 <strong>The Situation:</strong> The nurse smiles at 4-year-old Ali and asks: <em>"Ali, do you want to take your medicine now?"</em><br>
-            Ali immediately shakes his head and shouts <strong>"NO!"</strong><br><br>
-            <strong>What mistake did the nurse make, and what is the best way to ask?</strong>
-          </p>
-        </div>
-
-        <button class="hook-option" type="button" onclick="triggerTrickyHook(this, 'A')">
-          <span><strong>A.</strong> Scold Ali and tell him he must take it right now or get an injection.</span>
-        </button>
-        <button class="hook-option" type="button" onclick="triggerTrickyHook(this, 'B')">
-          <span><strong>B.</strong> Give a controlled choice: "Ali, it's time for medicine. Would you like to use the red cup or the blue cup?"</span>
-        </button>
-        <button class="hook-option" type="button" onclick="triggerTrickyHook(this, 'C')">
-          <span><strong>C.</strong> Tell Ali the medicine is sweet candy so he drinks it eagerly.</span>
-        </button>
-      </div>
-
-      <div>
-        <div class="card" style="text-align: center; background: rgba(7, 25, 52, 0.92);">
-          <div style="font-size: 3.4rem; margin-bottom: 8px;" id="hookEmoji">🤨🔒</div>
-          <div style="font-size: 1.15rem; font-weight: 800; color: var(--psych-warmth);" id="hookStatus">CHILD RESISTANCE: LOCKED</div>
-          <div class="stress-meter-wrap">
-            <div style="display:flex; justify-content:space-between; font-size:0.92rem; font-weight:800;">
-              <span>Resistance Level</span>
-              <span id="stressPct" style="color:#fda4af;">88% (Refusal)</span>
+                    <button onclick="window.print()" class="hidden sm:flex px-2.5 py-1.5 rounded-lg text-xs font-medium bg-teal-800 hover:bg-teal-700 text-teal-100 border border-teal-600 transition items-center gap-1 cursor-pointer" title="Print Question Bank">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        <span>Print</span>
+                    </button>
+                </div>
             </div>
-            <div class="stress-bar-bg">
-              <div class="stress-bar-fill" id="stressFill"></div>
+
+            <!-- Progress Bar -->
+            <div class="mt-2.5 w-full bg-[#09323d] rounded-full h-2 overflow-hidden no-print">
+                <div id="progressBar" class="bg-gradient-to-r from-amber-400 to-emerald-400 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
-          </div>
         </div>
-        <div class="reveal-panel" id="hookResult"></div>
-      </div>
+    </header>
+
+    <!-- Exam Mode Banner (Hidden by default) -->
+    <div id="examBanner" class="hidden bg-amber-50 border-b border-amber-200 px-4 py-2.5 no-print">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 text-amber-900 font-medium">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+                <span><strong>UHS Mock Exam Mode Active:</strong> Rationales &amp; answers are hidden until you click <em>Submit Final Exam</em>.</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="font-mono font-bold text-[#0f4c5c] bg-white px-2.5 py-1 rounded border border-amber-300" id="timerDisplay">60:00</span>
+                <button onclick="submitExam()" class="px-3 py-1 bg-[#0f4c5c] hover:bg-[#09323d] text-white font-semibold rounded-lg shadow-sm transition cursor-pointer">
+                    Submit Final Exam
+                </button>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <!-- SLIDE 4 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill">Topic 1 • Psychology of Pediatric Care</span></div>
-    <h2>Introduction to Pediatric Communication</h2>
-    <div class="grid-2-weighted">
-      <div>
-        <ul class="bullet-list">
-          <li><strong>What is Communication?</strong> A two-way exchange of thoughts, feelings, and information through words, tone, facial expressions, and body language.</li>
-          <li><strong>What is Pediatric Communication?</strong> Adapting verbal and non-verbal interaction to match a child's developmental stage while partnering with their family.</li>
-          <li><strong>Why Different from Adults?</strong> Children have limited vocabulary, concrete thinking, shorter attention spans, and express fear through behavior rather than words.</li>
-          <li><strong>Why Age-Appropriate?</strong> Preschoolers take words literally; adolescents need privacy and respect. One style does not fit all ages.</li>
-          <li><strong>Child + Family Partnership:</strong> Parents are a child's primary security—supporting parents builds <strong>trust, comfort, safety, cooperation, and emotional support</strong>.</li>
-        </ul>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 16px;">
-        <div class="card" style="border-left: 5px solid var(--psych-coral); background: rgba(251, 113, 133, 0.1);">
-          <h3 style="color: #fda4af;">😰 Frightened, Unsupported Child</h3>
-          <p>Feels overwhelmed by strangers and loud equipment; cries, clings to parents, or resists care.</p>
+    <!-- Filter Tabs & Action Bar -->
+    <div class="bg-white border-b border-slate-200 sticky top-[76px] md:top-[68px] z-30 shadow-xs no-print">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+            <!-- Unit Filter Tabs -->
+            <div id="unitTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                <button onclick="filterUnit('ALL')" data-unit="ALL" class="unit-tab active shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0f4c5c] text-white transition cursor-pointer">
+                    All Units (60)
+                </button>
+                <button onclick="filterUnit('Unit I')" data-unit="Unit I" class="unit-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    Unit I: Intro (12)
+                </button>
+                <button onclick="filterUnit('Unit II')" data-unit="Unit II" class="unit-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    Unit II: Anti-Infectives (14)
+                </button>
+                <button onclick="filterUnit('Unit III')" data-unit="Unit III" class="unit-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    Unit III: GI Drugs (12)
+                </button>
+                <button onclick="filterUnit('Unit IV')" data-unit="Unit IV" class="unit-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    Unit IV: Hematology (12)
+                </button>
+                <button onclick="filterUnit('Unit V')" data-unit="Unit V" class="unit-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    Unit V: Anti-Neoplastic (10)
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="showResultModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-xs cursor-pointer">
+                    View Final Result
+                </button>
+                <button onclick="confirmReset()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 transition cursor-pointer">
+                    Reset Quiz
+                </button>
+            </div>
         </div>
-        <div class="card" style="border-left: 5px solid var(--psych-mint); background: rgba(45, 212, 191, 0.14);">
-          <h3 style="color: var(--psych-mint);">😊 Supported, Reassured Child</h3>
-          <p>Understands what to expect in simple terms, feels emotionally safe, trusts the nurse, and cooperates better.</p>
-        </div>
-      </div>
     </div>
-  </section>
 
-  <!-- SLIDE 5 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill">Topic 1 • Practical Guidelines</span></div>
-    <h2>12 Guidelines for Communicating with Children</h2>
-    <div class="grid-2">
-      <div class="card">
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.05rem;">
-          <li><strong>1.</strong> Approach the child calmly and respectfully.</li>
-          <li><strong>2.</strong> Introduce yourself clearly (name &amp; role).</li>
-          <li><strong>3.</strong> Use the child's preferred name.</li>
-          <li><strong>4.</strong> Get down to the child's eye level when appropriate.</li>
-          <li><strong>5.</strong> Use simple, age-appropriate words.</li>
-          <li><strong>6.</strong> Speak slowly and clearly.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.05rem;">
-          <li><strong>7.</strong> Give the child time to respond.</li>
-          <li><strong>8.</strong> Use open-ended questions when they can understand.</li>
-          <li><strong>9.</strong> Use toys, pictures, gestures, and demonstrations.</li>
-          <li><strong>10.</strong> Be honest and avoid giving false promises.</li>
-          <li><strong>11.</strong> Respect the child's feelings and privacy.</li>
-          <li><strong>12.</strong> Encourage the child to express fears and questions.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="grid-2" style="margin-top: 14px;">
-      <div class="card" style="border-left: 5px solid var(--psych-mint); padding: 14px 20px;">
-        <h3 style="color: var(--psych-mint); font-size: 1.12rem;">✅ Nurse SHOULD Say:</h3>
-        <p style="font-size: 1.02rem;"><em>"Hi Ali, I'm Nurse Sara. I'm going to check your arm with this cool light—would you like to touch it first?"</em></p>
-      </div>
-      <div class="card" style="border-left: 5px solid var(--psych-coral); padding: 14px 20px;">
-        <h3 style="color: #fda4af; font-size: 1.12rem;">❌ Nurse SHOULD AVOID Saying:</h3>
-        <p style="font-size: 1.02rem;"><em>"Hold still right now! I'm going to change this dressing and it won't hurt at all."</em></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 6 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill">Topic 1 • Developmental Timeline</span></div>
-    <h2>Communication According to Age &amp; Development</h2>
-    <div class="grid-5" style="margin-top: 10px;">
-      <div class="age-box" style="border-top-color: #38bdf8;">
-        <h4>👶 1. Infants<br><small>(0–12 Mos)</small></h4>
-        <ul>
-          <li>Gentle, soothing voice.</li>
-          <li>Warm facial expressions.</li>
-          <li>Gentle touch when appropriate.</li>
-          <li>Comforting presence &amp; parent closeness.</li>
-        </ul>
-        <div class="ex">Ex: Softly humming while parent holds infant during exam.</div>
-      </div>
-      <div class="age-box" style="border-top-color: #2dd4bf;">
-        <h4>🚶 2. Toddlers<br><small>(1–3 Yrs)</small></h4>
-        <ul>
-          <li>Short, simple sentences.</li>
-          <li>Demonstrate on dolls/toys.</li>
-          <li>Give simple choices.</li>
-          <li>Allow comfort objects.</li>
-        </ul>
-        <div class="ex">Ex: "Blue bandage or star bandage?" while holding teddy.</div>
-      </div>
-      <div class="age-box" style="border-top-color: #fbbf24;">
-        <h4>🎨 3. Preschool<br><small>(3–5 Yrs)</small></h4>
-        <ul>
-          <li>Concrete, literal words.</li>
-          <li>Simple explanations.</li>
-          <li>Stories &amp; pretend play.</li>
-          <li>Avoid frightening terms.</li>
-        </ul>
-        <div class="ex">Ex: Tell child "clean the skin" instead of "cut or remove."</div>
-      </div>
-      <div class="age-box" style="border-top-color: #a78bfa;">
-        <h4>🎒 4. School-Age<br><small>(6–12 Yrs)</small></h4>
-        <ul>
-          <li>Explain what will happen.</li>
-          <li>Encourage questions.</li>
-          <li>Use pictures &amp; demos.</li>
-          <li>Allow participation.</li>
-        </ul>
-        <div class="ex">Ex: Show diagram &amp; let child hold clean gauze.</div>
-      </div>
-      <div class="age-box" style="border-top-color: #fb7185;">
-        <h4>🧑‍🎓 5. Adolescents<br><small>(13–18 Yrs)</small></h4>
-        <ul>
-          <li>Respect privacy.</li>
-          <li>Show respect &amp; honesty.</li>
-          <li>Involve in decisions.</li>
-          <li>Avoid judgment; support autonomy.</li>
-        </ul>
-        <div class="ex">Ex: Speak privately when appropriate &amp; ask their goals.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 7 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill">Topic 1 • Family-Centered Care</span></div>
-    <h2>Communicating Effectively with Families</h2>
-    <div class="grid-2">
-      <div class="card">
-        <h3>👨‍👩‍👧 Key Family Communication Principles</h3>
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.05rem;">
-          <li>Listen actively to parents and caregivers.</li>
-          <li>Show genuine empathy and patience.</li>
-          <li>Respect cultural beliefs and family values.</li>
-          <li>Give clear info; avoid unnecessary medical jargon.</li>
-          <li>Encourage questions and provide realistic reassurance.</li>
-          <li>Include families in care and protect confidentiality.</li>
-          <li>Recognize parental stress and anxiety.</li>
-        </ul>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 14px;">
-        <div class="card" style="background: rgba(251, 191, 36, 0.12); border-left: 5px solid var(--psych-warmth);">
-          <h3 style="color: var(--psych-warmth); font-size: 1.12rem;">📌 Clinical Scenario:</h3>
-          <p style="font-size: 1.02rem;">Ali's mother is visibly anxious because her child needs a dressing change.</p>
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+        <!-- Exam Blueprint Overview Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-[#0f4c5c]">UHS Final Examination Practice Bank — Pharmacology (BSN 3rd Semester)</h1>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        Curated by <strong class="text-slate-800">Mudassir Khan (MK Study Hub)</strong> • <span class="text-amber-700 font-semibold">80% Clinical Scenario-Based (48 MCQs)</span> &amp; <span class="text-teal-700 font-semibold">20% Core Conceptual (12 MCQs)</span> • Aligned with Lippincott (8th Ed.) &amp; Katzung (14th Ed.).
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 text-xs shrink-0">
+                    <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 font-semibold border border-teal-200">Passing: 50% (30/60)</span>
+                    <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 font-semibold border border-amber-200">Distinction: 80%+</span>
+                </div>
+            </div>
         </div>
-        <div class="card" style="border-left: 5px solid var(--psych-coral); padding: 14px 18px;">
-          <strong style="color: #fda4af; font-size: 1.02rem;">❌ Poor Communication:</strong>
-          <p style="font-size: 0.98rem;"><em>"Don't worry, we do dressings all day. Just step outside while we hold him down."</em></p>
+
+        <!-- MCQs List Container -->
+        <div id="mcqContainer" class="space-y-5">
+            <!-- Dynamically populated by JavaScript -->
         </div>
-        <div class="card" style="border-left: 5px solid var(--psych-mint); padding: 14px 18px;">
-          <strong style="color: var(--psych-mint); font-size: 1.02rem;">✅ Professional Nursing Response:</strong>
-          <p style="font-size: 0.98rem;"><em>"I understand this feels stressful. You can stay right beside Ali, hold his hand, and help him blow bubbles while I gently clean his bandage."</em></p>
+
+        <!-- Bottom Submit / Result Bar -->
+        <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+            <div class="text-center sm:text-left">
+                <p class="text-sm font-bold text-slate-800">Completed your UHS Pharmacology self-assessment?</p>
+                <p class="text-xs text-slate-500">Review your unit-wise accuracy breakdown and UHS readiness score.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="confirmReset()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+                    Reset All Answers
+                </button>
+                <button onclick="showResultModal()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0f4c5c] hover:bg-[#09323d] text-white shadow-md transition cursor-pointer">
+                    Submit &amp; View Scorecard
+                </button>
+            </div>
         </div>
-      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#09323d] text-teal-200 py-6 mt-10 border-t border-teal-900">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div>
+                <span class="font-bold text-white">MK Study Hub by Mudassir Khan</span> — Excellence in Nursing &amp; Medical Education.
+            </div>
+            <div class="text-teal-300 text-center sm:text-right">
+                References: Whalen, K. (2022) <em>Lippincott Illustrated Reviews: Pharmacology</em> (8th Ed.) &amp; Katzung, B. G. (2018) <em>Basic &amp; Clinical Pharmacology</em> (14th Ed.).
+            </div>
+        </div>
+    </footer>
+
+    <!-- Final Result Scorecard Modal -->
+    <div id="resultModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="bg-[#0f4c5c] text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-extrabold">UHS Pharmacology Assessment Scorecard</h2>
+                    <p class="text-xs text-teal-200">MK Study Hub by Mudassir Khan • BSN Semester 3</p>
+                </div>
+                <button onclick="closeResultModal()" class="text-teal-200 hover:text-white p-1 rounded-lg cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <!-- Overall Score Circle & Grade -->
+                <div class="flex flex-col sm:flex-row items-center gap-5 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5">
+                    <div class="w-24 h-24 rounded-full bg-[#0f4c5c] text-white flex flex-col items-center justify-center shrink-0 border-4 border-amber-400 shadow-md">
+                        <span id="modalScoreFraction" class="text-xl font-extrabold">0/60</span>
+                        <span id="modalPercentage" class="text-xs font-semibold text-amber-300">0%</span>
+                    </div>
+                    <div class="text-center sm:text-left">
+                        <span id="modalStatusBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-100 text-amber-800 mb-1">
+                            In Progress
+                        </span>
+                        <h3 id="modalFeedbackTitle" class="text-base font-bold text-slate-900">Keep Practicing!</h3>
+                        <p id="modalFeedbackDesc" class="text-xs text-slate-600 mt-1">
+                            Complete all 60 MCQs to evaluate your readiness for the UHS Annual Examination.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Unit-wise Breakdown -->
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Unit-Wise Performance Breakdown</h4>
+                <div id="unitBreakdownContainer" class="space-y-2 mb-6">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div class="flex items-center justify-end gap-3">
+                    <button onclick="closeResultModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer">
+                        Review Questions
+                    </button>
+                    <button onclick="resetQuiz(); closeResultModal();" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#0f4c5c] hover:bg-[#09323d] text-white transition cursor-pointer">
+                        Retake Exam
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <!-- SLIDE 8 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill">Topic 1 • Clinical Best Practices</span></div>
-    <h2>Pediatric Communication: Do's &amp; Don'ts</h2>
-    <div class="grid-2">
-      <div class="card" style="border-top: 6px solid var(--psych-mint);">
-        <h3 style="color: var(--psych-mint);">✅ DO (Supportive Practice)</h3>
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.05rem;">
-          <li>Listen carefully without interrupting.</li>
-          <li>Use simple, honest language.</li>
-          <li>Show empathy and use a calm tone.</li>
-          <li>Give appropriate, safe choices.</li>
-          <li>Encourage questions and validate feelings.</li>
-        </ul>
-      </div>
-      <div class="card" style="border-top: 6px solid var(--psych-coral);">
-        <h3 style="color: #fda4af;">❌ DON'T (Harmful Habits)</h3>
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.05rem;">
-          <li>Threaten or shame the child for crying.</li>
-          <li>Use frightening words (e.g., "cut," "shoot").</li>
-          <li>Ignore the child's questions.</li>
-          <li>Make false promises ("It won't hurt at all").</li>
-          <li>Rush unnecessarily or talk over the child.</li>
-        </ul>
-      </div>
+    <!-- Custom Reset Confirmation Modal (No browser confirm()) -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center gap-3 text-rose-600 mb-3">
+                <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                </div>
+                <h3 class="text-base font-bold text-slate-900">Reset All Quiz Progress?</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mb-5">
+                This will clear all your selected answers and reset your score back to 0/60. Are you sure you want to start fresh?
+            </p>
+            <div class="flex justify-end gap-2.5">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+                    Cancel
+                </button>
+                <button onclick="resetQuiz(); closeResetModal();" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer">
+                    Yes, Reset Everything
+                </button>
+            </div>
+        </div>
     </div>
-    <div class="card" style="margin-top: 16px; background: rgba(56, 189, 248, 0.12); border-left: 6px solid var(--psych-sky); padding: 16px 22px;">
-      <p style="font-size: 1.08rem;">
-        <strong style="color: var(--psych-coral);">Instead of:</strong> <em>"Stop crying, it doesn't hurt."</em> &nbsp;➡️&nbsp;
-        <strong style="color: var(--psych-mint);">Say:</strong> <em>"I can see you're scared. I'll explain what we're going to do, and you can hold your teddy bear."</em>
-      </p>
-    </div>
-  </section>
 
-  <!-- SLIDE 9 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill mint">Topic 2 • Child Development</span></div>
-    <h2>Role of Play in Growth &amp; Development</h2>
-    <p class="lead" style="margin-bottom: 14px;">
-      <strong>What is Play?</strong> Play is a child's natural, voluntary activity for exploring the world, learning skills, and expressing thoughts. It drives healthy development across all five domains:
-    </p>
-    <div class="grid-5">
-      <div class="card" style="border-top: 5px solid #38bdf8; padding: 15px;">
-        <h3 style="font-size: 1.12rem;">🏃 Physical</h3>
-        <p style="font-size: 0.98rem;">Builds gross &amp; fine motor strength, balance, and coordination.<br><em>Ex: Running, stacking blocks.</em></p>
-      </div>
-      <div class="card" style="border-top: 5px solid #2dd4bf; padding: 15px;">
-        <h3 style="font-size: 1.12rem;">🧠 Cognitive</h3>
-        <p style="font-size: 0.98rem;">Develops problem-solving, memory, cause-and-effect, and focus.<br><em>Ex: Puzzles, sorting.</em></p>
-      </div>
-      <div class="card" style="border-top: 5px solid #fbbf24; padding: 15px;">
-        <h3 style="font-size: 1.12rem;">🗣️ Language</h3>
-        <p style="font-size: 0.98rem;">Expands vocabulary, storytelling, and two-way communication.<br><em>Ex: Songs, puppet dialogue.</em></p>
-      </div>
-      <div class="card" style="border-top: 5px solid #fb7185; padding: 15px;">
-        <h3 style="font-size: 1.12rem;">💖 Emotional</h3>
-        <p style="font-size: 0.98rem;">Allows safe release of fear, anger, and stress while building confidence.<br><em>Ex: Drawing feelings.</em></p>
-      </div>
-      <div class="card" style="border-top: 5px solid #a78bfa; padding: 15px;">
-        <h3 style="font-size: 1.12rem;">🤝 Social</h3>
-        <p style="font-size: 0.98rem;">Teaches sharing, empathy, cooperation, and taking turns.<br><em>Ex: Group games.</em></p>
-      </div>
-    </div>
-  </section>
+    <script>
+        // =========================================================================
+        // 60 HIGH-YIELD UHS BSN SEMESTER 3 PHARMACOLOGY MCQs
+        // 80% Clinical Scenario-Based (48 MCQs) | 20% Core Conceptual (12 MCQs)
+        // References: Lippincott (8th Ed.) & Katzung (14th Ed.)
+        // =========================================================================
+        const mcqDatabase = [
+            // =====================================================================
+            // UNIT I: INTRODUCTION TO PHARMACOLOGY (12 MCQs: 9 Scenario, 3 Direct)
+            // =====================================================================
+            {
+                id: 1,
+                unit: "Unit I",
+                type: "Scenario",
+                question: "A 58-year-old patient with severe acute pain is prescribed oral morphine 30 mg, whereas an equianalgesic intravenous dose is only 10 mg. The nursing student asks why the oral dose must be three times higher than the IV dose. Which pharmacokinetic phenomenon explains this difference?",
+                options: [
+                    "Extensive hepatic first-pass metabolism via the portal circulation before reaching systemic blood",
+                    "Rapid renal tubular secretion of ionized morphine molecules in the proximal tubule",
+                    "High plasma protein binding to alpha-1 acid glycoprotein in the intestinal lumen",
+                    "Zero-order elimination kinetics saturated at therapeutic oral concentrations"
+                ],
+                answer: 0,
+                rationale: "Orally administered drugs absorbed from the GI tract enter the portal venous system and pass directly through the liver before reaching systemic circulation. Drugs with high hepatic extraction (like morphine, propranolol, nitroglycerin, lidocaine) undergo extensive first-pass biotransformation, markedly reducing oral bioavailability (Lippincott, Ch. 1)."
+            },
+            {
+                id: 2,
+                unit: "Unit I",
+                type: "Scenario",
+                question: "A nurse administers a scheduled dose of intravenous gentamicin (half-life = 2 hours) to a young adult with normal renal function at 08:00 AM. Assuming first-order elimination kinetics and no further doses, approximately what percentage of the administered drug will remain in the patient's body at 02:00 PM (6 hours later)?",
+                options: [
+                    "50%",
+                    "25%",
+                    "12.5%",
+                    "6.25%"
+                ],
+                answer: 2,
+                rationale: "Six hours corresponds to 3 half-lives (6 hrs ÷ 2 hrs/half-life = 3). After 1 half-life = 50% remains; after 2 half-lives = 25% remains; after 3 half-lives = 12.5% remains (87.5% eliminated). Steady state and complete elimination (~94–97%) require 4 to 5 half-lives (Katzung, Ch. 3)."
+            },
+            {
+                id: 3,
+                unit: "Unit I",
+                type: "Scenario",
+                question: "During morning medication rounds, a nurse prepares to administer a drug with a very narrow Therapeutic Index (TI), such as digoxin or lithium. What is the primary clinical implication of administering a medication with a low therapeutic index?",
+                options: [
+                    "The drug has a wide margin of safety and rarely requires serum drug level monitoring",
+                    "The minimum toxic concentration (TD50) is dangerously close to the minimum effective concentration (ED50)",
+                    "The drug undergoes minimal hepatic metabolism and is excreted unchanged in feces",
+                    "Higher doses are required to achieve maximum efficacy due to low receptor affinity"
+                ],
+                answer: 1,
+                rationale: "Therapeutic Index (TI = TD50 / ED50) measures a drug's safety margin. A narrow/low TI means small increases in plasma concentration can shift the patient from therapeutic benefit to life-threatening toxicity, requiring strict therapeutic drug monitoring (TDM) of peak/trough serum levels (Lippincott, Ch. 2)."
+            },
+            {
+                id: 4,
+                unit: "Unit I",
+                type: "Scenario",
+                question: "A 45-year-old patient admitted for acute respiratory depression following an accidental heroin overdose is given intravenous naloxone, resulting in rapid restoration of spontaneous breathing within 2 minutes. Pharmacodynamically, how does naloxone produce this life-saving effect?",
+                options: [
+                    "By acting as a full agonist at mu-opioid receptors in the brainstem respiratory center",
+                    "By acting as a competitive antagonist that displaces opioids from mu-opioid receptors without activating them",
+                    "By acting as a chemical antagonist that binds directly to heroin molecules in plasma",
+                    "By non-competitively inhibiting hepatic cytochrome P450 enzymes"
+                ],
+                answer: 1,
+                rationale: "Naloxone is a pure competitive opioid receptor antagonist. It has high affinity for mu-opioid receptors but zero intrinsic activity (efficacy = 0), competitively displacing opioid agonists and reversing respiratory depression (Katzung, Ch. 2 & 31)."
+            },
+            {
+                id: 5,
+                unit: "Unit I",
+                type: "Scenario",
+                question: "A hospitalized patient receiving frequent intranasal oxymetazoline spray for nasal congestion reports that by day 4, the spray no longer relieves congestion even when applied more frequently. Which pharmacodynamic term best describes this rapid decrease in drug responsiveness after repeated administration over a short period?",
+                options: [
+                    "Idiosyncratic reaction",
+                    "Tachyphylaxis",
+                    "Teratogenicity",
+                    "Cumulative toxicity"
+                ],
+                answer: 1,
+                rationale: "Tachyphylaxis is a rapid, acute decrease in response to a drug after initial or repeated doses over a short time (e.g., nitrates, ephedrine, nasal decongestants) due to receptor desensitization/downregulation or depletion of neurotransmitter stores. Tolerance develops more gradually over days to weeks (Katzung, Ch. 2)."
+            },
+            {
+                id: 6,
+                unit: "Unit I",
+                type: "Scenario",
+                question: "A 24-year-old male of Mediterranean descent develops acute hemolytic anemia and dark urine after taking a standard prophylactic dose of primaquine before traveling. Genetic testing reveals Glucose-6-Phosphate Dehydrogenase (G6PD) deficiency. How should the nurse document this adverse drug event?",
+                options: [
+                    "Type A dose-dependent predictable side effect",
+                    "Anaphylactic Type I hypersensitivity reaction",
+                    "Idiosyncratic drug reaction",
+                    "Iatrogenic secondary superinfection"
+                ],
+                answer: 2,
+                rationale: "An idiosyncratic reaction is an abnormal, genetically determined, unpredictable response to a drug occurring in a small subset of patients (such as hemolysis in G6PD deficiency or malignant hyperthermia with succinylcholine) unrelated to the drug's primary pharmacologic action (Lippincott, Ch. 2)."
+            },
+            {
+                id: 7,
+                unit: "Unit I",
+                type: "Scenario",
+                question: "A patient scheduled for an abdominal CT scan with contrast is instructed to drink an oral barium sulfate suspension 1 hour before imaging. Which fundamental purpose of medication therapy does barium sulfate fulfill in this clinical context?",
+                options: [
+                    "Curative therapy",
+                    "Palliative therapy",
+                    "Diagnostic therapy",
+                    "Replacement therapy"
+                ],
+                answer: 2,
+                rationale: "Diagnostic drugs (such as barium sulfate, iodinated contrast media, and tuberculin PPD) are used to aid in visualizing anatomical structures or identifying disease states rather than curing, preventing, or replacing body substances."
+            },
+            {
+                id: 8,
+                unit: "Unit I",
+                type: "Scenario",
+                question: "In a tertiary care teaching hospital in Lahore, the central pharmacy sends a 24-hour supply of individually packaged, pre-labeled single doses directly into each patient's locked bedside medication drawer every morning. Which drug distribution system is this hospital utilizing?",
+                options: [
+                    "Complete Floor Stock System",
+                    "Individual Prescription Order System",
+                    "Unit-Dose Dispensing System",
+                    "Bulk Ward Stock Requisition System"
+                ],
+                answer: 2,
+                rationale: "The Unit-Dose Dispensing System provides single-unit packages ready for administration for a 24-hour period. It is the safest hospital drug supply system because pharmacists review every order and nurses do not need to perform complex bulk calculations or repackaging on the ward."
+            },
+            {
+                id: 9,
+                unit: "Unit I",
+                type: "Scenario",
+                question: "While reviewing a patient's medication administration record (MAR), a nurse notes an order for 'Morphine Sulfate 4 mg IV PRN' (a Schedule II controlled substance). According to controlled substance legislation and hospital policy, which nursing action is mandatory?",
+                options: [
+                    "Store the medication in an unlocked bedside cabinet for rapid emergency access",
+                    "Accept verbal telephone refills from the physician for up to 5 repeats",
+                    "Maintain double-locked storage, document every dose in a special inventory log, and have a second licensed nurse witness any wasted portion",
+                    "Return unused partial ampoules to the general ward stock bin"
+                ],
+                answer: 2,
+                rationale: "Schedule II controlled substances (e.g., morphine, fentanyl, oxycodone, amphetamines) have high abuse potential and severe dependence risk. Legislation mandates double-locked storage, strict shift-to-shift inventory counts, no automatic refills, and witnessed wastage documented by two licensed nurses."
+            },
+            {
+                id: 10,
+                unit: "Unit I",
+                type: "Direct",
+                question: "Who is widely recognized in medical history as the 'Father of Modern Pharmacology' for establishing the first independent university pharmacology department in Dorpat (Estonia) and correlating chemical structure with biological activity?",
+                options: [
+                    "Paul Ehrlich",
+                    "Oswald Schmiedeberg",
+                    "Alexander Fleming",
+                    "Friedrich Sertürner"
+                ],
+                answer: 1,
+                rationale: "Oswald Schmiedeberg (1838–1921) is honored as the 'Father of Modern Pharmacology' for establishing pharmacology as an independent scientific discipline and training generations of pharmacologists. Paul Ehrlich pioneered chemotherapy ('magic bullet'), and Friedrich Sertürner isolated morphine from opium."
+            },
+            {
+                id: 11,
+                unit: "Unit I",
+                type: "Direct",
+                question: "Human insulin manufactured using genetically engineered Escherichia coli bacteria and recombinant DNA technology belongs to which source of medications?",
+                options: [
+                    "Mineral source",
+                    "Semi-synthetic plant alkaloid source",
+                    "Biotechnological / Genetic engineering source",
+                    "Natural animal tissue extraction source"
+                ],
+                answer: 2,
+                rationale: "Modern human insulin (Humulin/Novolin), erythropoietin, interferons, and monoclonal antibodies are produced via recombinant DNA (biotechnological) engineering, eliminating immunogenic allergic reactions previously seen with beef or pork animal insulins."
+            },
+            {
+                id: 12,
+                unit: "Unit I",
+                type: "Direct",
+                question: "Which drug nomenclature represents the official, non-proprietary name assigned by the United States Adopted Names (USAN) Council that is universally recognized across all countries regardless of manufacturer (e.g., 'acetaminophen' or 'paracetamol')?",
+                options: [
+                    "Chemical name",
+                    "Generic (non-proprietary) name",
+                    "Brand (trade/proprietary) name",
+                    "Compendial monograph code"
+                ],
+                answer: 1,
+                rationale: "The generic (non-proprietary) name is the official universal drug name (written in lowercase, e.g., ibuprofen), whereas the chemical name describes molecular structure (e.g., N-acetyl-para-aminophenol) and the trade/brand name is capitalized and trademarked by a manufacturer (e.g., Panadol, Tylenol)."
+            },
 
-  <!-- SLIDE 10 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill mint">Topic 2 • Developmental Progression</span></div>
-    <h2>7 Types of Play in Child Development</h2>
-    <div class="grid-4" style="margin-bottom: 14px;">
-      <div class="card" style="padding: 14px 16px;">
-        <h3 style="font-size: 1.08rem;">1. Solitary Play</h3>
-        <p style="font-size: 0.95rem;">Plays alone with own toys (Infants). <em>Ex: Rattle.</em><br><strong>Value:</strong> Sensory focus.</p>
-      </div>
-      <div class="card" style="padding: 14px 16px;">
-        <h3 style="font-size: 1.08rem;">2. Parallel Play</h3>
-        <p style="font-size: 0.95rem;">Plays beside peers without sharing (Toddlers). <em>Ex: Blocks.</em><br><strong>Value:</strong> Peer observation.</p>
-      </div>
-      <div class="card" style="padding: 14px 16px;">
-        <h3 style="font-size: 1.08rem;">3. Associative Play</h3>
-        <p style="font-size: 0.95rem;">Shares toys without formal rules (Preschool). <em>Ex: Crayons.</em><br><strong>Value:</strong> Sharing &amp; social talk.</p>
-      </div>
-      <div class="card" style="padding: 14px 16px;">
-        <h3 style="font-size: 1.08rem;">4. Cooperative Play</h3>
-        <p style="font-size: 0.95rem;">Organized group play with roles (School-age). <em>Ex: Board games.</em><br><strong>Value:</strong> Teamwork &amp; rules.</p>
-      </div>
-    </div>
-    <div class="grid-3">
-      <div class="card" style="padding: 14px 18px; border-left: 5px solid var(--psych-warmth);">
-        <h3 style="font-size: 1.1rem; color: var(--psych-warmth);">5. Pretend / Dramatic Play</h3>
-        <p style="font-size: 0.98rem;">Acting out roles &amp; imagination (Preschool+). <em>Ex: Playing "doctor/nurse" with doll.</em><br><strong>Value:</strong> Emotional processing.</p>
-      </div>
-      <div class="card" style="padding: 14px 18px; border-left: 5px solid var(--psych-mint);">
-        <h3 style="font-size: 1.1rem; color: var(--psych-mint);">6. Constructive Play</h3>
-        <p style="font-size: 0.98rem;">Building or creating objects (Toddlers+). <em>Ex: Lego towers or clay modeling.</em><br><strong>Value:</strong> Fine motor skills.</p>
-      </div>
-      <div class="card" style="padding: 14px 18px; border-left: 5px solid var(--psych-coral);">
-        <h3 style="font-size: 1.1rem; color: #fda4af;">7. Physical / Active Play</h3>
-        <p style="font-size: 0.98rem;">Whole-body movement (All ages). <em>Ex: Ball toss or gentle hall walk.</em><br><strong>Value:</strong> Strength &amp; energy release.</p>
-      </div>
-    </div>
-  </section>
+            // =====================================================================
+            // UNIT II: DRUGS USED TO PREVENT & TREAT INFECTION (14 MCQs: 11 Scenario, 3 Direct)
+            // =====================================================================
+            {
+                id: 13,
+                unit: "Unit II",
+                type: "Scenario",
+                question: "A 32-year-old patient admitted with severe community-acquired pneumonia has a documented history of severe anaphylaxis (laryngeal edema and hypotension) to amoxicillin. The resident prescribes intravenous ceftriaxone. What is the nurse's priority action?",
+                options: [
+                    "Administer ceftriaxone slowly over 60 minutes while monitoring pulse oximetry",
+                    "Premedicate the patient with oral diphenhydramine and proceed with ceftriaxone",
+                    "Hold the ceftriaxone and immediately notify the prescriber due to beta-lactam cross-sensitivity risk",
+                    "Administer a half-dose skin test on the forearm before giving the full IV dose"
+                ],
+                answer: 2,
+                rationale: "Both penicillins (amoxicillin) and cephalosporins (ceftriaxone) share a beta-lactam ring structure. In patients with a history of severe IgE-mediated anaphylaxis to penicillin, cephalosporins carry a risk of cross-reactivity and should be held pending prescriber review for a non-beta-lactam alternative (e.g., azithromycin, respiratory fluoroquinolone, or vancomycin) (Lippincott, Ch. 38)."
+            },
+            {
+                id: 14,
+                unit: "Unit II",
+                type: "Scenario",
+                question: "A 68-year-old patient receiving intravenous gentamicin for Gram-negative sepsis complains of new-onset tinnitus (ringing in the ears) and dizziness, and morning labs show serum creatinine increased from 1.0 mg/dL to 2.3 mg/dL. Which action should the nurse take immediately?",
+                options: [
+                    "Administer the next scheduled dose on time to maintain bactericidal peak concentrations",
+                    "Hold the upcoming gentamicin dose, draw a trough level if ordered, and notify the healthcare provider immediately",
+                    "Reassure the patient that tinnitus is a harmless, self-limiting side effect of aminoglycosides",
+                    "Increase the IV infusion rate of gentamicin to flush the kidneys faster"
+                ],
+                answer: 1,
+                rationale: "Aminoglycosides (gentamicin, amikacin, tobramycin) cause dose-limiting nephrotoxicity (rising BUN/creatinine, oliguria) and irreversible eighth cranial nerve ototoxicity (tinnitus, vertigo, high-frequency hearing loss). The nurse must hold the drug and notify the provider immediately (Katzung, Ch. 45)."
+            },
+            {
+                id: 15,
+                unit: "Unit II",
+                type: "Scenario",
+                question: "A 22-year-old female prescribed oral doxycycline for acne vulgaris and chlamydial cervicitis asks the nurse how to take her capsules safely. Which teaching point is essential for the nurse to include?",
+                options: [
+                    "Take each capsule with a full glass of warm milk to prevent esophageal irritation",
+                    "Take antacids containing aluminum or calcium concurrently to prevent nausea",
+                    "Avoid direct sunlight/tanning beds, use broad-spectrum sunscreen, and avoid dairy or iron supplements within 2 hours of dosing",
+                    "Continue taking doxycycline even if pregnancy occurs, as it is safe in all trimesters"
+                ],
+                answer: 2,
+                rationale: "Tetracyclines (doxycycline, tetracycline) cause severe photosensitivity reactions, chelate with divalent/trivalent cations (Ca2+, Mg2+, Al3+, Fe2+ in milk, antacids, iron) reducing absorption, and are strictly contraindicated in pregnancy and children <8 years due to permanent brown-yellow tooth discoloration and bone growth inhibition (Lippincott, Ch. 39)."
+            },
+            {
+                id: 16,
+                unit: "Unit II",
+                type: "Scenario",
+                question: "A 64-year-old male taking oral ciprofloxacin for complicated pyelonephritis reports sudden pain and swelling in the back of his right ankle while walking to the bathroom. What is the nurse's priority intervention?",
+                options: [
+                    "Apply a warm compress and encourage active range-of-motion ankle exercises",
+                    "Instruct the patient to stop bearing weight on the foot, hold ciprofloxacin, and notify the provider immediately",
+                    "Administer ibuprofen and document the symptom as expected muscle fatigue",
+                    "Switch the route of ciprofloxacin from oral to intravenous"
+                ],
+                answer: 1,
+                rationale: "Fluoroquinolones (ciprofloxacin, levofloxacin, moxifloxacin) carry an FDA Boxed Warning for tendinitis and spontaneous Achilles tendon rupture, especially in adults >60 years or those on concurrent corticosteroids. The drug must be discontinued immediately and the joint rested to prevent complete rupture (Katzung, Ch. 46)."
+            },
+            {
+                id: 17,
+                unit: "Unit II",
+                type: "Scenario",
+                question: "Ten minutes after initiating an intravenous infusion of vancomycin for MRSA bacteremia, a patient develops intense flushing, erythema, and pruritus over the face, neck, and upper torso ('Red Man Syndrome'), while blood pressure remains stable at 118/76 mmHg. What is the most appropriate nursing action?",
+                options: [
+                    "Permanently discontinue vancomycin and label the chart with a severe penicillin allergy",
+                    "Stop the infusion temporarily, notify the provider, administer diphenhydramine if ordered, and resume vancomycin at a slower infusion rate over at least 60–90 minutes",
+                    "Administer intramuscular epinephrine 0.5 mg immediately for anaphylactic shock",
+                    "Increase the infusion rate so the irritating drug finishes infusing rapidly"
+                ],
+                answer: 1,
+                rationale: "Red Man Syndrome is a non-IgE-mediated histamine release caused by rapid IV infusion of vancomycin—not a true allergy. Stopping the infusion, giving an antihistamine, and resuming at a slower rate (over ≥60–90 minutes, diluted adequately) resolves the reaction safely (Lippincott, Ch. 38)."
+            },
+            {
+                id: 18,
+                unit: "Unit II",
+                type: "Scenario",
+                question: "A 29-year-old female prescribed trimethoprim-sulfamethoxazole (TMP-SMX) for an uncomplicated urinary tract infection is being discharged. Which patient education instruction is most critical to prevent serious sulfonamide-induced complications?",
+                options: [
+                    "Restrict fluid intake to 1 liter per day to concentrate the antibiotic in the bladder",
+                    "Drink 2.5 to 3 liters of water daily and report any skin rash, blistering, or sore throat immediately",
+                    "Expect harmless dark blue-green discoloration of urine and tears",
+                    "Take the medication with high-dose potassium supplements"
+                ],
+                answer: 1,
+                rationale: "Sulfonamides (TMP-SMX) can precipitate in acidic urine causing crystalluria and renal tubular damage; high fluid intake (2.5–3 L/day) prevents crystalluria. Any new rash or mucosal lesions must be reported immediately as early signs of potentially fatal Stevens-Johnson Syndrome (SJS) (Katzung, Ch. 46)."
+            },
+            {
+                id: 19,
+                unit: "Unit II",
+                type: "Scenario",
+                question: "A patient with systemic cryptococcal meningitis is started on intravenous amphotericin B deoxycholate. Thirty minutes into the infusion, the patient develops shaking chills (rigors), fever (38.9°C), and hypotension. Which premedication regimen and nursing monitoring are standard for amphotericin B therapy?",
+                options: [
+                    "Premedicate with acetaminophen, diphenhydramine, and/or hydrocortisone/meperidine; monitor serum creatinine, potassium, and magnesium closely",
+                    "Administer via rapid IV push over 2 minutes without premedication",
+                    "Monitor serum calcium and uric acid while restricting IV hydration",
+                    "Give oral ketoconazole simultaneously to neutralize fever"
+                ],
+                answer: 0,
+                rationale: "Amphotericin B ('amphoterrible') frequently triggers acute infusion-related fever/rigors (managed with acetaminophen, antihistamines, hydrocortisone, or meperidine) and causes dose-limiting nephrotoxicity with severe renal wasting of potassium (hypokalemia) and magnesium (hypomagnesemia) (Lippincott, Ch. 42)."
+            },
+            {
+                id: 20,
+                unit: "Unit II",
+                type: "Scenario",
+                question: "A 35-year-old patient prescribed oral metronidazole (Flagyl) for trichomoniasis and amoebic dysentery asks if he can attend a wedding dinner that evening where alcoholic beverages will be served. What is the nurse's best response?",
+                options: [
+                    "You may have one glass of wine with food as long as you take the pill afterward",
+                    "Strictly avoid all alcohol and alcohol-containing mouthwashes or cough syrups during therapy and for at least 48–72 hours after the last dose to prevent severe vomiting, flushing, and hypotension",
+                    "Alcohol enhances the absorption of metronidazole and reduces metallic taste",
+                    "Skip tonight's dose of metronidazole if you plan to consume alcohol"
+                ],
+                answer: 1,
+                rationale: "Metronidazole inhibits aldehyde dehydrogenase, inducing a severe disulfiram-like reaction (intense flushing, throbbing headache, nausea/vomiting, abdominal cramps, tachycardia) when combined with ethanol. Patients must abstain from alcohol during therapy and for 48–72 hours afterward (Katzung, Ch. 52)."
+            },
+            {
+                id: 21,
+                unit: "Unit II",
+                type: "Scenario",
+                question: "A 40-year-old patient with severe herpes zoster (shingles) is receiving high-dose intravenous acyclovir. Which nursing intervention is essential to protect the patient's renal function during therapy?",
+                options: [
+                    "Maintain aggressive intravenous and oral hydration to prevent acyclovir crystal precipitation in the renal tubules",
+                    "Administer IV acyclovir as an undiluted bolus over 30 seconds",
+                    "Acidify the urine using high-dose ascorbic acid",
+                    "Limit fluid intake to prevent peripheral edema"
+                ],
+                answer: 0,
+                rationale: "Acyclovir has poor aqueous solubility and can crystallize in renal tubules, leading to obstructive crystalline nephropathy, especially with rapid IV bolus or dehydration. Infusing slowly over 1 hour and maintaining vigorous hydration prevents nephrotoxicity (Lippincott, Ch. 45)."
+            },
+            {
+                id: 22,
+                unit: "Unit II",
+                type: "Scenario",
+                question: "A patient receiving long-term chloroquine therapy for rheumatoid arthritis and malaria prophylaxis reports blurred vision and difficulty reading fine print. Which diagnostic referral is urgently indicated?",
+                options: [
+                    "Pure-tone audiometry for cochlear hair cell loss",
+                    "Comprehensive ophthalmologic fundoscopic exam for irreversible retinal toxicity ('bull's-eye' maculopathy)",
+                    "Nerve conduction velocity study for peripheral demyelination",
+                    "24-hour urine collection for proteinuria"
+                ],
+                answer: 1,
+                rationale: "Chloroquine and hydroxychloroquine accumulate in melanin-rich retinal pigment epithelium, causing irreversible retinopathy ('bull's-eye' maculopathy) and visual field loss. Baseline and periodic ophthalmologic exams are mandatory (Katzung, Ch. 52)."
+            },
+            {
+                id: 23,
+                unit: "Unit II",
+                type: "Scenario",
+                question: "A patient admitted with suspected bacterial sepsis has orders for blood cultures x2 and intravenous piperacillin-tazobactam every 6 hours. In what sequence should the nurse execute these orders?",
+                options: [
+                    "Administer the first dose of piperacillin-tazobactam immediately, then draw blood cultures 2 hours later",
+                    "Obtain both sets of blood cultures from separate venipuncture sites first, then immediately administer the first dose of piperacillin-tazobactam",
+                    "Wait 24 hours for preliminary culture results before starting any antibiotic",
+                    "Draw one blood culture from the existing IV line after infusing the antibiotic"
+                ],
+                answer: 1,
+                rationale: "Specimen collection (blood, urine, sputum cultures) must always be obtained BEFORE administering the first dose of antimicrobial therapy so that antibiotics do not sterilize the sample and mask the causative pathogen, while avoiding any delay in initiating empiric sepsis treatment."
+            },
+            {
+                id: 24,
+                unit: "Unit II",
+                type: "Direct",
+                question: "Which class of bactericidal antibiotics acts by inhibiting bacterial DNA gyrase (topoisomerase II) and topoisomerase IV, thereby preventing bacterial DNA replication and transcription?",
+                options: [
+                    "Macrolides (e.g., Azithromycin)",
+                    "Fluoroquinolones (e.g., Ciprofloxacin, Levofloxacin)",
+                    "Glycopeptides (e.g., Vancomycin)",
+                    "Lincosamides (e.g., Clindamycin)"
+                ],
+                answer: 1,
+                rationale: "Fluoroquinolones inhibit bacterial DNA gyrase (in Gram-negative organisms) and topoisomerase IV (in Gram-positive organisms), causing lethal double-stranded DNA breaks. Macrolides and lincosamides inhibit the 50S ribosomal subunit; vancomycin inhibits cell wall peptidoglycan cross-linking (Lippincott, Ch. 40)."
+            },
+            {
+                id: 25,
+                unit: "Unit II",
+                type: "Direct",
+                question: "Macrolide antibiotics such as erythromycin and clarithromycin inhibit bacterial protein synthesis by reversibly binding to which ribosomal target?",
+                options: [
+                    "30S ribosomal subunit",
+                    "50S ribosomal subunit",
+                    "Penicillin-binding proteins (PBPs)",
+                    "Dihydrofolate reductase enzyme"
+                ],
+                answer: 1,
+                rationale: "Macrolides (erythromycin, clarithromycin, azithromycin) bind reversibly to the 50S subunit of the bacterial 70S ribosome, blocking translocation of peptidyl-tRNA. Aminoglycosides and tetracyclines bind to the 30S subunit (Katzung, Ch. 44)."
+            },
+            {
+                id: 26,
+                unit: "Unit II",
+                type: "Direct",
+                question: "Which neuraminidase inhibitor antiviral drug is effective against both Influenza A and Influenza B viruses when initiated within 48 hours of symptom onset?",
+                options: [
+                    "Oseltamivir (Tamiflu)",
+                    "Zidovudine (AZT)",
+                    "Ganciclovir",
+                    "Rifampin"
+                ],
+                answer: 0,
+                rationale: "Oseltamivir (oral) and zanamivir (inhaled) inhibit viral neuraminidase, preventing release of newly formed Influenza A and B virions from infected host cells. Therapy must begin within 48 hours of symptom onset to shorten illness duration (Lippincott, Ch. 45)."
+            },
 
-  <!-- SLIDE 11 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill warm">Topic 3 • Hospitalized Child</span></div>
-    <h2>10 Functions of Play for Hospitalized Children</h2>
-    <div class="grid-2-weighted">
-      <div class="grid-2" style="gap: 14px;">
-        <div class="card" style="padding: 15px 18px;">
-          <ul class="bullet-list" style="gap: 7px; font-size: 1.02rem;">
-            <li><strong>1.</strong> Reduces anxiety and fear.</li>
-            <li><strong>2.</strong> Provides safe emotional expression.</li>
-            <li><strong>3.</strong> Maintains a sense of normalcy.</li>
-            <li><strong>4.</strong> Reduces hospital boredom.</li>
-            <li><strong>5.</strong> Promotes social interaction.</li>
-          </ul>
-        </div>
-        <div class="card" style="padding: 15px 18px;">
-          <ul class="bullet-list" style="gap: 7px; font-size: 1.02rem;">
-            <li><strong>6.</strong> Improves psychological coping.</li>
-            <li><strong>7.</strong> Helps children understand procedures.</li>
-            <li><strong>8.</strong> Increases cooperation with nurses.</li>
-            <li><strong>9.</strong> Supports ongoing developmental needs.</li>
-            <li><strong>10.</strong> Gives a sense of control and choice.</li>
-          </ul>
-        </div>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 16px;">
-        <div class="card" style="border-left: 6px solid var(--psych-coral); background: rgba(251, 113, 133, 0.1); padding: 16px 20px;">
-          <h3 style="color: #fda4af; font-size: 1.12rem;">❌ Without Supportive Play</h3>
-          <p style="font-size: 1.02rem;">Leads to heightened fear, isolation, boredom, regression, and emotional withdrawal.</p>
-        </div>
-        <div class="card" style="border-left: 6px solid var(--psych-mint); background: rgba(45, 212, 191, 0.14); padding: 16px 20px;">
-          <h3 style="color: var(--psych-mint); font-size: 1.12rem;">✅ With Appropriate Play</h3>
-          <p style="font-size: 1.02rem;">Promotes comfort, emotional expression, engagement, and improved coping—<em>while recognizing play supports care rather than replacing medical pain relief.</em></p>
-        </div>
-      </div>
-    </div>
-  </section>
+            // =====================================================================
+            // UNIT III: DRUGS AFFECTING THE GASTROINTESTINAL SYSTEM (12 MCQs: 10 Scenario, 2 Direct)
+            // =====================================================================
+            {
+                id: 27,
+                unit: "Unit III",
+                type: "Scenario",
+                question: "A 48-year-old patient newly diagnosed with erosive gastroesophageal reflux disease (GERD) is prescribed oral omeprazole 20 mg once daily. When should the nurse instruct the patient to take this medication for maximum efficacy?",
+                options: [
+                    "At bedtime with a glass of milk",
+                    "30 to 60 minutes before breakfast on an empty stomach",
+                    "Immediately after the heaviest meal of the day",
+                    "Simultaneously with liquid aluminum/magnesium antacids"
+                ],
+                answer: 1,
+                rationale: "Proton pump inhibitors (omeprazole, pantoprazole, esomeprazole) are prodrugs that irreversibly inhibit active H+/K+ ATPase proton pumps. Because meals stimulate parietal cell proton pump insertion into the canalicular membrane, PPIs must be taken 30–60 minutes before breakfast for peak activation (Lippincott, Ch. 31)."
+            },
+            {
+                id: 28,
+                unit: "Unit III",
+                type: "Scenario",
+                question: "A 71-year-old female who has been taking high-dose pantoprazole daily for 4 years presents with muscle cramps, a positive Trousseau's sign, and a recent fragility wrist fracture. Which long-term adverse effects of chronic Proton Pump Inhibitor (PPI) therapy explain her presentation?",
+                options: [
+                    "Hyperkalemia and metabolic alkalosis",
+                    "Hypomagnesemia, decreased calcium/vitamin B12 absorption leading to osteoporosis/fractures, and increased risk of Clostridioides difficile infection",
+                    "Severe bronchospasm and bradycardia",
+                    "Hepatic steatosis and gallstone formation"
+                ],
+                answer: 1,
+                rationale: "Chronic suppression of gastric acidity by PPIs impairs intestinal absorption of magnesium (causing hypomagnesemia and neuromuscular irritability), calcium, and vitamin B12 (increasing osteoporosis/hip and wrist fracture risk), and eliminates the gastric acid barrier against C. difficile and pneumonia (Katzung, Ch. 62)."
+            },
+            {
+                id: 29,
+                unit: "Unit III",
+                type: "Scenario",
+                question: "A 55-year-old male taking cimetidine for peptic ulcer disease complains of bilateral breast tenderness and enlargement (gynecomastia), and his INR has unexpectedly risen while on a stable dose of warfarin. Why does switching from cimetidine to famotidine resolve both issues?",
+                options: [
+                    "Famotidine is a proton pump inhibitor with zero renal clearance",
+                    "Famotidine does not possess anti-androgenic activity and does not inhibit hepatic CYP450 enzymes",
+                    "Famotidine acts locally by coating the ulcer crater rather than blocking H2 receptors",
+                    "Famotidine stimulates hepatic synthesis of clotting factors II, VII, IX, and X"
+                ],
+                answer: 1,
+                rationale: "Cimetidine is a potent CYP450 inhibitor (increasing levels of warfarin, phenytoin, theophylline) and blocks androgen receptors (causing gynecomastia and impotence). Famotidine is a selective H2-receptor antagonist without anti-androgenic effects or significant CYP450 inhibition (Lippincott, Ch. 31)."
+            },
+            {
+                id: 30,
+                unit: "Unit III",
+                type: "Scenario",
+                question: "A patient with chronic renal failure and dyspepsia regularly self-medicates with magnesium hydroxide (Milk of Magnesia) and asks if he can take his morning oral levothyroxine and ciprofloxacin at the same time. Which two nursing concerns must be addressed?",
+                options: [
+                    "Magnesium hydroxide is safe in renal failure and enhances ciprofloxacin absorption",
+                    "Magnesium salts can accumulate to toxic hypermagnesemia in renal impairment, and antacids must be spaced at least 2 hours apart from other oral drugs to prevent chelation/impaired absorption",
+                    "Magnesium hydroxide causes severe constipation and should be mixed with aluminum hydroxide",
+                    "Antacids only interact with intravenous medications"
+                ],
+                answer: 1,
+                rationale: "Antacids alter gastric pH and bind (chelate) drugs like fluoroquinolones, tetracyclines, iron, and levothyroxine—requiring a 2-hour separation window. Furthermore, magnesium-containing antacids are contraindicated in severe renal failure due to risk of hypermagnesemia (CNS depression, bradycardia) (Katzung, Ch. 62)."
+            },
+            {
+                id: 31,
+                unit: "Unit III",
+                type: "Scenario",
+                question: "A patient with a duodenal ulcer is prescribed oral sucralfate 1 gram four times daily along with pantoprazole. How does sucralfate work, and how should the nurse schedule these two medications?",
+                options: [
+                    "Sucralfate neutralizes gastric acid; give it 15 minutes after pantoprazole",
+                    "Sucralfate polymerizes in acidic pH to form a protective viscous barrier over the ulcer base; administer it on an empty stomach 1 hour before meals and at least 30–60 minutes apart from PPIs/antacids",
+                    "Sucralfate stimulates prostaglandin E1 synthesis; give it with fatty meals",
+                    "Sucralfate blocks gastrin receptors; give it crushed in orange juice"
+                ],
+                answer: 1,
+                rationale: "Sucralfate requires an acidic environment (pH <4) to form a negatively charged protective paste that adheres to positively charged proteins in the ulcer crater. Taking antacids or PPIs simultaneously raises gastric pH and reduces sucralfate activation, and sucralfate can bind other drugs if not spaced by 2 hours (Lippincott, Ch. 31)."
+            },
+            {
+                id: 32,
+                unit: "Unit III",
+                type: "Scenario",
+                question: "A 28-year-old female taking high-dose naproxen for rheumatoid arthritis requests misoprostol (Cytotec) to prevent NSAID-induced gastric ulcers. Before administering the first dose, what is the nurse's mandatory assessment?",
+                options: [
+                    "Check serum amylase and lipase levels",
+                    "Obtain a negative serum or urine pregnancy test and confirm reliable contraception, as misoprostol is a Category X abortifacient",
+                    "Assess deep tendon reflexes and pupillary light response",
+                    "Measure orthostatic blood pressure in supine and standing positions"
+                ],
+                answer: 1,
+                rationale: "Misoprostol is a synthetic prostaglandin E1 analog that stimulates uterine contractions and cervical ripening, leading to miscarriage, premature birth, or uterine rupture. It is strictly contraindicated in pregnancy (Category X) unless a negative pregnancy test and effective contraception are verified (Lippincott, Ch. 31)."
+            },
+            {
+                id: 33,
+                unit: "Unit III",
+                type: "Scenario",
+                question: "A patient with diabetic gastroparesis receiving intravenous metoclopramide (Reglan) for nausea and delayed gastric emptying begins exhibiting involuntary facial grimacing, lip smacking, and torticollis (neck twisting). Which mechanism accounts for this reaction?",
+                options: [
+                    "Selective antagonism of peripheral 5-HT3 serotonin receptors in the vagus nerve",
+                    "Central blockade of dopamine D2 receptors in the nigrostriatal pathway causing extrapyramidal symptoms (EPS)",
+                    "Excessive muscarinic M3 cholinergic stimulation in the basal ganglia",
+                    "Histamine H1 receptor activation in the vestibular apparatus"
+                ],
+                answer: 1,
+                rationale: "Metoclopramide crosses the blood-brain barrier and blocks central D2 dopamine receptors (in the CTZ and striatum), risking acute dystonia, akathisia, parkinsonism, and irreversible tardive dyskinesia—especially with prolonged use (>12 weeks) or high doses (Katzung, Ch. 62)."
+            },
+            {
+                id: 34,
+                unit: "Unit III",
+                type: "Scenario",
+                question: "A 56-year-old patient with decompensated cirrhosis and hepatic encephalopathy (asterixis and confusion, serum ammonia 145 µmol/L) is prescribed oral lactulose 30 mL three times daily. What clinical finding indicates that lactulose is achieving its intended therapeutic effect?",
+                options: [
+                    "Complete absence of bowel movements for 48 hours",
+                    "2 to 3 soft, formed stools per day accompanied by improved mental alertness and declining serum ammonia",
+                    "Increase in urine output to >150 mL/hr",
+                    "Elevation of stool pH above 8.0"
+                ],
+                answer: 1,
+                rationale: "Lactulose is a non-absorbable synthetic disaccharide fermented by colonic bacteria into lactic and acetic acids. Acidifying the colon converts diffusible ammonia (NH3) into non-absorbable ammonium ions (NH4+) trapped in stool, reducing blood ammonia and resolving hepatic encephalopathy (target: 2–3 soft stools/day) (Lippincott, Ch. 31)."
+            },
+            {
+                id: 35,
+                unit: "Unit III",
+                type: "Scenario",
+                question: "A traveler returning from a rural area presents with fever (39.1°C), severe abdominal cramping, and bloody mucoid diarrhea, and asks for loperamide (Imodium) to stop the bowel movements. Why must the nurse advise against loperamide in this scenario?",
+                options: [
+                    "Loperamide causes severe hypertension in febrile patients",
+                    "Slowing intestinal peristalsis in invasive bacterial diarrhea (e.g., Shigella, Salmonella, E. coli O157:H7) traps enterotoxins and pathogens in the bowel, risking toxic megacolon and sepsis",
+                    "Loperamide is rapidly destroyed by gastric acid in infectious diarrhea",
+                    "Loperamide induces severe osmotic diuresis and hypernatremia"
+                ],
+                answer: 1,
+                rationale: "Loperamide is a peripheral mu-opioid receptor agonist that reduces gut motility. It is contraindicated in acute dysentery (bloody stools, high fever) or C. difficile colitis because inhibiting peristalsis prolongs mucosal contact with invasive organisms and toxins, precipitating toxic megacolon (Katzung, Ch. 62)."
+            },
+            {
+                id: 36,
+                unit: "Unit III",
+                type: "Scenario",
+                question: "DOSAGE CALCULATION: A physician orders 'Pantoprazole 40 mg IV bolus over 2 minutes' for a patient with an acute upper GI bleed. The pharmacy supplies a vial containing 40 mg of pantoprazole powder, and the reconstitution instructions state: 'Reconstitute with 10 mL of 0.9% Sodium Chloride to yield a final concentration of 4 mg/mL.' If the physician later modifies the order to 'Pantoprazole 24 mg IV once,' how many milliliters (mL) of the reconstituted solution should the nurse draw up?",
+                options: [
+                    "4 mL",
+                    "6 mL",
+                    "8 mL",
+                    "10 mL"
+                ],
+                answer: 1,
+                rationale: "Using the standard formula: Desired Dose ÷ Available Concentration = Volume. Desired = 24 mg; Available = 40 mg / 10 mL = 4 mg/mL. Therefore, 24 mg ÷ 4 mg/mL = 6 mL."
+            },
+            {
+                id: 37,
+                unit: "Unit III",
+                type: "Direct",
+                question: "Ondansetron (Zofran) is a first-line antiemetic for chemotherapy-induced and postoperative nausea and vomiting. What is its primary mechanism and site of action?",
+                options: [
+                    "Antagonism of selective 5-HT3 serotonin receptors in the chemoreceptor trigger zone (CTZ) and GI vagal afferents",
+                    "Blockade of neurokinin-1 (NK1) substance P receptors in the nucleus tractus solitarius",
+                    "Antagonism of muscarinic M1 receptors in the vestibular labyrinth",
+                    "Activation of cannabinoid CB1 receptors in the cerebral cortex"
+                ],
+                answer: 0,
+                rationale: "Ondansetron, granisetron, and palonosetron are selective 5-HT3 serotonin receptor antagonists acting both peripherally on vagal nerve terminals in the GI tract and centrally in the CTZ/vomiting center. Note: high IV doses can prolong the QT interval (Lippincott, Ch. 31)."
+            },
+            {
+                id: 38,
+                unit: "Unit III",
+                type: "Direct",
+                question: "How do bulk-forming laxatives such as psyllium (Metamucil) promote bowel evacuation, and what critical administration instruction prevents esophageal or intestinal obstruction?",
+                options: [
+                    "They irritate colonic mucosa directly; administer dry powder followed by sips of water",
+                    "They absorb water in the intestinal lumen to swell and stimulate peristalsis; mix each dose in a full 8-oz (240 mL) glass of water and drink immediately followed by another glass of fluid",
+                    "They inhibit colonic water absorption via cAMP; take at bedtime without fluids",
+                    "They lubricate hard stool with mineral oil; take supine to prevent aspiration"
+                ],
+                answer: 1,
+                rationale: "Bulk-forming laxatives (psyllium, methylcellulose) are hydrophilic colloids that swell with water to increase fecal mass and stretch-induced peristalsis. Without adequate fluid (at least 240 mL), the powder can swell in the esophagus or bowel, causing asphyxiation or intestinal obstruction (Katzung, Ch. 62)."
+            },
 
-  <!-- SLIDE 12 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill mint">Topic 4 • Core Nursing Intervention</span></div>
-    <h2>Therapeutic Play in Pediatric Nursing</h2>
-    <div class="grid-2">
-      <div class="card">
-        <h3>🧸 What is Therapeutic Play?</h3>
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.05rem;">
-          <li><strong>Definition:</strong> Structured, purposeful play guided by a nurse to help a child cope with illness, hospitalization, and medical procedures.</li>
-          <li><strong>Purpose:</strong> Prepares children for procedures, lets them express fears, reduces stress, and restores a feeling of control.</li>
-          <li><strong>How Nurses Use It:</strong> Integrated into bedside assessments, pre-procedure teaching, and emotional support.</li>
-          <li><strong>When Useful:</strong> Before injections, dressing changes, surgery, oxygen therapy, or prolonged admissions.</li>
-        </ul>
-      </div>
-      <div class="card" style="background: rgba(56, 189, 248, 0.08);">
-        <h3>🩺 Practical Nursing Examples</h3>
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.05rem;">
-          <li>💉 Letting a child practice a pretend dressing change on a doll.</li>
-          <li>🧰 Exploring a safe toy medical kit (stethoscope, bandages).</li>
-          <li>🫧 Blowing bubbles before or during a stressful procedure.</li>
-          <li>🖍️ Drawing feelings about being in the hospital.</li>
-          <li>🧸 Using hand puppets to explain upcoming treatment.</li>
-          <li>🩹 Touching safe, sterile gauze or tape before use.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+            // =====================================================================
+            // UNIT IV: DRUGS AFFECTING HEMATOLOGY SYSTEM (12 MCQs: 10 Scenario, 2 Direct)
+            // =====================================================================
+            {
+                id: 39,
+                unit: "Unit IV",
+                type: "Scenario",
+                question: "A 62-year-old patient receiving a continuous intravenous infusion of unfractionated heparin for acute pulmonary embolism has a baseline aPTT of 30 seconds. Six hours after starting the infusion, the repeat aPTT returns at 118 seconds (therapeutic target: 60–80 seconds), and the patient develops epistaxis and hematuria. Which action should the nurse anticipate?",
+                options: [
+                    "Increase the heparin infusion rate by 2 units/kg/hr",
+                    "Stop the heparin infusion immediately, notify the provider, and prepare protamine sulfate as the specific antidote",
+                    "Administer oral phytonadione (Vitamin K1) 10 mg",
+                    "Administer intravenous tranexamic acid and continue heparin at half rate"
+                ],
+                answer: 1,
+                rationale: "Unfractionated heparin is monitored via activated partial thromboplastin time (aPTT; therapeutic goal is 1.5–2.5 times control, ~60–80 sec). An aPTT of 118 sec with active bleeding indicates supratherapeutic anticoagulation. Heparin must be stopped immediately, and its specific chemical antidote is protamine sulfate (1 mg neutralizes ~100 units of heparin) (Lippincott, Ch. 22)."
+            },
+            {
+                id: 40,
+                unit: "Unit IV",
+                type: "Scenario",
+                question: "On day 6 of postoperative unfractionated heparin prophylaxis, a patient's platelet count drops abruptly from 260,000/µL to 88,000/µL (>50% decline), and he develops new swelling and coolness in his left calf. Which life-threatening complication should the nurse suspect?",
+                options: [
+                    "Vitamin K deficiency bleeding",
+                    "Heparin-Induced Thrombocytopenia (HIT) with paradoxical thrombosis",
+                    "Disseminated intravascular coagulation from protamine excess",
+                    "Folate-deficiency megaloblastic anemia"
+                ],
+                answer: 1,
+                rationale: "Heparin-Induced Thrombocytopenia (HIT, Type II) is an immune-mediated reaction (anti-PF4/heparin antibodies) typically occurring 5–10 days after heparin exposure. It causes a >50% fall in platelets AND paradoxical arterial/venous thrombosis ('white clot syndrome'). All heparin (including line flushes and LMWH) must be stopped immediately and switched to a direct thrombin inhibitor (e.g., argatroban) (Katzung, Ch. 34)."
+            },
+            {
+                id: 41,
+                unit: "Unit IV",
+                type: "Scenario",
+                question: "A nurse is preparing to administer subcutaneous enoxaparin (Lovenox) 40 mg to a patient following total knee arthroplasty. Which injection technique is correct to ensure proper absorption and minimize injection-site hematoma?",
+                options: [
+                    "Expel the manufacturer's air bubble from the prefilled syringe and inject into the deltoid muscle",
+                    "Inject into the anterolateral or posterolateral abdominal subcutaneous tissue ('love handles') at a 90-degree angle without expelling the nitrogen air bubble, and do not aspirate or massage afterward",
+                    "Aspirate back for blood return for 10 seconds and massage the site vigorously for 1 minute",
+                    "Inject within 1 cm of the umbilicus using a 45-degree angle"
+                ],
+                answer: 1,
+                rationale: "Enoxaparin (LMWH) prefilled syringes contain a small nitrogen air bubble meant to clear the needle dead space and prevent drug tracking into the dermis (reducing bruising). Inject at 90 degrees into pinched abdominal fat at least 2 inches (5 cm) from the umbilicus; never aspirate or rub/massage the site."
+            },
+            {
+                id: 42,
+                unit: "Unit IV",
+                type: "Scenario",
+                question: "A 54-year-old patient with atrial fibrillation stabilized on oral warfarin (INR = 2.4, target 2.0–3.0) tells the nurse, 'I am starting a strict raw kale, spinach, and broccoli smoothie diet tomorrow to lose weight.' What is the nurse's priority teaching response?",
+                options: [
+                    "Green leafy vegetables have no effect on warfarin; eat as much as you want",
+                    "Avoid all green vegetables completely for the rest of your life",
+                    "Sudden large increases in Vitamin K-rich green leafy vegetables will antagonize warfarin, lower your INR, and increase your stroke risk; maintain a consistent daily intake of Vitamin K",
+                    "Double your warfarin dose on days you drink spinach smoothies"
+                ],
+                answer: 2,
+                rationale: "Warfarin inhibits vitamin K epoxide reductase (VKORC1), blocking activation of clotting factors II, VII, IX, and X. Sudden surges in dietary Vitamin K (spinach, kale, broccoli, green tea) bypass this blockade and decrease INR, risking thromboembolism. Patients should keep dietary Vitamin K consistent rather than eliminating it entirely (Lippincott, Ch. 22)."
+            },
+            {
+                id: 43,
+                unit: "Unit IV",
+                type: "Scenario",
+                question: "A 66-year-old male arrives in the Emergency Department 90 minutes after the sudden onset of right-sided hemiplegia and aphasia. Non-contrast head CT rules out intracranial hemorrhage, confirming acute ischemic stroke, and intravenous alteplase (tPA) is ordered. Which finding in the patient's history is an absolute contraindication to alteplase?",
+                options: [
+                    "Controlled hypertension with current BP of 148/86 mmHg",
+                    "History of intracranial surgery or severe head trauma within the past 3 months",
+                    "Type 2 diabetes mellitus managed with oral metformin",
+                    "Age over 60 years"
+                ],
+                answer: 1,
+                rationale: "Alteplase (recombinant tissue plasminogen activator, tPA) converts plasminogen to plasmin to lyse fibrin clots, carrying a major risk of catastrophic hemorrhage. Absolute contraindications include any prior intracranial hemorrhage, recent intracranial/intraspinal surgery or severe head trauma (<3 months), active internal bleeding, and uncontrolled severe hypertension (>185/110 mmHg) (Katzung, Ch. 34)."
+            },
+            {
+                id: 44,
+                unit: "Unit IV",
+                type: "Scenario",
+                question: "A 26-year-old female with iron-deficiency anemia is prescribed oral ferrous sulfate 325 mg twice daily. Which patient education instruction optimizes iron absorption while minimizing adverse effects?",
+                options: [
+                    "Take with milk or calcium-fortified orange juice at bedtime",
+                    "Take on an empty stomach (1 hour before or 2 hours after meals) with vitamin C (ascorbic acid/orange juice), expect harmless dark greenish-black stools, and use a straw if taking liquid iron",
+                    "Crush enteric-coated iron tablets and mix with antacids to prevent constipation",
+                    "Stop taking the medication immediately if stools turn dark black"
+                ],
+                answer: 1,
+                rationale: "Oral iron (Fe2+) is best absorbed in an acidic environment on an empty stomach enhanced by Vitamin C, whereas dairy, antacids, tea/coffee, and tetracyclines impair absorption. Dark greenish-black stools are harmless and expected (distinct from melena), and liquid iron stains tooth enamel unless taken through a straw (Lippincott, Ch. 30)."
+            },
+            {
+                id: 45,
+                unit: "Unit IV",
+                type: "Scenario",
+                question: "A nurse is ordered to administer intramuscular iron dextran to a patient with severe malabsorption anemia who cannot tolerate oral iron. Which administration technique and precaution are mandatory?",
+                options: [
+                    "Administer a small test dose first to observe for anaphylaxis, then inject deep into the gluteal muscle using the Z-track technique without massaging",
+                    "Inject subcutaneously into the upper arm and massage briskly for 2 minutes",
+                    "Mix iron dextran with heparin in the same syringe",
+                    "Inject rapidly into the deltoid muscle using a 27-gauge, 1/2-inch needle"
+                ],
+                answer: 0,
+                rationale: "Parenteral iron dextran carries a risk of severe IgE-mediated anaphylaxis (requiring a small test dose and resuscitation equipment on standby) and permanently stains superficial skin brown if it leaks along the needle track—necessitating the Z-track intramuscular injection technique (Lippincott, Ch. 30)."
+            },
+            {
+                id: 46,
+                unit: "Unit IV",
+                type: "Scenario",
+                question: "A 69-year-old patient with pernicious anemia caused by autoimmune destruction of gastric parietal cells (lack of intrinsic factor) asks why he must receive lifelong intramuscular cyanocobalamin (Vitamin B12) injections rather than oral B12 tablets. What is the nurse's clearest explanation?",
+                options: [
+                    "Oral Vitamin B12 is destroyed by pancreatic amylase in the duodenum",
+                    "Without gastric intrinsic factor, dietary and standard oral Vitamin B12 cannot be absorbed in the terminal ileum, so parenteral administration bypasses the GI tract to prevent irreversible neurological damage",
+                    "Intramuscular Vitamin B12 stimulates renal erythropoietin production directly",
+                    "Oral Vitamin B12 causes severe gastric ulceration"
+                ],
+                answer: 1,
+                rationale: "Absorption of physiological doses of Vitamin B12 in the distal ileum requires binding to intrinsic factor secreted by gastric parietal cells. In pernicious anemia, lack of intrinsic factor prevents GI absorption; lifelong parenteral (or high-dose intranasal) B12 prevents megaloblastic anemia and irreversible subacute combined degeneration of the spinal cord (Katzung, Ch. 33)."
+            },
+            {
+                id: 47,
+                unit: "Unit IV",
+                type: "Scenario",
+                question: "A 60-year-old patient with chronic kidney disease on hemodialysis receiving subcutaneous epoetin alfa (Epogen) three times weekly has a hemoglobin level that rises rapidly from 8.4 g/dL to 12.6 g/dL over 2 weeks, and blood pressure increases from 132/80 to 176/98 mmHg. What is the nurse's priority action?",
+                options: [
+                    "Administer the scheduled dose of epoetin alfa and encourage extra fluid intake",
+                    "Hold the epoetin alfa dose and notify the provider immediately due to risk of severe hypertension, myocardial infarction, and stroke when hemoglobin exceeds 11–12 g/dL",
+                    "Administer oral ferrous sulfate to further boost hemoglobin above 15 g/dL",
+                    "Reassure the patient that rising blood pressure indicates improved kidney recovery"
+                ],
+                answer: 1,
+                rationale: "Erythropoiesis-stimulating agents (epoetin alfa, darbepoetin alfa) increase red blood cell mass and blood viscosity. Targeting hemoglobin >11–12 g/dL or a rapid rise (>1 g/dL in 2 weeks) significantly increases the risk of severe hypertension, seizures, thromboembolism, stroke, and mortality (Lippincott, Ch. 30)."
+            },
+            {
+                id: 48,
+                unit: "Unit IV",
+                type: "Scenario",
+                question: "DOSAGE CALCULATION: A patient weighing 70 kg is prescribed a continuous IV heparin infusion at 1,300 units/hr. The IV bag supplied by the pharmacy contains 25,000 units of heparin in 250 mL of D5W. At what rate in mL/hr should the nurse program the smart infusion pump?",
+                options: [
+                    "10 mL/hr",
+                    "13 mL/hr",
+                    "25 mL/hr",
+                    "18.5 mL/hr"
+                ],
+                answer: 1,
+                rationale: "First determine the concentration: 25,000 units ÷ 250 mL = 100 units/mL. Next calculate the infusion rate: Desired dose (1,300 units/hr) ÷ Concentration (100 units/mL) = 13 mL/hr."
+            },
+            {
+                id: 49,
+                unit: "Unit IV",
+                type: "Direct",
+                question: "How does low-dose aspirin (75–100 mg daily) exert its sustained antiplatelet effect throughout the entire 7-to-10-day lifespan of a circulating platelet?",
+                options: [
+                    "Reversible competitive blockade of platelet P2Y12 ADP receptors",
+                    "Irreversible acetylation and inactivation of platelet cyclooxygenase-1 (COX-1), preventing thromboxane A2 (TXA2) synthesis",
+                    "Direct inhibition of platelet glycoprotein IIb/IIIa fibrinogen receptors",
+                    "Activation of antithrombin III to inactivate Factor Xa"
+                ],
+                answer: 1,
+                rationale: "Aspirin irreversibly acetylates COX-1 in platelets, halting synthesis of thromboxane A2 (a potent platelet aggregator and vasoconstrictor). Because mature platelets lack nuclei and cannot synthesize new COX-1 enzyme, the antiplatelet effect persists for the platelet's entire 7–10 day lifespan (Katzung, Ch. 34)."
+            },
+            {
+                id: 50,
+                unit: "Unit IV",
+                type: "Direct",
+                question: "Why is administering high-dose folic acid monotherapy dangerous in a patient with undiagnosed megaloblastic anemia before ruling out Vitamin B12 deficiency?",
+                options: [
+                    "Folic acid causes acute renal tubular necrosis",
+                    "Folic acid corrects the hematologic anemia (normalizing MCV and hemoglobin) while masking ongoing, irreversible Vitamin B12-induced neurological degeneration",
+                    "Folic acid precipitates severe hemolytic crisis",
+                    "Folic acid antagonizes intrinsic factor secretion"
+                ],
+                answer: 1,
+                rationale: "Folic acid bypasses the methylfolate trap to restore DNA synthesis in bone marrow erythroid precursors, masking the blood smear abnormalities of megaloblastic anemia, but it does NOT prevent progressive demyelination of dorsal and lateral spinal columns caused by Vitamin B12 deficiency (Lippincott, Ch. 30)."
+            },
 
-  <!-- SLIDE 13 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill warm">Topic 4 • Key Clinical Distinction</span></div>
-    <h2>Therapeutic Play vs. Play Therapy</h2>
-    <p class="lead" style="margin-bottom: 14px;">
-      <strong>Important Distinction:</strong> Therapeutic play is a supportive nursing care tool—it is <strong>not</strong> the same as formal psychological play therapy.
-    </p>
-    <div class="grid-2">
-      <div class="card" style="border-top: 6px solid var(--psych-mint);">
-        <h3 style="color: var(--psych-mint);">🩺 Therapeutic Play</h3>
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.05rem;">
-          <li>Often used by <strong>pediatric nurses</strong>.</li>
-          <li>Part of routine bedside nursing care.</li>
-          <li>Supports coping, preparation, expression, and understanding.</li>
-          <li>Involves dolls, toys, medical kits, drawing, or games.</li>
-          <li>Focuses on a <strong>specific healthcare-related need</strong>.</li>
-          <li><em>Example: Nurse uses a teddy bear to show how a dressing will feel.</em></li>
-        </ul>
-      </div>
-      <div class="card" style="border-top: 6px solid var(--psych-warmth);">
-        <h3 style="color: var(--psych-warmth);">🧠 Play Therapy</h3>
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.05rem;">
-          <li>A <strong>specialized therapeutic intervention</strong>.</li>
-          <li>Conducted by trained mental-health or certified play therapists.</li>
-          <li>Uses play within a formal psychotherapeutic relationship.</li>
-          <li>Addresses deeper emotional, behavioral, or psychological difficulties.</li>
-          <li>Requires specialized clinical training and psychological assessment.</li>
-          <li><em>Example: Weekly counseling sessions for severe childhood trauma.</em></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+            // =====================================================================
+            // UNIT V: ANTI-NEOPLASTIC DRUGS (10 MCQs: 8 Scenario, 2 Direct)
+            // =====================================================================
+            {
+                id: 51,
+                unit: "Unit V",
+                type: "Scenario",
+                question: "A 49-year-old patient with osteosarcoma receives high-dose intravenous methotrexate followed 24 hours later by scheduled doses of leucovorin (folinic acid). What is the pharmacologic rationale for administering leucovorin ('leucovorin rescue')?",
+                options: [
+                    "Leucovorin enhances methotrexate penetration across the blood-brain barrier",
+                    "Leucovorin provides reduced tetrahydrofolate directly to healthy bone marrow and GI mucosal cells, bypassing methotrexate's blockade of dihydrofolate reductase to prevent fatal myelosuppression and mucositis",
+                    "Leucovorin alkalinizes the urine to dissolve methotrexate crystals",
+                    "Leucovorin neutralizes free radicals generated in cardiac myocytes"
+                ],
+                answer: 1,
+                rationale: "Methotrexate competitively inhibits dihydrofolate reductase (DHFR), halting tetrahydrofolate production and DNA synthesis in the S-phase. Leucovorin (N5-formyl-THF) is already reduced and bypasses DHFR, selectively rescuing normal host cells from lethal toxicity when given on schedule (Lippincott, Ch. 46)."
+            },
+            {
+                id: 52,
+                unit: "Unit V",
+                type: "Scenario",
+                question: "A patient receiving high-dose intravenous cyclophosphamide for non-Hodgkin lymphoma is prescribed concurrent intravenous mesna and vigorous IV hydration (3 L/day). Which severe toxicity of cyclophosphamide does this regimen specifically prevent?",
+                options: [
+                    "Dose-dependent dilated cardiomyopathy",
+                    "Hemorrhagic cystitis caused by the toxic urinary metabolite acrolein",
+                    "Pulmonary interstitial fibrosis",
+                    "Cerebellar ataxia and dysmetria"
+                ],
+                answer: 1,
+                rationale: "Cyclophosphamide (an alkylating agent) is metabolized to acrolein, which is excreted in urine and causes severe chemical irritation and bleeding of the bladder urothelium (hemorrhagic cystitis). Mesna binds and detoxifies acrolein in the urinary tract, while vigorous hydration and frequent voiding reduce bladder contact time (Katzung, Ch. 54)."
+            },
+            {
+                id: 53,
+                unit: "Unit V",
+                type: "Scenario",
+                question: "A 52-year-old female receiving doxorubicin (Adriamycin) for breast cancer calls the oncology clinic alarmed that her urine turned bright reddish-pink 2 hours after her infusion, and she also reports new shortness of breath when climbing stairs. How should the nurse respond to both symptoms?",
+                options: [
+                    "Reassure her that both red urine and shortness of breath are completely harmless and require no evaluation",
+                    "Explain that red-orange urine for 1–2 days is a harmless, expected effect of doxorubicin's red pigment, but instruct her to come in immediately for cardiac evaluation (echocardiogram/MUGA) because dyspnea signals potential doxorubicin-induced cardiotoxicity",
+                    "Tell her to stop drinking fluids until the urine clears",
+                    "Diagnose hemorrhagic cystitis and prescribe oral ciprofloxacin"
+                ],
+                answer: 1,
+                rationale: "Doxorubicin is an anthracycline antibiotic with a bright red color that harmlessly turns urine/sweat red-orange for 24–48 hours. However, doxorubicin causes cumulative, irreversible free-radical-mediated dilated cardiomyopathy (heart failure); dyspnea, peripheral edema, or S3 gallop requires immediate cardiac assessment (lifetime cumulative limit ~450–550 mg/m2; dexrazoxane is cardioprotective) (Lippincott, Ch. 46)."
+            },
+            {
+                id: 54,
+                unit: "Unit V",
+                type: "Scenario",
+                question: "A patient with acute lymphoblastic leukemia receiving weekly intravenous vincristine reports numbness and tingling ('pins and needles') in his fingers and toes, foot drop, and severe constipation. Which toxicities of vincristine do these findings represent, and what is the most critical route safety rule for vincristine?",
+                options: [
+                    "Dose-limiting peripheral neuropathy and autonomic paralytic ileus; vincristine is for INTRAVENOUS use ONLY and is universally fatal if administered intrathecally",
+                    "Nephrotoxicity and ototoxicity; administer via intrathecal lumbar puncture",
+                    "Severe myelosuppression; administer intramuscularly into the gluteus maximus",
+                    "Hepatotoxicity; mix with oral lactulose"
+                ],
+                answer: 0,
+                rationale: "Vincristine (a vinca alkaloid inhibiting microtubule polymerization in M-phase) causes dose-limiting peripheral and autonomic neuropathy (paresthesias, loss of Achilles reflex, paralytic ileus/constipation) rather than severe marrow suppression. Crucially, vincristine must NEVER be given intrathecally (causes fatal ascending myeloencephalopathy) (Katzung, Ch. 54)."
+            },
+            {
+                id: 55,
+                unit: "Unit V",
+                type: "Scenario",
+                question: "Ten days after receiving combination myelosuppressive chemotherapy (the expected leukocyte 'nadir'), a patient presents with a single oral temperature of 38.5°C (101.3°F) and an Absolute Neutrophil Count (ANC) of 320 cells/mm3. What is the nurse's immediate priority?",
+                options: [
+                    "Administer oral acetaminophen and discharge the patient home to rest",
+                    "Treat as an oncologic emergency (febrile neutropenia): place in protective isolation, draw blood/urine cultures immediately, and initiate empiric broad-spectrum IV antibiotics within 60 minutes",
+                    "Provide fresh garden flowers and raw fruit salad to boost morale and nutrition",
+                    "Measure rectal temperature every hour to confirm fever"
+                ],
+                answer: 1,
+                rationale: "Febrile neutropenia (single temperature ≥38.3°C or ≥38.0°C for 1 hr with ANC <500/mm3) at the chemotherapy nadir (typically days 7–14) is a life-threatening emergency. Because neutropenic patients lack pus/inflammatory signs, sepsis progresses rapidly; prompt cultures and empiric IV antipseudomonal antibiotics are vital. Avoid rectal temperatures, fresh flowers, and raw unwashed produce."
+            },
+            {
+                id: 56,
+                unit: "Unit V",
+                type: "Scenario",
+                question: "During a peripheral intravenous infusion of doxorubicin (a known vesicant), the patient reports burning pain at the catheter site, and the nurse notices swelling and loss of blood return. What is the immediate sequence of nursing actions for vesicant extravasation?",
+                options: [
+                    "Flush the catheter with 20 mL of normal saline to clear the vein, then remove the cannula",
+                    "Stop the infusion immediately, leave the IV catheter in place to aspirate any residual drug, notify the provider for antidote administration (e.g., dexrazoxane/cold compress), and elevate the extremity",
+                    "Apply a hot heating pad directly over the site and continue infusing slowly",
+                    "Pull the IV catheter out immediately while the pump is still running"
+                ],
+                answer: 1,
+                rationale: "Vesicant extravasation causes severe tissue necrosis and blistering. The nurse must STOP the infusion immediately, disconnect the tubing while leaving the cannula in place to aspirate residual drug from the tissue pocket, administer the specific antidote (e.g., IV dexrazoxane or topical DMSO/cold compress for anthracyclines; hyaluronidase/warm compress for vinca alkaloids), remove the cannula, and elevate the limb."
+            },
+            {
+                id: 57,
+                unit: "Unit V",
+                type: "Scenario",
+                question: "While priming an IV line with paclitaxel in the oncology unit, a small amount of the liquid spills onto the countertop. According to OSHA and Oncology Nursing Society (ONS) hazardous drug safety guidelines, how should the nurse manage this spill?",
+                options: [
+                    "Wipe it up with regular dry paper towels wearing a single pair of standard latex exam gloves",
+                    "Isolate the area, don full chemotherapy PPE (double nitrile chemo-tested gloves, impermeable gown, eye/face shield, N95/respirator if aerosolized), use a dedicated Chemotherapy Spill Kit, and dispose of all materials in a yellow hazardous chemo waste container",
+                    "Spray the spill with alcohol-based hand sanitizer and mop with standard floor cleaner",
+                    "Leave the spill to air-dry before wiping with a damp cloth"
+                ],
+                answer: 1,
+                rationale: "Antineoplastic agents are carcinogenic, teratogenic, and mutagenic hazardous drugs. Spills require isolating the area, wearing full hazardous-drug PPE (double chemo gloves, non-permeable gown, face shield), cleaning from outer edges inward with spill kit absorbent pads, and sealing all waste in yellow hazardous chemotherapy containers."
+            },
+            {
+                id: 58,
+                unit: "Unit V",
+                type: "Scenario",
+                question: "DOSAGE CALCULATION: A patient with testicular cancer is prescribed intravenous cisplatin at a dose of 20 mg/m2 daily for 5 days. Based on the patient's height and weight, his Body Surface Area (BSA) is calculated to be 1.85 m2. How many milligrams (mg) of cisplatin should the nurse administer per daily dose?",
+                options: [
+                    "20 mg",
+                    "37 mg",
+                    "42.5 mg",
+                    "185 mg"
+                ],
+                answer: 1,
+                rationale: "Chemotherapy doses are commonly calculated based on Body Surface Area (BSA): Dose = Ordered dose per m2 × Patient's BSA. Here, 20 mg/m2 × 1.85 m2 = 37 mg per daily dose."
+            },
+            {
+                id: 59,
+                unit: "Unit V",
+                type: "Direct",
+                question: "Which antineoplastic drug is classified as a cell-cycle-specific antimetabolite that exerts its cytotoxic activity specifically during the S-phase (DNA synthesis phase) of the cell cycle?",
+                options: [
+                    "Cyclophosphamide",
+                    "Cisplatin",
+                    "Methotrexate",
+                    "Doxorubicin"
+                ],
+                answer: 2,
+                rationale: "Antimetabolites (methotrexate, 5-fluorouracil, cytarabine, gemcitabine) are cell-cycle-specific agents acting predominantly in the S-phase by mimicking purines/pyrimidines or inhibiting folate metabolism. Alkylating agents (cyclophosphamide), platinum analogs (cisplatin), and anthracyclines (doxorubicin) are cell-cycle non-specific (Lippincott, Ch. 46)."
+            },
+            {
+                id: 60,
+                unit: "Unit V",
+                type: "Direct",
+                question: "Cisplatin is a platinum-containing alkylating-like agent widely used for ovarian, testicular, and lung cancers. Which two characteristic organ toxicities require aggressive IV hydration, mannitol diuresis, and baseline audiometry?",
+                options: [
+                    "Pulmonary fibrosis and hemorrhagic cystitis",
+                    "Severe nephrotoxicity (acute tubular necrosis) and ototoxicity (tinnitus/high-frequency hearing loss)",
+                    "Dilated cardiomyopathy and red urine",
+                    "Peripheral neuropathy and paralytic ileus"
+                ],
+                answer: 1,
+                rationale: "Cisplatin causes dose-limiting proximal renal tubular nephrotoxicity (prevented by aggressive pre- and post-hydration with normal saline ± mannitol, plus amifostine) and irreversible cochlear ototoxicity, along with severe emetogenicity (Katzung, Ch. 54)."
+            }
+        ];
 
-  <!-- SLIDE 14 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill">Topic 5 • Nursing Management</span></div>
-    <h2>Play as a Tool in Pediatric Nursing Management</h2>
-    <div class="grid-2">
-      <div class="card">
-        <h3>📋 10 Clinical Uses in Nursing Care</h3>
-        <div class="grid-2" style="gap: 10px;">
-          <ul class="bullet-list" style="gap: 5px; font-size: 0.98rem;">
-            <li><strong>1.</strong> Assessment</li>
-            <li><strong>2.</strong> Procedure preparation</li>
-            <li><strong>3.</strong> Distraction</li>
-            <li><strong>4.</strong> Emotional expression</li>
-            <li><strong>5.</strong> Building trust</li>
-          </ul>
-          <ul class="bullet-list" style="gap: 5px; font-size: 0.98rem;">
-            <li><strong>6.</strong> Promoting cooperation</li>
-            <li><strong>7.</strong> Health education</li>
-            <li><strong>8.</strong> Supporting coping</li>
-            <li><strong>9.</strong> Comfort &amp; relaxation</li>
-            <li><strong>10.</strong> Developmental support</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card">
-        <h3>🧸 Bedside Application Examples</h3>
-        <ul class="bullet-list" style="gap: 7px; font-size: 0.98rem;">
-          <li><strong>Doll:</strong> Demonstrate wound dressing steps.</li>
-          <li><strong>Toy Stethoscope:</strong> Introduce chest exam playfully.</li>
-          <li><strong>Bubble Blowing:</strong> Distraction &amp; deep breathing.</li>
-          <li><strong>Storytelling:</strong> Explain why cleaning a wound helps.</li>
-          <li><strong>Drawing:</strong> Assess hidden worries or pain location.</li>
-          <li><strong>Puppet Play:</strong> Encourage shy children to talk.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="workflow-steps">
-      <div class="wf-node">1. Assess the Child</div>
-      <div class="wf-node">2. Choose Suitable Play</div>
-      <div class="wf-node">3. Explain &amp; Demonstrate</div>
-      <div class="wf-node">4. Encourage Participation</div>
-      <div class="wf-node">5. Evaluate Response</div>
-    </div>
-  </section>
+        // =========================================================================
+        // APPLICATION STATE
+        // =========================================================================
+        let userAnswers = {}; // { questionId: selectedOptionIndex }
+        let currentUnitFilter = 'ALL';
+        let isExamMode = false;
+        let examSubmitted = false;
+        let timerInterval = null;
+        let secondsRemaining = 3600; // 60 minutes for 60 MCQs
 
-  <!-- SLIDE 15 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill">Topic 5 • Procedural Care</span></div>
-    <h2>Using Play Before, During &amp; After Procedures</h2>
-    <div class="grid-3">
-      <div class="card" style="border-top: 6px solid var(--psych-sky);">
-        <h3>🕒 Before Procedure</h3>
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.02rem;">
-          <li>Explain using simple pictures or toys.</li>
-          <li>Demonstrate steps on a doll first.</li>
-          <li>Let the child ask questions freely.</li>
-          <li>Offer suitable choices (e.g., choice of bandage color).</li>
-        </ul>
-      </div>
-      <div class="card" style="border-top: 6px solid var(--psych-warmth);">
-        <h3 style="color: var(--psych-warmth);">⚡ During Procedure</h3>
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.02rem;">
-          <li>Use active distraction (bubbles, pinwheel, counting).</li>
-          <li>Encourage slow breathing games.</li>
-          <li>Allow a favorite comfort object.</li>
-          <li>Maintain calm, supportive communication and clinical safety.</li>
-        </ul>
-      </div>
-      <div class="card" style="border-top: 6px solid var(--psych-mint);">
-        <h3 style="color: var(--psych-mint);">🌟 After Procedure</h3>
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.02rem;">
-          <li>Praise coping and effort honestly.</li>
-          <li>Encourage expression of feelings.</li>
-          <li>Provide comfort and parent reassurance.</li>
-          <li>Allow calming play and evaluate response.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="card" style="margin-top: 16px; border-left: 6px solid var(--psych-coral); background: rgba(251, 113, 133, 0.1); padding: 14px 20px;">
-      <p style="font-size: 1.05rem;">
-        <strong>⚠️ Clinical Safety Note:</strong> Therapeutic play enhances coping, but it <strong>never replaces</strong> prescribed analgesia (pain relief), informed consent/assent, aseptic technique, or clinical safety precautions.
-      </p>
-    </div>
-  </section>
+        // =========================================================================
+        // RENDERING ENGINE
+        // =========================================================================
+        function renderMCQs() {
+            const container = document.getElementById('mcqContainer');
+            const filtered = currentUnitFilter === 'ALL'
+                ? mcqDatabase
+                : mcqDatabase.filter(q => q.unit === currentUnitFilter);
 
-  <!-- SLIDE 16 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill coral">Interactive Simulation</span></div>
-    <h2>You Are the Nurse! 🩺</h2>
-    <div class="sim-container" id="simContainer">
-      <!-- Scene 1: Situation -->
-      <div id="simScene1">
-        <div style="font-size: 3rem; margin-bottom: 8px;">🧸🏥</div>
-        <h3 style="color: var(--psych-sky); font-size: 1.32rem; margin-bottom: 10px;">Scene 1: The Situation</h3>
-        <p style="font-size: 1.15rem; color: var(--text-soft); max-width: 780px; margin: 0 auto 18px auto; line-height: 1.55;">
-          A 4-year-old child needs a dressing change. The child is crying, frightened, and refusing help while holding a teddy bear.
-        </p>
-        <div style="font-size: 1.25rem; font-weight: 800; color: var(--psych-warmth); margin-bottom: 18px;">
-          "YOU ARE THE NURSE. WHAT WILL YOU DO?"
-        </div>
-        <button class="primary-action-btn" type="button" onclick="simGoToScene2()">Start Audience Challenge ⚡</button>
-      </div>
+            container.innerHTML = filtered.map(q => {
+                const selectedIdx = userAnswers[q.id];
+                const isAnswered = selectedIdx !== undefined;
+                const showFeedback = isAnswered && (!isExamMode || examSubmitted);
 
-      <!-- Scene 2: Audience Challenge -->
-      <div id="simScene2" style="display: none;">
-        <h3 style="color: var(--psych-warmth); font-size: 1.2rem; margin-bottom: 10px;">Scene 2: Class Vote</h3>
-        <p style="font-size: 1.05rem; color: var(--text-muted); margin-bottom: 14px;">Choose the best nursing response:</p>
-        <div class="sim-options-grid">
-          <button class="sim-opt-card" type="button" onclick="simVote('A', this)">
-            <strong>A</strong><br>Start the dressing change right away without waiting.
-          </button>
-          <button class="sim-opt-card" type="button" onclick="simVote('B', this)">
-            <strong>B</strong><br>Tell the child to stop crying immediately.
-          </button>
-          <button class="sim-opt-card" type="button" onclick="simVote('C', this)">
-            <strong>C</strong><br>Approach gently, explain simply, and use a teddy bear for play.
-          </button>
-        </div>
-      </div>
+                // Badge styling based on unit
+                const unitBadgeStyles = {
+                    'Unit I': 'bg-sky-50 text-sky-800 border-sky-200',
+                    'Unit II': 'bg-teal-50 text-teal-800 border-teal-200',
+                    'Unit III': 'bg-indigo-50 text-indigo-800 border-indigo-200',
+                    'Unit IV': 'bg-rose-50 text-rose-800 border-rose-200',
+                    'Unit V': 'bg-amber-50 text-amber-800 border-amber-200'
+                };
 
-      <!-- Scene 3 & 4: Answer Reveal & Live Demonstration -->
-      <div id="simScene34" style="display: none; text-align: left;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <h3 style="color: var(--psych-mint);">Scene 3 &amp; 4: The Best Approach in Action</h3>
-          <span class="pill mint">Option C Selected</span>
-        </div>
-        <div class="card" style="background: rgba(45, 212, 191, 0.12); border-color: var(--psych-mint); margin-bottom: 14px; padding: 14px 18px;">
-          <strong style="color: var(--psych-mint);">Why Option C Works Best:</strong>
-          <ul class="bullet-list" style="margin-top: 6px; font-size: 0.98rem; gap: 4px;">
-            <li>Builds trust, respects feelings, uses simple language, and involves play to lower fear.</li>
-          </ul>
-        </div>
-        <div style="background: rgba(0,0,0,0.4); border-radius: 14px; padding: 16px; min-height: 85px; font-family: monospace; font-size: 1.02rem; color: #7dd3fc;" id="simSpeechLog">
-          🩺 Nurse: Kneeling down at eye level...
-        </div>
-        <div style="margin-top: 14px; text-align: center;">
-          <button class="primary-action-btn" type="button" onclick="simGoToScene5()">View Before &amp; After →</button>
-        </div>
-      </div>
+                const typeBadge = q.type === 'Scenario'
+                    ? `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Clinical Scenario</span>`
+                    : `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">High-Yield Core</span>`;
 
-      <!-- Scene 5: Before and After Transformation -->
-      <div id="simScene5" style="display: none;">
-        <h3 style="color: var(--psych-sky); font-size: 1.2rem; margin-bottom: 12px;">Scene 5: Before &amp; After Care</h3>
-        <div class="grid-2" style="text-align: left; gap: 14px; margin-bottom: 16px;">
-          <div class="card" style="border-left: 6px solid var(--psych-coral); background: rgba(251, 113, 133, 0.1);">
-            <h4 style="color: #fda4af; margin-bottom: 8px;">❌ BEFORE Support</h4>
-            <ul class="bullet-list" style="font-size: 0.98rem; gap: 4px;">
-              <li>Scared &amp; crying.</li>
-              <li>Clinging tightly to toy.</li>
-              <li>Refusing all care.</li>
-            </ul>
-          </div>
-          <div class="card" style="border-left: 6px solid var(--psych-mint); background: rgba(45, 212, 191, 0.12);">
-            <h4 style="color: var(--psych-mint); margin-bottom: 8px;">✅ AFTER Gentle Play &amp; Communication</h4>
-            <ul class="bullet-list" style="font-size: 0.98rem; gap: 4px;">
-              <li>Calmer &amp; supported.</li>
-              <li>Engaging with teddy.</li>
-              <li>Cooperating with care.</li>
-            </ul>
-          </div>
-        </div>
-        <button class="primary-action-btn" type="button" onclick="simGoToScene6()">Audience Reflection →</button>
-      </div>
+                const optionLetters = ['A', 'B', 'C', 'D'];
 
-      <!-- Scene 6: Audience Reflection & Final Message -->
-      <div id="simScene6" style="display: none;">
-        <h3 style="color: var(--psych-warmth); font-size: 1.2rem; margin-bottom: 10px;">Scene 6: Class Reflection</h3>
-        <p style="font-size: 1.08rem; font-weight: 700; color: #fff; margin-bottom: 12px;">"What made the difference?"</p>
-        <div class="team-chips" style="justify-content: center; margin-bottom: 16px;">
-          <span class="team-chip">Empathy</span>
-          <span class="team-chip">Trust</span>
-          <span class="team-chip">Communication</span>
-          <span class="team-chip">Therapeutic Play</span>
-          <span class="team-chip">Choice</span>
-          <span class="team-chip">Support</span>
-        </div>
-        <div class="card glow-quote" style="background: rgba(13, 148, 136, 0.25); border-color: var(--psych-mint); padding: 14px; text-align: center; margin-bottom: 14px;">
-          <p style="font-size: 1.1rem; font-style: italic; font-weight: 800; color: #fef08a;">
-            "We may not always remove a child's fear, but we can make sure they never face it alone."
-          </p>
-          <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;">
-            Communication builds trust. Play builds comfort. Compassion makes care meaningful.
-          </div>
-        </div>
-        <button class="primary-action-btn" type="button" onclick="simReset()">↺ Replay Simulation</button>
-      </div>
-    </div>
-  </section>
+                const optionsHTML = q.options.map((optText, idx) => {
+                    let btnClasses = "w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 text-xs sm:text-sm ";
+                    let letterClasses = "w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 border ";
+                    let statusIcon = "";
 
-  <!-- SLIDE 17 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill mint">Simple Bedside Guide • Easy to Understand</span></div>
-    <h2>The 4-Step Pediatric Bedside Comfort Journey</h2>
-    <p class="lead" style="margin-bottom: 16px;">
-      Click each step below to review the essential clinical actions for calming and supporting a hospitalized child:
-    </p>
-    <div class="journey-stage">
-      <div style="font-size: 2.6rem; margin-bottom: 10px;" id="journeyEmoji">👋</div>
-      <div style="font-size: 1.32rem; font-weight: 800; color: var(--psych-mint); margin-bottom: 10px;" id="journeyTitle">Step 1: Connection &amp; Trust</div>
-      <div id="journeyDesc" style="font-size: 1.15rem; color: #e0f2fe; line-height: 1.6; min-height: 62px; max-width: 820px; margin: 0 auto;">
-        Approach gently at eye level, introduce yourself warmly, use the child's preferred name, and involve parents to establish immediate psychological safety.
-      </div>
-      <div class="journey-steps-row">
-        <button class="j-step-btn active-step" type="button" onclick="selectJourneyStep(1, this)">1️⃣ Connection</button>
-        <button class="j-step-btn" type="button" onclick="selectJourneyStep(2, this)">2️⃣ Communication</button>
-        <button class="j-step-btn" type="button" onclick="selectJourneyStep(3, this)">3️⃣ Preparation</button>
-        <button class="j-step-btn" type="button" onclick="selectJourneyStep(4, this)">4️⃣ Comfort &amp; Praise</button>
-      </div>
-    </div>
-  </section>
+                    if (!showFeedback) {
+                        if (isExamMode && selectedIdx === idx) {
+                            // Selected in Exam Mode (before submission)
+                            btnClasses += "bg-teal-50/80 border-[#0f4c5c] text-slate-900 font-medium ring-1 ring-[#0f4c5c]";
+                            letterClasses += "bg-[#0f4c5c] text-white border-[#0f4c5c]";
+                        } else {
+                            // Unanswered or unselected
+                            btnClasses += "bg-white hover:bg-slate-50 border-slate-200 hover:border-teal-400 text-slate-700 cursor-pointer";
+                            letterClasses += "bg-slate-100 text-slate-600 border-slate-200";
+                        }
+                    } else {
+                        // Feedback revealed (Practice Mode after click OR Exam Mode after submission)
+                        if (idx === q.answer) {
+                            btnClasses += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold shadow-xs";
+                            letterClasses += "bg-emerald-600 text-white border-emerald-600";
+                            statusIcon = `<span class="ml-auto text-emerald-600 font-bold text-xs shrink-0 flex items-center gap-1">✓ Correct</span>`;
+                        } else if (idx === selectedIdx && selectedIdx !== q.answer) {
+                            btnClasses += "bg-rose-50 border-rose-500 text-rose-950 font-medium";
+                            letterClasses += "bg-rose-600 text-white border-rose-600";
+                            statusIcon = `<span class="ml-auto text-rose-600 font-bold text-xs shrink-0 flex items-center gap-1">✕ Your Answer</span>`;
+                        } else {
+                            btnClasses += "bg-slate-50/70 border-slate-200 text-slate-400 opacity-75";
+                            letterClasses += "bg-slate-100 text-slate-400 border-slate-200";
+                        }
+                    }
 
-  <!-- SLIDE 18 -->
-  <section class="slide">
-    <div class="pill-row"><span class="pill mint">Unit IV Finale • Key Takeaways</span></div>
-    <h2>Summary, Key Takeaways &amp; References</h2>
-    <div class="grid-2-weighted">
-      <div class="card">
-        <h3>📌 7 Essential Clinical Takeaways</h3>
-        <ul class="bullet-list" style="gap: 8px; font-size: 1.02rem;">
-          <li><strong>1.</strong> Communicate according to the child's age, developmental level, and needs.</li>
-          <li><strong>2.</strong> Include and support families as trusted care partners.</li>
-          <li><strong>3.</strong> Play is essential for physical, cognitive, language, emotional, and social growth.</li>
-          <li><strong>4.</strong> Play helps hospitalized children cope and express feelings safely.</li>
-          <li><strong>5.</strong> Therapeutic play is a valuable nursing tool at the bedside.</li>
-          <li><strong>6.</strong> Nurses use play to prepare, educate, distract, and support children.</li>
-          <li><strong>7.</strong> Therapeutic play is different from formal psychological play therapy.</li>
-        </ul>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 14px;">
-        <div class="card glow-quote" style="background: linear-gradient(135deg, rgba(13,148,136,0.3), rgba(56,189,248,0.2)); border-color: var(--psych-mint); padding: 16px 20px; text-align: center;">
-          <div class="finale-anim" style="font-size: 2.3rem; margin-bottom: 6px;">
-            🧸 <span class="heartbeat-icon">💖</span> 🩺
-          </div>
-          <p style="font-size: 1.12rem; font-style: italic; font-weight: 800; color: #fef08a;">
-            "For a child, play is more than fun—it is a language of learning, healing and trust."
-          </p>
-        </div>
-        <div class="card" style="padding: 14px 18px;">
-          <h3 style="font-size: 1.02rem; color: var(--psych-sky);">📚 Credible References</h3>
-          <ul style="padding-left: 16px; font-size: 0.88rem; line-height: 1.45; color: var(--text-muted);">
-            <li>Hockenberry, M. J., &amp; Wilson, D. (2019). <em>Wong's Nursing Care of Infants and Children</em> (11th ed.). Elsevier.</li>
-            <li>Kyle, T., &amp; Carman, S. (2020). <em>Essentials of Pediatric Nursing</em> (4th ed.). Wolters Kluwer.</li>
-            <li>American Academy of Pediatrics (AAP). (2021). <em>Child Life Services &amp; Therapeutic Play in Hospitalized Children</em>.</li>
-            <li>World Health Organization (WHO). (2022). <em>Standards for Improving Quality of Care for Children and Young Adolescents in Health Facilities</em>.</li>
-          </ul>
-        </div>
-        <div class="finale-anim" style="text-align: center; padding: 4px;">
-          <div style="font-size: 1.95rem; font-weight: 800; background: linear-gradient(90deg, #2dd4bf, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-            THANK YOU! ✨
-          </div>
-          <div style="font-size: 1.12rem; color: var(--text-white); font-weight: 700;">
-            Created &amp; Managed by Mudassir Khan
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+                    const disabledAttr = (showFeedback && !isExamMode) || examSubmitted ? 'disabled' : '';
 
-</main>
+                    return `
+                        <button type="button" ${disabledAttr} onclick="selectOption(${q.id}, ${idx})" class="${btnClasses}">
+                            <span class="${letterClasses}">${optionLetters[idx]}</span>
+                            <span class="flex-1 leading-relaxed">${optText}</span>
+                            ${statusIcon}
+                        </button>
+                    `;
+                }).join('');
 
-<!-- Footer Controls -->
-<footer class="nav-footer">
-  <div class="nav-group">
-    <button class="nav-btn" type="button" onclick="restartDeck()">↺ Restart</button>
-    <button class="nav-btn desktop-only" type="button" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-  </div>
-  <div class="desktop-only" style="font-size: 0.92rem; color: var(--text-muted); font-weight: 600;">
-    Swipe or Use <strong>← / →</strong>
-  </div>
-  <div class="nav-group">
-    <button class="nav-btn" type="button" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
-    <button class="nav-btn next-highlight" type="button" id="nextBtn" onclick="changeSlide(1)">Next Slide →</button>
-  </div>
-</footer>
+                const rationaleHTML = showFeedback ? `
+                    <div class="mt-4 p-4 rounded-xl bg-slate-50 border-l-4 ${selectedIdx === q.answer ? 'border-emerald-500' : 'border-amber-500'} text-xs sm:text-sm text-slate-700">
+                        <div class="flex items-center gap-1.5 font-bold text-[#0f4c5c] mb-1">
+                            <svg class="w-4 h-4 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                            <span>Clinical Rationale &amp; UHS Exam Pearl:</span>
+                        </div>
+                        <p class="leading-relaxed text-slate-700">${q.rationale}</p>
+                    </div>
+                ` : '';
 
-<!-- Overview Modal -->
-<div class="modal-overlay" id="overviewModal" onclick="if(event.target===this) closeOverview()">
-  <div class="modal-box">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-      <h2 style="margin-bottom: 0;">📑 Slide Navigator (18 Slides)</h2>
-      <button class="hdr-btn" type="button" onclick="closeOverview()">✕ Close</button>
-    </div>
-    <div class="overview-grid" id="overviewGrid"></div>
-  </div>
-</div>
+                return `
+                    <article id="card-q-${q.id}" class="mcq-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-[#0f4c5c] text-white text-xs font-extrabold tracking-wide">
+                                    Q${q.id} of 60
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${unitBadgeStyles[q.unit]}">
+                                    ${q.unit}
+                                </span>
+                            </div>
+                            ${typeBadge}
+                        </div>
 
-<script>
-  /* Password Gate */
-  function verifyPassword() {
-    const val = document.getElementById('gatePassInput').value.trim();
-    const err = document.getElementById('gateError');
-    if (val === 'group4') {
-      document.getElementById('passwordGate').style.display = 'none';
-    } else {
-      err.style.display = 'block';
-      document.getElementById('gatePassInput').focus();
-    }
-  }
-  document.getElementById('gatePassInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') verifyPassword();
-  });
+                        <h2 class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-4">
+                            ${q.question}
+                        </h2>
 
-  const slides = document.querySelectorAll('.slide');
-  const progressBar = document.getElementById('progressBar');
-  const slideCounter = document.getElementById('slideCounter');
-  const prevBtn = document.getElementById('prevBtn');
-  const nextBtn = document.getElementById('nextBtn');
-  let currentIdx = 0;
-  let slideDirection = 'next';
+                        <div class="space-y-2.5">
+                            ${optionsHTML}
+                        </div>
 
-  const slideTitles = [
-    "1. Title & Group 04 Introduction",
-    "2. Learning Objectives",
-    "3. Quick Question: Why Did Ali Refuse?",
-    "4. Intro to Pediatric Communication",
-    "5. Guidelines for Communicating with Children",
-    "6. Communication by Age & Development",
-    "7. Communication with Families",
-    "8. Communication Do's & Don'ts",
-    "9. Role of Play in Growth & Development",
-    "10. Types of Play in Child Development",
-    "11. Functions of Play in Hospital",
-    "12. Therapeutic Play",
-    "13. Therapeutic Play vs. Play Therapy",
-    "14. Play in Nursing Management",
-    "15. Play Before, During & After Procedures",
-    "16. You Are the Nurse! Simulation",
-    "17. Bedside Comfort Journey",
-    "18. Summary, Takeaways & References"
-  ];
+                        ${rationaleHTML}
+                    </article>
+                `;
+            }).join('');
 
-  function updateDeck() {
-    slides.forEach((s, i) => {
-      s.classList.remove('active', 'anim-next', 'anim-prev');
-      if (i === currentIdx) {
-        s.classList.add('active', slideDirection === 'prev' ? 'anim-prev' : 'anim-next');
-        s.scrollTop = 0;
-      }
-    });
-    progressBar.style.width = `${((currentIdx + 1) / slides.length) * 100}%`;
-    slideCounter.textContent = `${currentIdx + 1} / ${slides.length}`;
-    prevBtn.disabled = currentIdx === 0;
-    nextBtn.disabled = currentIdx === slides.length - 1;
-  }
+            updateStats();
+        }
 
-  function changeSlide(delta) {
-    const target = currentIdx + delta;
-    if (target >= 0 && target < slides.length) {
-      slideDirection = delta > 0 ? 'next' : 'prev';
-      currentIdx = target;
-      updateDeck();
-    }
-  }
+        // =========================================================================
+        // INTERACTION HANDLERS
+        // =========================================================================
+        function selectOption(questionId, optionIndex) {
+            if (examSubmitted) return;
+            // In Practice mode, lock once answered so user gets immediate feedback
+            if (!isExamMode && userAnswers[questionId] !== undefined) return;
 
-  function goToSlide(idx) {
-    slideDirection = idx >= currentIdx ? 'next' : 'prev';
-    currentIdx = idx;
-    updateDeck();
-    closeOverview();
-  }
+            userAnswers[questionId] = optionIndex;
+            renderMCQs();
+        }
 
-  function restartDeck() {
-    slideDirection = 'prev';
-    currentIdx = 0;
-    updateDeck();
-  }
+        function updateStats() {
+            const attemptedCount = Object.keys(userAnswers).length;
+            let correctCount = 0;
 
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
-    } else {
-      document.exitFullscreen().catch(() => {});
-    }
-  }
+            for (const [qId, ansIdx] of Object.entries(userAnswers)) {
+                const question = mcqDatabase.find(item => item.id === Number(qId));
+                if (question && question.answer === ansIdx) {
+                    correctCount++;
+                }
+            }
 
-  /* Custom Touch Swipe Navigation for Mobile & Tablet */
-  let touchStartX = 0;
-  let touchStartY = 0;
-  const deckEl = document.getElementById('deck');
+            const scoreEl = document.getElementById('scoreDisplay');
+            const attemptedEl = document.getElementById('attemptedDisplay');
+            const progressEl = document.getElementById('progressBar');
 
-  deckEl.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-    touchStartY = e.changedTouches[0].screenY;
-  }, { passive: true });
+            if (isExamMode && !examSubmitted) {
+                scoreEl.textContent = '?';
+            } else {
+                scoreEl.textContent = correctCount;
+            }
+            attemptedEl.textContent = attemptedCount;
 
-  deckEl.addEventListener('touchend', (e) => {
-    if (document.getElementById('passwordGate').style.display !== 'none') return;
-    if (document.getElementById('overviewModal').classList.contains('open')) return;
+            const pct = Math.round((attemptedCount / mcqDatabase.length) * 100);
+            progressEl.style.width = `${pct}%`;
+        }
 
-    const dx = e.changedTouches[0].screenX - touchStartX;
-    const dy = e.changedTouches[0].screenY - touchStartY;
+        function filterUnit(unit) {
+            currentUnitFilter = unit;
 
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      if (dx < 0) {
-        changeSlide(1);
-      } else {
-        changeSlide(-1);
-      }
-    }
-  }, { passive: true });
+            // Update active tab styling
+            document.querySelectorAll('.unit-tab').forEach(btn => {
+                if (btn.dataset.unit === unit) {
+                    btn.className = "unit-tab active shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0f4c5c] text-white transition cursor-pointer";
+                } else {
+                    btn.className = "unit-tab shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
+                }
+            });
 
-  document.addEventListener('keydown', (e) => {
-    if (document.getElementById('passwordGate').style.display !== 'none') return;
-    if (document.getElementById('overviewModal').classList.contains('open')) {
-      if (e.key === 'Escape') closeOverview();
-      return;
-    }
-    if (e.key === 'ArrowRight' || e.key === ' ') {
-      e.preventDefault();
-      changeSlide(1);
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      changeSlide(-1);
-    }
-  });
+            renderMCQs();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-  /* Slide 3 Tricky Toddler Choice Hook */
-  function triggerTrickyHook(btn, choice) {
-    const all = btn.parentElement.querySelectorAll('.hook-option');
-    all.forEach(b => b.classList.remove('correct', 'wrong'));
-    const res = document.getElementById('hookResult');
-    const fill = document.getElementById('stressFill');
-    const pct = document.getElementById('stressPct');
-    const emoji = document.getElementById('hookEmoji');
-    const status = document.getElementById('hookStatus');
+        // =========================================================================
+        // PRACTICE MODE VS TIMED MOCK EXAM MODE
+        // =========================================================================
+        function toggleExamMode() {
+            isExamMode = !isExamMode;
+            const modeLabel = document.getElementById('modeLabel');
+            const examBanner = document.getElementById('examBanner');
 
-    res.classList.add('show');
-    if (choice === 'B') {
-      btn.classList.add('correct');
-      fill.style.width = '15%';
-      fill.style.background = 'linear-gradient(90deg, #0d9488, #2dd4bf)';
-      pct.textContent = '15% (Cooperating!)';
-      pct.style.color = '#5eead4';
-      emoji.textContent = '🥳🥤';
-      status.textContent = 'CHILD AUTONOMY RESPECTED!';
-      status.style.color = '#5eead4';
-      res.style.borderColor = '#2dd4bf';
-      res.innerHTML = `<strong>✅ Clinical Insight (Option B):</strong> Never give toddlers an open yes/no choice ("Do you want to take medicine?") when it's not optional. Offering a <strong>controlled choice</strong> ("Red cup or blue cup?") gives them a sense of control and stops resistance instantly!`;
-    } else {
-      btn.classList.add('wrong');
-      fill.style.width = '96%';
-      fill.style.background = 'linear-gradient(90deg, #e11d48, #fb7185)';
-      pct.textContent = '96% (Refusal!)';
-      pct.style.color = '#fda4af';
-      emoji.textContent = '😭🚫';
-      status.textContent = 'POWER STRUGGLE';
-      status.style.color = '#fda4af';
-      res.style.borderColor = '#fb7185';
-      res.innerHTML = choice === 'A'
-        ? `<strong>⚠️ Avoid Threats (Option A):</strong> Threatening children increases fear and tears. Try <strong>Option B</strong>!`
-        : `<strong>⚠️ Never Call Medicine "Candy" (Option C):</strong> This is dangerous and can lead to accidental poisoning at home. Try <strong>Option B</strong>!`;
-    }
-  }
+            if (isExamMode) {
+                modeLabel.textContent = "Exam Mode";
+                examBanner.classList.remove('hidden');
+                examSubmitted = false;
+                startTimer();
+            } else {
+                modeLabel.textContent = "Practice Mode";
+                examBanner.classList.add('hidden');
+                stopTimer();
+            }
+            renderMCQs();
+        }
 
-  /* Slide 16 Simulation Logic */
-  function simGoToScene2() {
-    document.getElementById('simScene1').style.display = 'none';
-    document.getElementById('simScene2').style.display = 'block';
-  }
+        function startTimer() {
+            stopTimer();
+            secondsRemaining = 3600; // 60 mins
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                secondsRemaining--;
+                updateTimerDisplay();
+                if (secondsRemaining <= 0) {
+                    stopTimer();
+                    submitExam();
+                }
+            }, 1000);
+        }
 
-  function simVote(choice, btn) {
-    const cards = document.querySelectorAll('.sim-opt-card');
-    cards.forEach(c => {
-      c.style.pointerEvents = 'none';
-      if (c.textContent.includes('C')) c.classList.add('correct-reveal');
-      else c.classList.add('wrong-reveal');
-    });
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
 
-    setTimeout(() => {
-      document.getElementById('simScene2').style.display = 'none';
-      document.getElementById('simScene34').style.display = 'block';
-      runSimDemoLog();
-    }, 900);
-  }
+        function updateTimerDisplay() {
+            const mins = Math.floor(secondsRemaining / 60).toString().padStart(2, '0');
+            const secs = (secondsRemaining % 60).toString().padStart(2, '0');
+            document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+        }
 
-  function runSimDemoLog() {
-    const log = document.getElementById('simSpeechLog');
-    const steps = [
-      "🩺 Nurse: 'I can see that you're scared. That's okay.'",
-      "🩺 Nurse: 'Would you like to help me take care of Teddy first?'",
-      "🧸 Child: 'Can Teddy have a bandage?'",
-      "🩺 Nurse: 'Yes! Let's put Teddy's bandage on together.'",
-      "✨ (Nurse applies pretend bandage to Teddy as child watches and engages)..."
-    ];
-    let i = 0;
-    log.innerHTML = steps[0];
-    const timer = setInterval(() => {
-      i++;
-      if (i < steps.length) {
-        log.innerHTML += "<br>" + steps[i];
-      } else {
-        clearInterval(timer);
-      }
-    }, 1100);
-  }
+        function submitExam() {
+            examSubmitted = true;
+            stopTimer();
+            renderMCQs();
+            showResultModal();
+        }
 
-  function simGoToScene5() {
-    document.getElementById('simScene34').style.display = 'none';
-    document.getElementById('simScene5').style.display = 'block';
-  }
+        // =========================================================================
+        // RESULT SCORECARD & RESET MODALS
+        // =========================================================================
+        function showResultModal() {
+            if (isExamMode && !examSubmitted) {
+                examSubmitted = true;
+                stopTimer();
+                renderMCQs();
+            }
 
-  function simGoToScene6() {
-    document.getElementById('simScene5').style.display = 'none';
-    document.getElementById('simScene6').style.display = 'block';
-  }
+            let totalCorrect = 0;
+            const units = [
+                { key: 'Unit I', name: 'Unit I: Introduction to Pharmacology', total: 12, correct: 0 },
+                { key: 'Unit II', name: 'Unit II: Drugs to Prevent & Treat Infection', total: 14, correct: 0 },
+                { key: 'Unit III', name: 'Unit III: Drugs Affecting GI System', total: 12, correct: 0 },
+                { key: 'Unit IV', name: 'Unit IV: Drugs Affecting Hematology System', total: 12, correct: 0 },
+                { key: 'Unit V', name: 'Unit V: Anti-Neoplastic Drugs', total: 10, correct: 0 }
+            ];
 
-  function simReset() {
-    document.getElementById('simScene6').style.display = 'none';
-    document.getElementById('simScene1').style.display = 'block';
-    document.querySelectorAll('.sim-opt-card').forEach(c => {
-      c.style.pointerEvents = 'auto';
-      c.classList.remove('correct-reveal', 'wrong-reveal');
-    });
-  }
+            mcqDatabase.forEach(q => {
+                if (userAnswers[q.id] === q.answer) {
+                    totalCorrect++;
+                    const uObj = units.find(u => u.key === q.unit);
+                    if (uObj) uObj.correct++;
+                }
+            });
 
-  /* Slide 17 Comfort Journey */
-  const journeyData = {
-    1: { emoji: "👋", title: "Step 1: Connection & Trust", desc: "Approach gently at eye level, introduce yourself warmly, use the child's preferred name, and involve parents to establish immediate psychological safety." },
-    2: { emoji: "💬", title: "Step 2: Age-Appropriate Communication", desc: "Use simple, concrete words matching the child's developmental stage. Avoid scary medical jargon and give clear, honest explanations." },
-    3: { emoji: "🧸", title: "Step 3: Therapeutic Preparation", desc: "Use medical play, dolls, or toy kits to demonstrate procedures before they happen, allowing the child to feel in control and prepared." },
-    4: { emoji: "🌟", title: "Step 4: Comfort & Honest Praise", desc: "Use active distraction (bubbles, stories) during care, and honestly praise the child's coping effort afterward to build lasting confidence." }
-  };
+            const pct = Math.round((totalCorrect / 60) * 100);
+            document.getElementById('modalScoreFraction').textContent = `${totalCorrect}/60`;
+            document.getElementById('modalPercentage').textContent = `${pct}%`;
 
-  function selectJourneyStep(stepNum, btn) {
-    document.querySelectorAll('.j-step-btn').forEach(b => b.classList.remove('active-step'));
-    btn.classList.add('active-step');
-    const data = journeyData[stepNum];
-    document.getElementById('journeyEmoji').textContent = data.emoji;
-    document.getElementById('journeyTitle').textContent = data.title;
-    document.getElementById('journeyDesc').textContent = data.desc;
-  }
+            const badge = document.getElementById('modalStatusBadge');
+            const title = document.getElementById('modalFeedbackTitle');
+            const desc = document.getElementById('modalFeedbackDesc');
 
-  /* Overview Modal */
-  function openOverview() {
-    const grid = document.getElementById('overviewGrid');
-    grid.innerHTML = '';
-    slideTitles.forEach((t, i) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ov-item' + (i === currentIdx ? ' current' : '');
-      btn.innerHTML = `<strong style="color:#2dd4bf; display:block; margin-bottom:4px;">Slide ${i + 1}</strong><span style="font-size:0.95rem;">${t.replace(/^\d+\.\s*/, '')}</span>`;
-      btn.onclick = () => goToSlide(i);
-      grid.appendChild(btn);
-    });
-    document.getElementById('overviewModal').classList.add('open');
-  }
+            if (pct >= 80) {
+                badge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 mb-1";
+                badge.textContent = "Distinction Level (80%+)";
+                title.textContent = "Outstanding Mastery! UHS Exam Ready";
+                desc.textContent = "Your clinical pharmacology decision-making and dosage accuracy are at distinction standard.";
+            } else if (pct >= 50) {
+                badge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-teal-100 text-teal-800 mb-1";
+                badge.textContent = "Pass (≥50%)";
+                title.textContent = "Solid Pass! Review Missed Rationales";
+                desc.textContent = "You passed the UHS 50% threshold. Focus on the weaker units below to push your score above 80%.";
+            } else {
+                badge.className = "inline-block px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide bg-rose-100 text-rose-800 mb-1";
+                badge.textContent = "Needs Revision (<50%)";
+                title.textContent = "Keep Practicing with MK Study Hub";
+                desc.textContent = "Review the clinical rationales for each question and focus on high-yield drug toxicities and antidotes.";
+            }
 
-  function closeOverview() {
-    document.getElementById('overviewModal').classList.remove('open');
-  }
+            const breakdownHTML = units.map(u => {
+                const uPct = Math.round((u.correct / u.total) * 100);
+                const barColor = uPct >= 75 ? 'bg-emerald-500' : (uPct >= 50 ? 'bg-amber-500' : 'bg-rose-500');
+                return `
+                    <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                        <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                            <span>${u.name}</span>
+                            <span>${u.correct}/${u.total} (${uPct}%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                            <div class="${barColor} h-1.5 rounded-full" style="width: ${uPct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
 
-  updateDeck();
-</script>
+            document.getElementById('unitBreakdownContainer').innerHTML = breakdownHTML;
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        function closeResultModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+
+        function confirmReset() {
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            examSubmitted = false;
+            if (isExamMode) {
+                startTimer();
+            }
+            renderMCQs();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial Render on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMCQs();
+        });
+    </script>
 </body>
 </html>
