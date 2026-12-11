@@ -91,7 +91,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .brand-wrap {
@@ -153,6 +153,35 @@
 
     .top-btn:active {
       transform: scale(0.96);
+    }
+
+    /* Active Student Strip */
+    .student-banner {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 11px;
+      padding: 6px 11px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .student-banner-info {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-badge {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      flex-shrink: 0;
     }
 
     /* Glass KPI Strip */
@@ -503,7 +532,7 @@
       border: 1px solid var(--correct-border);
     }
 
-    /* Grand Result Banner (Shown when all 60 MCQs solved) */
+    /* Grand Result Banner */
     .grand-banner {
       display: none;
       background: linear-gradient(135deg, #0f766e 0%, #0369a1 60%, #1e40af 100%);
@@ -700,11 +729,12 @@
       cursor: not-allowed;
     }
 
-    /* Modals (Grid & Chapter / Final Result Popup) */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(4px);
       z-index: 60;
       display: none;
       align-items: center;
@@ -722,7 +752,7 @@
       border-radius: 22px;
       width: 100%;
       max-width: 480px;
-      max-height: 86vh;
+      max-height: 88vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -747,6 +777,143 @@
       border-radius: 9px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    /* Entry Gate & Settings Forms */
+    .gate-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 60%, #1e40af 100%);
+      color: #ffffff;
+      padding: 22px 18px 18px;
+      text-align: center;
+    }
+
+    .gate-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .gate-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .gate-sub {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .form-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .field-label span {
+      color: #dc2626;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--primary);
+    }
+
+    .field-hint {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .error-msg {
+      display: none;
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border: 1px solid var(--wrong-border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .primary-submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);
+    }
+
+    .primary-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .settings-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      border-radius: 12px;
+    }
+
+    .settings-row-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .settings-row-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
     }
 
     .grid-body {
@@ -911,6 +1078,79 @@
 </head>
 <body>
 
+  <!-- MANDATORY STUDENT ENTRY GATE MODAL (Shown before opening MCQs) -->
+  <div class="modal-backdrop open" id="studentGateModal">
+    <div class="modal-card">
+      <div class="gate-hero">
+        <div class="gate-badge">MK Study Hub • UHS BSN Sem 3</div>
+        <div class="gate-title">Student Registration</div>
+        <div class="gate-sub">Enter your details below to unlock Pharmacology VVVIP 60 MCQs</div>
+      </div>
+      <form class="form-body" id="studentGateForm">
+        <div class="error-msg" id="gateErrorMsg">Please enter your full Student Name to begin.</div>
+
+        <div class="field-group">
+          <label class="field-label" for="gateStudentName">Student Full Name <span>*</span></label>
+          <input type="text" id="gateStudentName" class="field-input" placeholder="e.g., Ayesha Siddiqui" required autocomplete="name" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="gateInstituteName">Institute / Nursing College Name <span>*</span></label>
+          <input type="text" id="gateInstituteName" class="field-input" placeholder="e.g., New Life Institute of Nursing, Multan" required autocomplete="organization" />
+        </div>
+
+        <button type="submit" class="primary-submit-btn">Start MCQs Practice →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>⚙ Settings &amp; Google Sheet Sync</span>
+        <button type="button" class="modal-close" id="closeSettingsBtn">Close ✕</button>
+      </div>
+      <div class="form-body">
+        <div class="field-group">
+          <label class="field-label" for="setStudentName">Student Name</label>
+          <input type="text" id="setStudentName" class="field-input" placeholder="Enter Student Name" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="setInstituteName">Institute / College Name</label>
+          <input type="text" id="setInstituteName" class="field-input" placeholder="Enter Institute Name" />
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <div class="field-group">
+          <label class="field-label" for="setScriptUrl">Google Apps Script Web App URL</label>
+          <input type="url" id="setScriptUrl" class="field-input" placeholder="https://script.google.com/macros/s/.../exec" />
+          <div class="field-hint">Paste your deployed Google Apps Script URL here to record student names, institutes, and MCQ scores automatically in Google Sheets.</div>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <div class="settings-row-title">Appearance Theme</div>
+            <div class="settings-row-sub">Switch between Light and Dark mode</div>
+          </div>
+          <button type="button" class="rm-btn rm-btn-secondary" id="settingsThemeBtn" style="padding: 8px 14px;">Dark Mode</button>
+        </div>
+
+        <div class="settings-row">
+          <div>
+            <div class="settings-row-title">Reset MCQ Progress</div>
+            <div class="settings-row-sub">Clear all selected answers and restart</div>
+          </div>
+          <button type="button" class="rm-btn rm-btn-secondary" id="settingsResetBtn" style="padding: 8px 14px; color: #dc2626;">Reset All</button>
+        </div>
+
+        <button type="button" class="primary-submit-btn" id="saveSettingsBtn">Save Settings &amp; Sync</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Header + Live KPI Strip -->
   <header class="hero-header">
     <div class="hero-inner">
@@ -924,9 +1164,15 @@
         </div>
         <div class="top-actions">
           <button type="button" class="top-btn accent-pill" id="resultsJumpBtn">Results</button>
-          <button type="button" class="top-btn" id="resetBtn">Reset</button>
+          <button type="button" class="top-btn" id="settingsBtn">⚙ Settings</button>
           <button type="button" class="top-btn" id="themeBtn">Dark</button>
         </div>
+      </div>
+
+      <!-- Active Student Info Banner -->
+      <div class="student-banner">
+        <div class="student-banner-info" id="activeStudentDisplay">Student: Not Registered • Institute: —</div>
+        <span class="sync-badge" id="sheetSyncStatus">Sheet Ready</span>
       </div>
 
       <div class="kpi-grid">
@@ -1033,7 +1279,7 @@
         <span class="results-pill" id="resultsStatusPill">0 / 60 Solved</span>
       </div>
 
-      <!-- Grand Result Banner (Revealed automatically once all 60 MCQs are solved) -->
+      <!-- Grand Result Banner -->
       <div class="grand-banner" id="grandBanner">
         <div class="grand-top">
           <div>
@@ -1098,6 +1344,9 @@
   </div>
 
   <script>
+    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW:
+    const DEFAULT_SCRIPT_URL = "";
+
     const UNITS = [
       { id: "1", shortName: "Unit I: Intro to Pharma", fullName: "Unit I • Introduction to Pharmacology" },
       { id: "2", shortName: "Unit II: Anti-Infectives", fullName: "Unit II • Anti-Infective Pharmacology" },
@@ -1823,785 +2072,4 @@
         unit: "4",
         unitTitle: "Unit IV • Hematology Pharmacology",
         type: "Clinical Scenario",
-        q: "A 46-year-old woman undergoing dental extraction has severe hemophilia A (Factor VIII deficiency) and experiences prolonged mucosal bleeding. Administration of tranexamic acid controls bleeding by which mechanism?",
-        opts: [
-          "Competitively inhibits plasminogen activation and prevents fibrin clot dissolution (antifibrinolytic)",
-          "Directly activates Factor X to thrombin",
-          "Stimulates endothelial release of von Willebrand factor",
-          "Inhibits platelet cyclooxygenase-1"
-        ],
-        ans: 0,
-        exp: "Tranexamic acid and aminocaproic acid are lysine analogs that bind plasminogen, blocking its conversion to plasmin and stabilizing existing fibrin clots.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 34 • Katzung (14th Ed.), Ch. 34"
-      },
-      {
-        id: 46,
-        unit: "4",
-        unitTitle: "Unit IV • Hematology Pharmacology",
-        type: "Clinical Scenario",
-        q: "Dosage Calculation: A continuous IV heparin infusion is ordered at 1,200 units/hour for a patient with pulmonary embolism. The IV bag contains 25,000 units of heparin in 500 mL of D5W. At what infusion rate (mL/hour) should the IV pump be set?",
-        opts: [
-          "18 mL/hour",
-          "24 mL/hour",
-          "30 mL/hour",
-          "48 mL/hour"
-        ],
-        ans: 1,
-        exp: "Concentration = 25,000 units ÷ 500 mL = 50 units/mL. Rate = 1,200 units/hour ÷ 50 units/mL = 24 mL/hour.",
-        ref: "Ref: UHS BSN Sem 3 Curriculum • Unit IV (Dosage Calculation)"
-      },
-      {
-        id: 47,
-        unit: "4",
-        unitTitle: "Unit IV • Hematology Pharmacology",
-        type: "Core Concept",
-        q: "Which glycoprotein IIb/IIIa receptor antagonist prevents platelet aggregation by blocking the final common pathway of fibrinogen cross-linking between adjacent platelets?",
-        opts: [
-          "Abciximab (or Eptifibatide / Tirofiban)",
-          "Cilostazol",
-          "Dipyridamole",
-          "Fondaparinux"
-        ],
-        ans: 0,
-        exp: "Abciximab, eptifibatide, and tirofiban block platelet GP IIb/IIIa receptors, preventing fibrinogen and vWF from cross-linking platelets regardless of the activating stimulus.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 34 • Katzung (14th Ed.), Ch. 34"
-      },
-      {
-        id: 48,
-        unit: "4",
-        unitTitle: "Unit IV • Hematology Pharmacology",
-        type: "Core Concept",
-        q: "Which recombinant myeloid growth factor is administered after cytotoxic chemotherapy to accelerate neutrophil recovery and reduce the duration of severe febrile neutropenia?",
-        opts: [
-          "Filgrastim (G-CSF)",
-          "Oprelvekin (IL-11)",
-          "Darbepoetin alfa",
-          "Romiplostim"
-        ],
-        ans: 0,
-        exp: "Filgrastim (granulocyte colony-stimulating factor, G-CSF) stimulates proliferation and differentiation of neutrophil progenitors in bone marrow, shortening post-chemotherapy neutropenia.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 33 • Katzung (14th Ed.), Ch. 33"
-      },
-
-      // ==================== UNIT V: ANTI-NEOPLASTIC DRUGS (49-60) ====================
-      {
-        id: 49,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Clinical Scenario",
-        q: "A 16-year-old boy receiving vincristine as part of multi-agent therapy for acute lymphoblastic leukemia (ALL) develops constipation, loss of Achilles deep tendon reflexes, and foot drop, while his blood counts remain normal. What is the mechanism of vincristine?",
-        opts: [
-          "Inhibits microtubule polymerization during M phase, arresting mitotic spindle formation",
-          "Cross-links DNA guanine bases at the N7 position",
-          "Inhibits dihydrofolate reductase during S phase",
-          "Generates oxygen free radicals that cleave single-stranded DNA"
-        ],
-        ans: 0,
-        exp: "Vincristine is an M-phase-specific vinca alkaloid that binds beta-tubulin to prevent microtubule polymerization. Its dose-limiting toxicity is peripheral/autonomic neuropathy, notably sparing bone marrow.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
-      },
-      {
-        id: 50,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Clinical Scenario",
-        q: "A 22-year-old man receiving high-dose methotrexate for osteosarcoma is started on leucovorin (folinic acid) 24 hours after the infusion. What is the biochemical rationale for 'leucovorin rescue'?",
-        opts: [
-          "Leucovorin bypasses dihydrofolate reductase to replenish reduced tetrahydrofolate in normal host cells",
-          "Leucovorin directly binds and precipitates methotrexate in the bloodstream",
-          "Leucovorin induces hepatic CYP450 enzymes to clear methotrexate",
-          "Leucovorin blocks renal tubular secretion of methotrexate"
-        ],
-        ans: 0,
-        exp: "Methotrexate inhibits dihydrofolate reductase (DHFR). Leucovorin (N5-formyl-THF) is already reduced and bypasses DHFR, rescuing normal bone marrow and GI mucosal cells from lethal thymidylate/purine depletion.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
-      },
-      {
-        id: 51,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Clinical Scenario",
-        q: "A 56-year-old woman treated with paclitaxel for metastatic breast cancer develops severe myalgias, peripheral neuropathy, and neutropenia. Unlike vinca alkaloids, how does paclitaxel disrupt the mitotic spindle?",
-        opts: [
-          "Hyperstabilizes polymerized microtubules and prevents their disassembly during anaphase",
-          "Inhibits topoisomerase I during DNA replication",
-          "Depletes extracellular L-asparagine in leukemic blasts",
-          "Blocks estrogen receptors on mammary tumor nuclei"
-        ],
-        ans: 0,
-        exp: "Taxanes (paclitaxel, docetaxel) bind polymerized beta-tubulin and hyperstabilize microtubules, freezing the mitotic spindle and preventing chromosome separation in M phase.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
-      },
-      {
-        id: 52,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Clinical Scenario",
-        q: "A 49-year-old man receiving ifosfamide for soft-tissue sarcoma is given intravenous mesna along with aggressive hydration. How does mesna prevent hemorrhagic cystitis?",
-        opts: [
-          "Mesna's sulfhydryl group binds and detoxifies acrolein in the urinary bladder",
-          "Mesna inhibits hepatic CYP2B6 activation of ifosfamide",
-          "Mesna alkalinizes the urine to pH 8.5",
-          "Mesna stimulates urothelial prostaglandin synthesis"
-        ],
-        ans: 0,
-        exp: "Cyclophosphamide and ifosfamide generate the urotoxic metabolite acrolein. Mesna concentrates in urine and reacts via its thiol (-SH) group with acrolein to form an inert, non-toxic thioether.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
-      },
-      {
-        id: 53,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Clinical Scenario",
-        q: "A 53-year-old woman with estrogen-receptor-positive (ER+) breast cancer is started on tamoxifen. Six months later, she presents with postmenopausal vaginal bleeding and pelvic ultrasound reveals endometrial thickening. What explains this adverse effect?",
-        opts: [
-          "Tamoxifen acts as an ER antagonist in breast tissue but a partial ER agonist in the endometrium",
-          "Tamoxifen inhibits aromatase and raises serum testosterone",
-          "Tamoxifen causes severe thrombocytopenia and mucosal hemorrhage",
-          "Tamoxifen directly stimulates ovarian FSH secretion"
-        ],
-        ans: 0,
-        exp: "Tamoxifen is a Selective Estrogen Receptor Modulator (SERM): it blocks ERs in breast tissue (therapeutic) while acting as a partial agonist in the uterus (increasing endometrial hyperplasia/cancer risk) and bone.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
-      },
-      {
-        id: 54,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Clinical Scenario",
-        q: "A 44-year-old man with Philadelphia chromosome-positive chronic myeloid leukemia (CML) achieves complete cytogenetic remission on oral imatinib. What is the molecular target of imatinib?",
-        opts: [
-          "Constitutively active BCR-ABL tyrosine kinase",
-          "HER2/neu epidermal growth factor receptor",
-          "CD20 surface antigen on mature B lymphocytes",
-          "Vascular endothelial growth factor (VEGF)"
-        ],
-        ans: 0,
-        exp: "Imatinib selectively occupies the ATP-binding pocket of the BCR-ABL fusion tyrosine kinase produced by the t(9;22) Philadelphia chromosome translocation in CML.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
-      },
-      {
-        id: 55,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Clinical Scenario",
-        q: "A 62-year-old man treated with 5-fluorouracil (5-FU) for colon adenocarcinoma develops painful oral mucositis, watery diarrhea, and hand-foot syndrome (palmar-plantar erythrodysesthesia). Which enzyme is inhibited by 5-FU's active metabolite (FdUMP)?",
-        opts: [
-          "Thymidylate synthase, blocking dTMP and DNA synthesis in S phase",
-          "Ribonucleotide reductase",
-          "Xanthine oxidase",
-          "Topoisomerase II"
-        ],
-        ans: 0,
-        exp: "5-Fluorouracil is bioactivated to FdUMP, which forms a covalent ternary complex with thymidylate synthase and N5,N10-methylene-THF, causing 'thymineless death' in S-phase cells.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
-      },
-      {
-        id: 56,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Clinical Scenario",
-        q: "A 50-year-old woman with HER2-overexpressing breast cancer receives trastuzumab combined with doxorubicin and develops symptomatic left ventricular systolic dysfunction. What is the mechanism of trastuzumab?",
-        opts: [
-          "Monoclonal antibody targeting the extracellular domain of the HER2/neu receptor",
-          "Alkylating agent that cross-links mitochondrial DNA",
-          "Antimetabolite inhibiting purine salvage pathways",
-          "Aromatase inhibitor blocking peripheral estrogen synthesis"
-        ],
-        ans: 0,
-        exp: "Trastuzumab is a humanized monoclonal antibody against the HER2 receptor. Its major toxicity is reversible cardiotoxicity, which is potentiated when combined with anthracyclines like doxorubicin.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
-      },
-      {
-        id: 57,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Clinical Scenario",
-        q: "A 47-year-old man receiving intravenous doxorubicin through a peripheral forearm vein complains of sudden burning pain at the catheter site, followed by erythema and swelling (extravasation). What is the immediate priority action?",
-        opts: [
-          "Stop the infusion immediately while leaving the cannula in place to aspirate residual drug and apply cold compresses/dexrazoxane",
-          "Flush the cannula rapidly with 20 mL of normal saline to clear the vein",
-          "Apply warm moist heat and massage the area firmly",
-          "Continue the infusion at half the original rate"
-        ],
-        ans: 0,
-        exp: "Doxorubicin is a potent vesicant that causes severe tissue necrosis if extravasated. The infusion must be halted immediately, residual drug aspirated, and cold compresses plus topical DMSO or IV dexrazoxane applied.",
-        ref: "Ref: UHS BSN Sem 3 Curriculum • Unit V (Antineoplastic Adverse Reactions)"
-      },
-      {
-        id: 58,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Clinical Scenario",
-        q: "Dosage Calculation: A chemotherapy protocol orders cisplatin 75 mg/m2 IV for a patient with a body surface area (BSA) of 1.8 m2. How many milligrams of cisplatin should be prepared?",
-        opts: [
-          "115 mg",
-          "135 mg",
-          "150 mg",
-          "165 mg"
-        ],
-        ans: 1,
-        exp: "Total Dose = Prescribed Dose/m2 × Patient BSA = 75 mg/m2 × 1.8 m2 = 135 mg.",
-        ref: "Ref: UHS BSN Sem 3 Curriculum • Unit V (Dosage Calculation)"
-      },
-      {
-        id: 59,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Core Concept",
-        q: "Which iron-chelating cardioprotective agent is co-administered with doxorubicin to prevent anthracycline-induced free-radical cardiomyopathy?",
-        opts: [
-          "Dexrazoxane",
-          "Amifostine",
-          "Filgrastim",
-          "Palifermin"
-        ],
-        ans: 0,
-        exp: "Dexrazoxane chelates intracellular iron, preventing formation of iron-doxorubicin complexes that generate cardiotoxic reactive oxygen species in cardiomyocytes.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
-      },
-      {
-        id: 60,
-        unit: "5",
-        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
-        type: "Core Concept",
-        q: "Which antineoplastic drug class acts throughout all phases of the cell cycle (cell-cycle nonspecific) by forming covalent bonds with nucleophilic N7 atoms of guanine in DNA?",
-        opts: [
-          "Alkylating agents (e.g., cyclophosphamide, carmustine)",
-          "Vinca alkaloids (e.g., vincristine, vinblastine)",
-          "Antimetabolites (e.g., methotrexate, cytarabine)",
-          "Taxanes (e.g., paclitaxel, docetaxel)"
-        ],
-        ans: 0,
-        exp: "Alkylating agents and platinum analogs are cell-cycle nonspecific (acting on both proliferating and resting cells), whereas antimetabolites (S phase) and vinca alkaloids/taxanes (M phase) are cell-cycle specific.",
-        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
-      }
-    ];
-
-    // State
-    let activeUnitFilter = "ALL";
-    let filteredQuestions = [...MCQS];
-    let currentIndex = 0;
-    let userAnswers = {}; // { [questionId]: selectedOptionIndex }
-    let shownUnitPopups = {}; // tracks which units already triggered auto-popup
-
-    // DOM References
-    const statIndex = document.getElementById("statIndex");
-    const statScore = document.getElementById("statScore");
-    const statAccuracy = document.getElementById("statAccuracy");
-    const statAttempted = document.getElementById("statAttempted");
-    const progressLabel = document.getElementById("progressLabel");
-    const progressPctText = document.getElementById("progressPctText");
-    const progressFill = document.getElementById("progressFill");
-    const questionCard = document.getElementById("questionCard");
-    const qUnitBadge = document.getElementById("qUnitBadge");
-    const qTypeBadge = document.getElementById("qTypeBadge");
-    const qText = document.getElementById("qText");
-    const optionsList = document.getElementById("optionsList");
-    const optButtons = Array.from(optionsList.querySelectorAll(".opt-btn"));
-    const optTexts = [
-      document.getElementById("optText0"),
-      document.getElementById("optText1"),
-      document.getElementById("optText2"),
-      document.getElementById("optText3")
-    ];
-    const expBox = document.getElementById("expBox");
-    const expBody = document.getElementById("expBody");
-    const expRef = document.getElementById("expRef");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const gridBtn = document.getElementById("gridBtn");
-    const gridModal = document.getElementById("gridModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const gridBody = document.getElementById("gridBody");
-    const unitTabs = document.getElementById("unitTabs");
-    const themeBtn = document.getElementById("themeBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const resultsJumpBtn = document.getElementById("resultsJumpBtn");
-    const resultsPanel = document.getElementById("resultsPanel");
-    const resultsHeading = document.getElementById("resultsHeading");
-    const resultsSubheading = document.getElementById("resultsSubheading");
-    const resultsStatusPill = document.getElementById("resultsStatusPill");
-    const grandBanner = document.getElementById("grandBanner");
-    const grandScoreTitle = document.getElementById("grandScoreTitle");
-    const grandGradeBadge = document.getElementById("grandGradeBadge");
-    const grandSummaryText = document.getElementById("grandSummaryText");
-    const unitScoresGrid = document.getElementById("unitScoresGrid");
-
-    // Result Modal Elements
-    const resultModal = document.getElementById("resultModal");
-    const rmKicker = document.getElementById("rmKicker");
-    const rmTitle = document.getElementById("rmTitle");
-    const rmBigScore = document.getElementById("rmBigScore");
-    const rmPct = document.getElementById("rmPct");
-    const rmGrade = document.getElementById("rmGrade");
-    const rmMessage = document.getElementById("rmMessage");
-    const rmMiniList = document.getElementById("rmMiniList");
-    const rmCloseBtn = document.getElementById("rmCloseBtn");
-    const rmContinueBtn = document.getElementById("rmContinueBtn");
-
-    function getGradeInfo(pct) {
-      if (pct >= 85) {
-        return {
-          label: "A+ Distinction",
-          msg: "Outstanding command of UHS BSN Semester 3 Pharmacology! Your clinical scenario reasoning and mechanism recall are exam-ready."
-        };
-      }
-      if (pct >= 70) {
-        return {
-          label: "A Strong Pass",
-          msg: "Strong performance across high-yield clinical scenarios. Review any missed concepts to push your final exam score above 85%."
-        };
-      }
-      if (pct >= 50) {
-        return {
-          label: "Pass • Needs Revision",
-          msg: "Solid baseline grasp, though several drug mechanisms and adverse-effect traps need targeted review before finals."
-        };
-      }
-      return {
-        label: "High-Yield Review",
-        msg: "Revisit the explanations and Lippincott (8th Ed.) / Katzung (14th Ed.) references for these concepts before moving ahead."
-      };
-    }
-
-    function getUnitStats(unitId) {
-      const unitItems = MCQS.filter((m) => m.unit === unitId);
-      const total = unitItems.length;
-      let solved = 0;
-      let correct = 0;
-      unitItems.forEach((m) => {
-        if (userAnswers[m.id] !== undefined) {
-          solved++;
-          if (userAnswers[m.id] === m.ans) correct++;
-        }
-      });
-      return {
-        total,
-        solved,
-        correct,
-        done: solved === total,
-        pct: Math.round((correct / total) * 100)
-      };
-    }
-
-    function getOverallStats() {
-      const answeredIds = Object.keys(userAnswers);
-      const solved = answeredIds.length;
-      let correct = 0;
-      answeredIds.forEach((idStr) => {
-        const qObj = MCQS.find((m) => m.id === Number(idStr));
-        if (qObj && userAnswers[idStr] === qObj.ans) correct++;
-      });
-      return {
-        total: MCQS.length,
-        solved,
-        correct,
-        allDone: solved === MCQS.length,
-        pct: Math.round((correct / MCQS.length) * 100)
-      };
-    }
-
-    function openChapterOrFinalModal(unitId, isFinalAll60) {
-      const overall = getOverallStats();
-      rmMiniList.innerHTML = "";
-
-      if (isFinalAll60 || overall.allDone) {
-        const grade = getGradeInfo(overall.pct);
-        rmKicker.textContent = "Final Complete Exam Result • 60 / 60 Attempted";
-        rmTitle.textContent = "UHS BSN Sem 3 Pharmacology Final Scorecard";
-        rmBigScore.textContent = `${overall.correct} / ${overall.total}`;
-        rmPct.textContent = `${overall.pct}% Overall`;
-        rmGrade.textContent = grade.label;
-        rmMessage.textContent = grade.msg;
-
-        UNITS.forEach((u) => {
-          const us = getUnitStats(u.id);
-          const row = document.createElement("div");
-          row.className = "rm-mini-row";
-          row.innerHTML = `<span>${u.shortName}</span><span>${us.correct}/${us.total} (${us.pct}%)</span>`;
-          rmMiniList.appendChild(row);
-        });
-
-        rmContinueBtn.textContent = "View Full Scorecard";
-        rmContinueBtn.onclick = () => {
-          resultModal.classList.remove("open");
-          resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-        };
-      } else {
-        const unitMeta = UNITS.find((u) => u.id === unitId);
-        const us = getUnitStats(unitId);
-        const grade = getGradeInfo(us.pct);
-
-        rmKicker.textContent = `Chapter Completed • ${us.solved} / ${us.total} MCQs Solved`;
-        rmTitle.textContent = unitMeta ? unitMeta.fullName : `Unit ${unitId}`;
-        rmBigScore.textContent = `${us.correct} / ${us.total}`;
-        rmPct.textContent = `${us.pct}% Score`;
-        rmGrade.textContent = grade.label;
-        rmMessage.textContent = `${grade.msg} Overall Progress: ${overall.correct} / ${overall.solved} correct so far (${overall.solved}/60 solved).`;
-
-        const nextUnitNum = Number(unitId) + 1;
-        if (nextUnitNum <= 5) {
-          rmContinueBtn.textContent = `Start Unit ${nextUnitNum} →`;
-          rmContinueBtn.onclick = () => {
-            resultModal.classList.remove("open");
-            if (activeUnitFilter === "ALL") {
-              const targetIdx = filteredQuestions.findIndex((q) => q.unit === String(nextUnitNum));
-              if (targetIdx !== -1) {
-                currentIndex = targetIdx;
-                renderQuestion(true);
-              }
-            } else {
-              const targetPill = unitTabs.querySelector(`.unit-pill[data-unit="${nextUnitNum}"]`);
-              if (targetPill) targetPill.click();
-            }
-          };
-        } else {
-          rmContinueBtn.textContent = "View Scorecard";
-          rmContinueBtn.onclick = () => {
-            resultModal.classList.remove("open");
-            resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-          };
-        }
-      }
-
-      resultModal.classList.add("open");
-    }
-
-    function renderUnitAndFinalResults() {
-      const overall = getOverallStats();
-
-      // Update top filter pill counts
-      document.getElementById("pillCountALL").textContent = `${overall.solved}/60`;
-      UNITS.forEach((u) => {
-        const us = getUnitStats(u.id);
-        const badge = document.getElementById(`pillCount${u.id}`);
-        if (badge) badge.textContent = `${us.solved}/${us.total}`;
-        const pillEl = unitTabs.querySelector(`.unit-pill[data-unit="${u.id}"]`);
-        if (pillEl) {
-          pillEl.classList.toggle("unit-done-pill", us.done);
-        }
-      });
-
-      if (overall.allDone) {
-        resultsPanel.classList.add("grand-complete");
-        resultsHeading.textContent = "Final Complete Exam Result (All 60 MCQs Solved)";
-        resultsSubheading.textContent = "Complete chapter-by-chapter breakdown and overall UHS practice grade";
-        resultsStatusPill.textContent = `Completed • ${overall.correct} / 60 (${overall.pct}%)`;
-        resultsStatusPill.classList.add("complete");
-
-        const grade = getGradeInfo(overall.pct);
-        grandScoreTitle.textContent = `Final Score: ${overall.correct} / 60 (${overall.pct}%)`;
-        grandGradeBadge.textContent = grade.label;
-        grandSummaryText.textContent = grade.msg;
-        grandBanner.classList.add("show");
-      } else {
-        resultsPanel.classList.remove("grand-complete");
-        resultsHeading.textContent = "Chapter-Wise Result Scorecard";
-        resultsSubheading.textContent = `Live score per chapter • Solve remaining ${60 - overall.solved} MCQs to unlock final exam result`;
-        resultsStatusPill.textContent = `${overall.solved} / 60 Solved`;
-        resultsStatusPill.classList.remove("complete");
-        grandBanner.classList.remove("show");
-      }
-
-      unitScoresGrid.innerHTML = "";
-      UNITS.forEach((u) => {
-        const us = getUnitStats(u.id);
-        const card = document.createElement("div");
-        card.className = "unit-score-card"
-          + (activeUnitFilter === u.id ? " active-unit" : "")
-          + (us.done ? " unit-finished" : "");
-
-        const topRow = document.createElement("div");
-        topRow.className = "usc-top";
-
-        const nameEl = document.createElement("span");
-        nameEl.className = "usc-name";
-        nameEl.textContent = u.shortName;
-
-        const statusEl = document.createElement("span");
-        statusEl.className = "usc-status" + (us.done ? " done" : "");
-        statusEl.textContent = us.done ? "Chapter Complete" : `${us.solved}/${us.total} Solved`;
-
-        topRow.appendChild(nameEl);
-        topRow.appendChild(statusEl);
-
-        const metricRow = document.createElement("div");
-        metricRow.className = "usc-row";
-
-        const metricEl = document.createElement("span");
-        metricEl.className = "usc-metric";
-        metricEl.textContent = `${us.correct} / ${us.total} (${us.pct}%)`;
-
-        const subEl = document.createElement("span");
-        subEl.className = "usc-sub";
-        subEl.textContent = us.done ? "100% Attempted" : `${us.total - us.solved} left`;
-
-        metricRow.appendChild(metricEl);
-        metricRow.appendChild(subEl);
-
-        const barWrap = document.createElement("div");
-        barWrap.className = "usc-bar";
-
-        const barFill = document.createElement("div");
-        barFill.className = "usc-bar-fill";
-        barFill.style.width = `${us.pct}%`;
-
-        barWrap.appendChild(barFill);
-        card.appendChild(topRow);
-        card.appendChild(metricRow);
-        card.appendChild(barWrap);
-        unitScoresGrid.appendChild(card);
-      });
-    }
-
-    function updateStats() {
-      const total = filteredQuestions.length;
-      const overall = getOverallStats();
-
-      const accuracy = overall.solved > 0
-        ? Math.round((overall.correct / overall.solved) * 100)
-        : 0;
-
-      statIndex.textContent = `${currentIndex + 1} / ${total}`;
-      statScore.textContent = `${overall.correct} / ${MCQS.length}`;
-      statAccuracy.textContent = `${accuracy}%`;
-      statAttempted.textContent = `${overall.solved} / ${MCQS.length}`;
-
-      const pct = Math.round(((currentIndex + 1) / total) * 100);
-      progressLabel.textContent = activeUnitFilter === "ALL"
-        ? `Question ${currentIndex + 1} of ${total} (All Chapters)`
-        : `Unit ${activeUnitFilter} • Question ${currentIndex + 1} of ${total}`;
-      progressPctText.textContent = `${pct}%`;
-      progressFill.style.width = `${pct}%`;
-
-      renderUnitAndFinalResults();
-    }
-
-    function triggerSlideUpShift() {
-      questionCard.classList.remove("slide-up-shift");
-      void questionCard.offsetWidth; // force reflow so animation replays cleanly
-      questionCard.classList.add("slide-up-shift");
-      questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function renderQuestion(withSlideShift = false) {
-      const item = filteredQuestions[currentIndex];
-      if (!item) return;
-
-      qUnitBadge.textContent = item.unitTitle;
-      qTypeBadge.textContent = `${item.type} • Q${item.id}`;
-      qText.textContent = `${item.id}. ${item.q}`;
-
-      const chosen = userAnswers[item.id];
-      const isAnswered = chosen !== undefined;
-
-      optButtons.forEach((btn, idx) => {
-        optTexts[idx].textContent = item.opts[idx];
-        btn.classList.remove("correct", "wrong");
-
-        if (isAnswered) {
-          if (idx === item.ans) {
-            btn.classList.add("correct");
-          } else if (idx === chosen) {
-            btn.classList.add("wrong");
-          }
-        }
-      });
-
-      if (isAnswered) {
-        expBody.textContent = item.exp;
-        expRef.textContent = item.ref;
-        expBox.classList.add("visible");
-      } else {
-        expBox.classList.remove("visible");
-      }
-
-      prevBtn.disabled = currentIndex === 0;
-
-      // Smart Next button label on chapter boundary or final question
-      const isLastInView = currentIndex === filteredQuestions.length - 1;
-      const isEndOfChapterInAll = activeUnitFilter === "ALL" && item.id % 12 === 0 && !isLastInView;
-
-      if (isLastInView) {
-        nextBtn.disabled = false;
-        nextBtn.classList.add("submit-state");
-        nextBtn.textContent = activeUnitFilter === "ALL" ? "Submit Final Result ✓" : "Submit Chapter Result ✓";
-      } else if (isEndOfChapterInAll) {
-        nextBtn.disabled = false;
-        nextBtn.classList.add("submit-state");
-        nextBtn.textContent = `Chapter ${item.unit} Result & Next →`;
-      } else {
-        nextBtn.disabled = false;
-        nextBtn.classList.remove("submit-state");
-        nextBtn.textContent = "Next →";
-      }
-
-      gridBtn.textContent = `Grid ${currentIndex + 1}/${filteredQuestions.length}`;
-
-      updateStats();
-
-      if (withSlideShift) {
-        triggerSlideUpShift();
-      }
-    }
-
-    // Handle Option Tap
-    optButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const item = filteredQuestions[currentIndex];
-        if (!item) return;
-
-        if (userAnswers[item.id] !== undefined) return;
-
-        const selectedIdx = Number(btn.getAttribute("data-opt"));
-        userAnswers[item.id] = selectedIdx;
-        renderQuestion(false);
-
-        // Automatically show Chapter Result or Final Result when chapter / all 60 complete
-        const overall = getOverallStats();
-        const unitStat = getUnitStats(item.unit);
-
-        if (overall.allDone) {
-          setTimeout(() => openChapterOrFinalModal(item.unit, true), 450);
-        } else if (unitStat.done && !shownUnitPopups[item.unit]) {
-          shownUnitPopups[item.unit] = true;
-          setTimeout(() => openChapterOrFinalModal(item.unit, false), 450);
-        }
-      });
-    });
-
-    // Previous Button with Slide-Up Shift
-    prevBtn.addEventListener("click", () => {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion(true);
-      }
-    });
-
-    // Next Button with Slide-Up Shift + Chapter/Final Result Trigger
-    nextBtn.addEventListener("click", () => {
-      const item = filteredQuestions[currentIndex];
-      if (!item) return;
-
-      const isLastInView = currentIndex === filteredQuestions.length - 1;
-      const isEndOfChapterInAll = activeUnitFilter === "ALL" && item.id % 12 === 0 && !isLastInView;
-
-      if (isLastInView) {
-        const overall = getOverallStats();
-        if (activeUnitFilter === "ALL") {
-          openChapterOrFinalModal(item.unit, overall.allDone);
-        } else {
-          openChapterOrFinalModal(activeUnitFilter, overall.allDone);
-        }
-        return;
-      }
-
-      if (isEndOfChapterInAll) {
-        const unitStat = getUnitStats(item.unit);
-        if (unitStat.solved > 0 && !shownUnitPopups[item.unit]) {
-          shownUnitPopups[item.unit] = true;
-          openChapterOrFinalModal(item.unit, false);
-          return;
-        }
-      }
-
-      currentIndex++;
-      renderQuestion(true);
-    });
-
-    // Jump to Results Scorecard
-    resultsJumpBtn.addEventListener("click", () => {
-      resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    // Unit Filter Tabs
-    unitTabs.addEventListener("click", (e) => {
-      const pill = e.target.closest(".unit-pill");
-      if (!pill) return;
-
-      unitTabs.querySelectorAll(".unit-pill").forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-
-      const selectedUnit = pill.getAttribute("data-unit");
-      activeUnitFilter = selectedUnit;
-
-      if (selectedUnit === "ALL") {
-        filteredQuestions = [...MCQS];
-      } else {
-        filteredQuestions = MCQS.filter((q) => q.unit === selectedUnit);
-      }
-
-      currentIndex = 0;
-      renderQuestion(true);
-    });
-
-    // Grid Jumper Modal
-    function openGridModal() {
-      gridBody.innerHTML = "";
-      filteredQuestions.forEach((item, idx) => {
-        const cell = document.createElement("button");
-        cell.type = "button";
-        cell.className = "grid-num";
-        cell.textContent = item.id;
-
-        if (idx === currentIndex) {
-          cell.classList.add("current");
-        }
-        if (userAnswers[item.id] !== undefined) {
-          if (userAnswers[item.id] === item.ans) {
-            cell.classList.add("done-correct");
-          } else {
-            cell.classList.add("done-wrong");
-          }
-        }
-
-        cell.addEventListener("click", () => {
-          currentIndex = idx;
-          gridModal.classList.remove("open");
-          renderQuestion(true);
-        });
-
-        gridBody.appendChild(cell);
-      });
-
-      gridModal.classList.add("open");
-    }
-
-    gridBtn.addEventListener("click", openGridModal);
-    closeModalBtn.addEventListener("click", () => gridModal.classList.remove("open"));
-    gridModal.addEventListener("click", (e) => {
-      if (e.target === gridModal) {
-        gridModal.classList.remove("open");
-      }
-    });
-
-    // Result Modal Close
-    rmCloseBtn.addEventListener("click", () => {
-      resultModal.classList.remove("open");
-    });
-    resultModal.addEventListener("click", (e) => {
-      if (e.target === resultModal) {
-        resultModal.classList.remove("open");
-      }
-    });
-
-    // Dark Mode Toggle
-    themeBtn.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-      themeBtn.textContent = document.body.classList.contains("dark") ? "Light" : "Dark";
-    });
-
-    // Reset Progress
-    resetBtn.addEventListener("click", () => {
-      userAnswers = {};
-      shownUnitPopups = {};
-      currentIndex = 0;
-      renderQuestion(true);
-    });
-
-    // Initial Render
-    renderQuestion(false);
-  </script>
-</body>
-</html>
+        q: "A 46-year-old woman undergoing dental extraction has severe hemophilia A (Factor VIII deficiency) and experiences prolonged mucosal
