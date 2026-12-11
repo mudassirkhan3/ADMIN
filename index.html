@@ -1109,9 +1109,9 @@
         <div class="settings-divider"></div>
 
         <div class="field-group">
-          <label class="field-label" for="setScriptUrl">https://script.google.com/macros/s/AKfycbzQWdTqMb0Kw11ZJhabE496U111ckMgMTZZffvRSYJqJ160734amb8hezj3WhHDmUwO/exec</label>
+          <label class="field-label" for="setScriptUrl">Google Apps Script Web App URL</label>
           <input type="url" id="setScriptUrl" class="field-input" placeholder="https://script.google.com/macros/s/.../exec" />
-          <div class="field-hint">https://script.google.com/macros/s/AKfycbzQWdTqMb0Kw11ZJhabE496U111ckMgMTZZffvRSYJqJ160734amb8hezj3WhHDmUwO/exec.</div>
+          <div class="field-hint">Connected to your Google Sheet to automatically save student names, institutes, and MCQ scores.</div>
         </div>
 
         <div class="settings-row">
@@ -1326,8 +1326,8 @@
   </div>
 
   <script>
-    // PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW:
-    const DEFAULT_SCRIPT_URL = "";
+    // DEPLOYED GOOGLE APPS SCRIPT WEB APP URL:
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQWdTqMb0Kw11ZJhabE496U111ckMgMTZZffvRSYJqJ160734amb8hezj3WhHDmUwO/exec";
 
     const UNITS = [
       { id: "1", shortName: "Unit I: Intro to Pharma", fullName: "Unit I • Introduction to Pharmacology" },
