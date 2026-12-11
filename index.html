@@ -3,7 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MK Study Hub by Mudassir Khan | UHS BSN Sem 3 Pharmacology VVVIP 60 MCQs</title>
+  <title>MK Study Hub by Mudassir Khan | UHS BSN Sem 3 Pharmacology VVVIP 60 MCQs (Lippincott &amp; Katzung)</title>
+
+  <!-- Open Graph & Social Share Preview Tags (WhatsApp, Facebook, Telegram, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MK Study Hub" />
+  <meta property="og:title" content="MK Study Hub by Mudassir Khan | UHS BSN Sem 3 Pharmacology VVVIP 60 MCQs (Lippincott &amp; Katzung)" />
+  <meta property="og:description" content="Interactive UHS BSN 3rd Semester Pharmacology 60 VVVIP Clinical Scenario MCQs based on Lippincott (8th Ed.) &amp; Katzung (14th Ed.) with instant high-yield explanations and chapter-wise scorecards." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Large Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MK Study Hub by Mudassir Khan | UHS BSN Sem 3 Pharmacology VVVIP 60 MCQs (Lippincott &amp; Katzung)" />
+  <meta name="twitter:description" content="Practice 60 High-Yield UHS BSN Sem 3 Pharmacology MCQs from Lippincott &amp; Katzung with instant clinical rationales and score tracking." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&h=630&q=85" />
+
   <style>
     :root {
       --bg: #f1f5f9;
@@ -836,12 +854,6 @@
       border-color: var(--primary);
     }
 
-    .field-hint {
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
     .error-msg {
       display: none;
       background: var(--wrong-bg);
@@ -1062,20 +1074,20 @@
 </head>
 <body>
 
-  <!-- MANDATORY STUDENT ENTRY GATE MODAL (Must complete before accessing MCQs) -->
+  <!-- MANDATORY STUDENT ENTRY GATE MODAL -->
   <div class="modal-backdrop open" id="studentGateModal">
     <div class="modal-card">
       <div class="gate-hero">
         <div class="gate-badge">MK Study Hub • UHS BSN Sem 3</div>
         <div class="gate-title">Student Entry Form</div>
-        <div class="gate-sub">Write your Name and Institute Name to start the Pharmacology 60 MCQs</div>
+        <div class="gate-sub">Write your Name and Institute Name to start the Pharmacology 60 MCQs (Lippincott &amp; Katzung)</div>
       </div>
       <form class="form-body" id="studentGateForm">
         <div class="error-msg" id="gateErrorMsg">Please enter both your Student Name and Institute Name.</div>
 
         <div class="field-group">
           <label class="field-label" for="gateStudentName">Student Full Name <span>*</span></label>
-          <input type="text" id="gateStudentName" class="field-input" placeholder="e.g., Mudassir Khan" required autocomplete="name" />
+          <input type="text" id="gateStudentName" class="field-input" placeholder="e.g., Ayesha Siddiqui" required autocomplete="name" />
         </div>
 
         <div class="field-group">
@@ -1088,11 +1100,11 @@
     </div>
   </div>
 
-  <!-- SETTINGS MODAL -->
+  <!-- SETTINGS MODAL (Script URL completely hidden from students) -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
       <div class="modal-head">
-        <span>⚙ Settings &amp; Google Sheet Sync</span>
+        <span>⚙ Student Settings</span>
         <button type="button" class="modal-close" id="closeSettingsBtn">Close ✕</button>
       </div>
       <div class="form-body">
@@ -1107,12 +1119,6 @@
         </div>
 
         <div class="settings-divider"></div>
-
-        <div class="field-group">
-          <label class="field-label" for="setScriptUrl">Google Apps Script Web App URL</label>
-          <input type="url" id="setScriptUrl" class="field-input" placeholder="https://script.google.com/macros/s/.../exec" />
-          <div class="field-hint">Connected to your Google Sheet to automatically save student names, institutes, and MCQ scores.</div>
-        </div>
 
         <div class="settings-row">
           <div>
@@ -1130,7 +1136,7 @@
           <button type="button" class="rm-btn rm-btn-secondary" id="settingsResetBtn" style="padding: 8px 14px; color: #dc2626;">Reset All</button>
         </div>
 
-        <button type="button" class="primary-submit-btn" id="saveSettingsBtn">Save Settings &amp; Sync</button>
+        <button type="button" class="primary-submit-btn" id="saveSettingsBtn">Save Profile</button>
       </div>
     </div>
   </div>
@@ -1143,7 +1149,7 @@
           <div class="brand-logo">MK</div>
           <div>
             <div class="brand-title">MK Study Hub by Mudassir Khan</div>
-            <div class="brand-sub">UHS BSN Sem 3 • Pharmacology VVVIP 60 MCQs</div>
+            <div class="brand-sub">UHS BSN Sem 3 • Pharmacology VVVIP 60 MCQs (Lippincott &amp; Katzung)</div>
           </div>
         </div>
         <div class="top-actions">
@@ -1156,7 +1162,7 @@
       <!-- Active Student Info Banner -->
       <div class="student-banner">
         <div class="student-banner-info" id="activeStudentDisplay">Student: Not Registered • Institute: —</div>
-        <span class="sync-badge" id="sheetSyncStatus">Sheet Ready</span>
+        <span class="sync-badge">Lippincott &amp; Katzung</span>
       </div>
 
       <div class="kpi-grid">
@@ -1326,7 +1332,7 @@
   </div>
 
   <script>
-    // DEPLOYED GOOGLE APPS SCRIPT WEB APP URL:
+    // PRIVATE GOOGLE APPS SCRIPT WEB APP URL (Hidden from UI; visible only in source code):
     const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQWdTqMb0Kw11ZJhabE496U111ckMgMTZZffvRSYJqJ160734amb8hezj3WhHDmUwO/exec";
 
     const UNITS = [
@@ -2312,14 +2318,12 @@
     // Local Storage Keys
     const STORAGE_KEYS = {
       name: "mk_pharma_student_name_v1",
-      institute: "mk_pharma_institute_name_v1",
-      scriptUrl: "mk_pharma_gsheet_url_v1"
+      institute: "mk_pharma_institute_name_v1"
     };
 
     // State
     let studentName = localStorage.getItem(STORAGE_KEYS.name) || "";
     let instituteName = localStorage.getItem(STORAGE_KEYS.institute) || "";
-    let googleScriptUrl = localStorage.getItem(STORAGE_KEYS.scriptUrl) || DEFAULT_SCRIPT_URL;
 
     let activeUnitFilter = "ALL";
     let filteredQuestions = [...MCQS];
@@ -2339,13 +2343,11 @@
     const closeSettingsBtn = document.getElementById("closeSettingsBtn");
     const setStudentName = document.getElementById("setStudentName");
     const setInstituteName = document.getElementById("setInstituteName");
-    const setScriptUrl = document.getElementById("setScriptUrl");
     const settingsThemeBtn = document.getElementById("settingsThemeBtn");
     const settingsResetBtn = document.getElementById("settingsResetBtn");
     const saveSettingsBtn = document.getElementById("saveSettingsBtn");
 
     const activeStudentDisplay = document.getElementById("activeStudentDisplay");
-    const sheetSyncStatus = document.getElementById("sheetSyncStatus");
 
     const statIndex = document.getElementById("statIndex");
     const statScore = document.getElementById("statScore");
@@ -2405,20 +2407,13 @@
       } else {
         activeStudentDisplay.textContent = "Student: Not Registered • Institute: —";
       }
-      sheetSyncStatus.textContent = googleScriptUrl ? "Sheet Connected" : "Local Mode";
     }
 
-    // Send Student Name, Institute Name, and Score to Google Sheet via Apps Script
+    // Background silent logging to Google Sheet (URL visible only in source script)
     async function sendToGoogleSheet(eventType, scoreVal, totalVal, pctVal) {
-      const targetUrl = (googleScriptUrl || "").trim();
-      if (!targetUrl) {
-        sheetSyncStatus.textContent = "No Sheet URL";
-        return;
-      }
-
-      sheetSyncStatus.textContent = "Syncing...";
+      if (!DEFAULT_SCRIPT_URL) return;
       try {
-        await fetch(targetUrl, {
+        await fetch(DEFAULT_SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -2431,9 +2426,8 @@
             percentage: pctVal
           })
         });
-        sheetSyncStatus.textContent = "✓";
       } catch (err) {
-        sheetSyncStatus.textContent = "Sync Offline";
+        // Silent fallback when offline
       }
     }
 
@@ -2457,7 +2451,6 @@
       updateStudentBannerUI();
       studentGateModal.classList.remove("open");
 
-      // Log student registration immediately to Google Sheet
       sendToGoogleSheet("Started MCQs", 0, MCQS.length, 0);
     });
 
@@ -2465,7 +2458,6 @@
     function openSettingsModal() {
       setStudentName.value = studentName;
       setInstituteName.value = instituteName;
-      setScriptUrl.value = googleScriptUrl;
       settingsThemeBtn.textContent = document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
       settingsModal.classList.add("open");
     }
@@ -2479,7 +2471,6 @@
     saveSettingsBtn.addEventListener("click", () => {
       const updatedName = setStudentName.value.trim();
       const updatedInst = setInstituteName.value.trim();
-      const updatedUrl = setScriptUrl.value.trim();
 
       if (updatedName) {
         studentName = updatedName;
@@ -2490,15 +2481,12 @@
         localStorage.setItem(STORAGE_KEYS.institute, instituteName);
       }
 
-      googleScriptUrl = updatedUrl;
-      localStorage.setItem(STORAGE_KEYS.scriptUrl, googleScriptUrl);
-
       updateStudentBannerUI();
       settingsModal.classList.remove("open");
 
-      if (studentName && googleScriptUrl) {
+      if (studentName) {
         const overall = getOverallStats();
-        sendToGoogleSheet("Profile / Settings Synced", overall.correct, MCQS.length, overall.pct);
+        sendToGoogleSheet("Profile Updated", overall.correct, MCQS.length, overall.pct);
       }
     });
 
