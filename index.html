@@ -948,7 +948,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Attempts</div>
-          <div class="kpi-val" id="statAttempts">--</div>
+          <div class="kpi-val" id="statAttempts">0</div>
         </div>
       </div>
     </div>
@@ -2086,6 +2086,7 @@
     const COUNTER_WORKSPACE = "mk-study-hub";
     const COUNTER_NAME = "pharma-60-attempts";
     const COUNTER_API_BASE = "https://api.counterapi.dev/v2";
+    const LOCAL_ATTEMPTS_KEY = "mk_pharma60_attempts_v1";
 
     // State
     let activeUnitFilter = "ALL";
@@ -2151,7 +2152,22 @@
     const rmCloseBtn = document.getElementById("rmCloseBtn");
     const rmContinueBtn = document.getElementById("rmContinueBtn");
 
+    function getLocalAttempts() {
+      return Number(localStorage.getItem(LOCAL_ATTEMPTS_KEY) || "0");
+    }
+
+    function setLocalAttempts(val) {
+      localStorage.setItem(LOCAL_ATTEMPTS_KEY, String(val));
+    }
+
     async function syncAttemptCounter(increment = false) {
+      if (increment) {
+        setLocalAttempts(getLocalAttempts() + 1);
+      }
+      if (statAttempts) {
+        statAttempts.textContent = String(getLocalAttempts());
+      }
+
       try {
         const endpoint = increment
           ? `${COUNTER_API_BASE}/${encodeURIComponent(COUNTER_WORKSPACE)}/${encodeURIComponent(COUNTER_NAME)}/up`
@@ -2167,6 +2183,7 @@
           payload?.value;
 
         if (typeof countVal === "number" && statAttempts) {
+          setLocalAttempts(countVal);
           statAttempts.textContent = String(countVal);
         }
       } catch (err) {
@@ -2492,15 +2509,17 @@
         userAnswers[item.id] = selectedIdx;
         renderQuestion(false);
 
-        // Automatically show Chapter Result or Final Result when chapter / all 60 complete
         const overall = getOverallStats();
         const unitStat = getUnitStats(item.unit);
 
+        // Count 1 attempt per session as soon as ANY 1 chapter (12 MCQs) or all 60 MCQs are completed
+        if ((unitStat.done || overall.allDone) && !attemptCountedThisSession) {
+          attemptCountedThisSession = true;
+          syncAttemptCounter(true);
+        }
+
+        // Show Chapter Result or Final Result modal
         if (overall.allDone) {
-          if (!attemptCountedThisSession) {
-            attemptCountedThisSession = true;
-            syncAttemptCounter(true);
-          }
           setTimeout(() => openChapterOrFinalModal(item.unit, true), 450);
         } else if (unitStat.done && !shownUnitPopups[item.unit]) {
           shownUnitPopups[item.unit] = true;
