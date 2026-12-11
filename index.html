@@ -1,1990 +1,1788 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>MK Study Hub by Mudassir Khan — UHS BSN Sem 3 Pharmacology</title>
-    <style>
-        :root {
-            --bg-page: #f1f5f9;
-            --bg-card: #ffffff;
-            --bg-subtle: #f8fafc;
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --border-color: #cbd5e1;
-            --border-light: #e2e8f0;
-            --primary: #0f766e;
-            --primary-dark: #115e59;
-            --primary-soft: #ccfbf1;
-            --primary-text: #0f766e;
-            --correct-bg: #dcfce7;
-            --correct-border: #16a34a;
-            --correct-text: #14532d;
-            --wrong-bg: #fee2e2;
-            --wrong-border: #dc2626;
-            --wrong-text: #7f1d1d;
-            --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-        }
-
-        body.dark-mode {
-            --bg-page: #0b1120;
-            --bg-card: #1e293b;
-            --bg-subtle: #0f172a;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
-            --border-light: #1e293b;
-            --primary: #14b8a6;
-            --primary-dark: #0d9488;
-            --primary-soft: #134e4a;
-            --primary-text: #5eead4;
-            --correct-bg: #064e3b;
-            --correct-border: #22c55e;
-            --correct-text: #dcfce7;
-            --wrong-bg: #7f1d1d;
-            --wrong-border: #ef4444;
-            --wrong-text: #fee2e2;
-            --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html, body {
-            width: 100%;
-            min-height: 100vh;
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.5;
-            overflow-x: hidden;
-        }
-
-        body {
-            padding-bottom: 84px;
-        }
-
-        /* Compact Sticky Header */
-        .app-header {
-            position: sticky;
-            top: 0;
-            z-index: 30;
-            background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
-            color: #ffffff;
-            padding: 10px 14px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
-        }
-
-        .header-inner {
-            max-width: 780px;
-            margin: 0 auto;
-        }
-
-        .header-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .brand-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .brand-logo {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: #ffffff;
-            color: #0f766e;
-            font-weight: 900;
-            font-size: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .brand-title {
-            font-size: 16px;
-            font-weight: 800;
-            line-height: 1.2;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .brand-sub {
-            font-size: 11.5px;
-            color: #ccfbf1;
-            font-weight: 500;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .hdr-btn {
-            background: rgba(255, 255, 255, 0.16);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            border-radius: 8px;
-            padding: 7px 10px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            min-height: 34px;
-        }
-
-        .hdr-btn:active {
-            background: rgba(255, 255, 255, 0.28);
-        }
-
-        /* Progress & Score Strip */
-        .status-strip {
-            margin-top: 9px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 12.5px;
-            font-weight: 700;
-        }
-
-        .status-label {
-            white-space: nowrap;
-            color: #f0fdfa;
-        }
-
-        .score-pill {
-            background: rgba(0, 0, 0, 0.24);
-            padding: 3px 9px;
-            border-radius: 999px;
-            white-space: nowrap;
-            color: #ffffff;
-        }
-
-        .progress-track {
-            flex: 1;
-            height: 7px;
-            background: rgba(255, 255, 255, 0.24);
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: #5eead4;
-            border-radius: 999px;
-            transition: width 0.25s ease;
-        }
-
-        /* Horizontally Scrollable Unit Filter Pills */
-        .unit-bar {
-            background: var(--bg-card);
-            border-bottom: 1px solid var(--border-light);
-            padding: 9px 12px;
-        }
-
-        .unit-scroll {
-            max-width: 780px;
-            margin: 0 auto;
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-
-        .unit-scroll::-webkit-scrollbar {
-            display: none;
-        }
-
-        .unit-pill {
-            flex-shrink: 0;
-            background: var(--bg-subtle);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            border-radius: 999px;
-            padding: 7px 13px;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-            min-height: 36px;
-        }
-
-        .unit-pill.active {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--primary);
-        }
-
-        /* Main Container */
-        .main-container {
-            max-width: 780px;
-            margin: 14px auto 0;
-            padding: 0 12px;
-        }
-
-        /* Inline Reset Confirmation Bar */
-        .reset-confirm-bar {
-            display: none;
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #991b1b;
-            border-radius: 12px;
-            padding: 11px 14px;
-            margin-bottom: 12px;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .reset-confirm-bar.visible {
-            display: flex;
-        }
-
-        .reset-btn-group {
-            display: flex;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-
-        .btn-confirm-yes {
-            background: #dc2626;
-            color: #ffffff;
-            border: none;
-            border-radius: 8px;
-            padding: 7px 12px;
-            font-size: 12.5px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .btn-confirm-no {
-            background: #ffffff;
-            color: #334155;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 7px 11px;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        /* Permanently Visible Question Card */
-        .question-card {
-            display: block;
-            background: var(--bg-card);
-            border: 1px solid var(--border-light);
-            border-radius: 16px;
-            padding: 18px 16px;
-            box-shadow: var(--shadow);
-        }
-
-        .card-header-badges {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .badge-left {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .q-num-badge {
-            background: var(--primary);
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 8px;
-        }
-
-        .unit-badge {
-            background: var(--bg-subtle);
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 8px;
-        }
-
-        .type-tag {
-            font-size: 11.5px;
-            font-weight: 800;
-            padding: 4px 9px;
-            border-radius: 8px;
-            background: var(--primary-soft);
-            color: var(--primary-text);
-        }
-
-        .question-stem {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.52;
-            margin-bottom: 18px;
-        }
-
-        /* 4 Large Full-Width Option Buttons */
-        .options-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
-        }
-
-        .option-btn {
-            width: 100%;
-            min-height: 52px;
-            text-align: left;
-            background: var(--bg-subtle);
-            color: var(--text-main);
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            padding: 13px 14px;
-            font-size: 15.5px;
-            font-weight: 500;
-            line-height: 1.45;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            cursor: pointer;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
-        }
-
-        .option-btn:not(:disabled):active {
-            border-color: var(--primary);
-            transform: scale(0.995);
-        }
-
-        .option-btn:disabled {
-            cursor: default;
-        }
-
-        .option-letter {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            font-size: 13.5px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 1px;
-        }
-
-        .option-label {
-            flex: 1;
-            word-break: break-word;
-        }
-
-        .option-btn.state-correct {
-            background: var(--correct-bg);
-            border-color: var(--correct-border);
-            color: var(--correct-text);
-            font-weight: 700;
-        }
-
-        .option-btn.state-correct .option-letter {
-            background: #16a34a;
-            border-color: #16a34a;
-            color: #ffffff;
-        }
-
-        .option-btn.state-wrong {
-            background: var(--wrong-bg);
-            border-color: var(--wrong-border);
-            color: var(--wrong-text);
-            font-weight: 600;
-        }
-
-        .option-btn.state-wrong .option-letter {
-            background: #dc2626;
-            border-color: #dc2626;
-            color: #ffffff;
-        }
-
-        .option-btn.state-dimmed {
-            opacity: 0.65;
-        }
-
-        /* Crisp Explanation Box */
-        .explanation-panel {
-            display: none;
-            margin-top: 16px;
-            padding: 14px 15px;
-            border-radius: 12px;
-            background: var(--bg-subtle);
-            border: 1px solid var(--border-color);
-            border-left: 5px solid var(--primary);
-        }
-
-        .explanation-panel.visible {
-            display: block;
-        }
-
-        .explanation-panel.is-right {
-            border-left-color: #16a34a;
-        }
-
-        .explanation-panel.is-wrong {
-            border-left-color: #dc2626;
-        }
-
-        .exp-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 6px;
-            font-size: 13px;
-            font-weight: 800;
-        }
-
-        .exp-source {
-            color: var(--text-main);
-        }
-
-        .exp-verdict-right {
-            color: #16a34a;
-        }
-
-        .exp-verdict-wrong {
-            color: #dc2626;
-        }
-
-        .exp-text {
-            font-size: 14.5px;
-            color: var(--text-muted);
-            line-height: 1.55;
-        }
-
-        /* Fixed Bottom Navigation Bar */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            z-index: 35;
-            background: var(--bg-card);
-            border-top: 1px solid var(--border-light);
-            padding: 10px 12px;
-            box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.08);
-        }
-
-        .bottom-nav-inner {
-            max-width: 780px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .nav-btn {
-            height: 48px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 800;
-            cursor: pointer;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 14px;
-        }
-
-        .nav-btn:disabled {
-            opacity: 0.42;
-            cursor: not-allowed;
-        }
-
-        .btn-prev {
-            background: var(--bg-subtle);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            min-width: 106px;
-        }
-
-        .btn-grid {
-            background: var(--bg-subtle);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            flex: 1;
-            max-width: 130px;
-            font-size: 13.5px;
-        }
-
-        .btn-next {
-            background: var(--primary);
-            color: #ffffff;
-            min-width: 144px;
-        }
-
-        .btn-next:active:not(:disabled) {
-            background: var(--primary-dark);
-        }
-
-        /* Clean 1-60 Grid Modal */
-        .grid-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            background: rgba(15, 23, 42, 0.6);
-            display: none;
-            align-items: flex-end;
-            justify-content: center;
-        }
-
-        .grid-modal.open {
-            display: flex;
-        }
-
-        .grid-sheet {
-            width: 100%;
-            max-width: 780px;
-            max-height: 78vh;
-            background: var(--bg-card);
-            border-top: 1px solid var(--border-color);
-            border-radius: 20px 20px 0 0;
-            padding: 16px;
-            overflow-y: auto;
-        }
-
-        .grid-sheet-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .grid-sheet-title {
-            font-size: 15.5px;
-            font-weight: 800;
-        }
-
-        .grid-close-btn {
-            background: var(--bg-subtle);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 6px 12px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .grid-legend {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .legend-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 4px;
-        }
-
-        .numbers-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 8px;
-        }
-
-        @media (min-width: 540px) {
-            .numbers-grid {
-                grid-template-columns: repeat(10, 1fr);
-            }
-        }
-
-        .grid-num-btn {
-            height: 42px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-subtle);
-            color: var(--text-main);
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .grid-num-btn.is-current {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #ffffff;
-            font-weight: 900;
-        }
-
-        .grid-num-btn.is-correct {
-            background: #16a34a;
-            border-color: #16a34a;
-            color: #ffffff;
-        }
-
-        .grid-num-btn.is-wrong {
-            background: #dc2626;
-            border-color: #dc2626;
-            color: #ffffff;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MK Study Hub by Mudassir Khan | UHS BSN Sem 3 Pharmacology VVVIP 60 MCQs</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #7f1d1d;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --primary-light: #134e4a;
+      --accent: #38bdf8;
+      --correct-bg: #064e3b;
+      --correct-border: #22c55e;
+      --correct-text: #dcfce7;
+      --wrong-bg: #7f1d1d;
+      --wrong-border: #f87171;
+      --wrong-text: #fee2e2;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 92px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      opacity: 0.92;
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Container */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    /* Stats Strip */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    /* Unit Filter Tabs */
+    .unit-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .unit-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .unit-pill {
+      flex: 0 0 auto;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .unit-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 1.66%;
+      background: linear-gradient(90deg, #0f766e, #0284c7);
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card - Permanently Static DOM Container */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    body.dark .q-badge {
+      color: #5eead4;
+    }
+
+    .q-type {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.99);
+    }
+
+    .opt-letter {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
+
+    .opt-text {
+      flex: 1;
+      padding-top: 2px;
+    }
+
+    .opt-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--correct-border);
+      color: #ffffff;
+      border-color: var(--correct-border);
+    }
+
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--wrong-border);
+      color: #ffffff;
+      border-color: var(--wrong-border);
+    }
+
+    /* Explanation Box */
+    .exp-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      display: none;
+    }
+
+    .exp-box.visible {
+      display: block;
+    }
+
+    .exp-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 5px;
+      letter-spacing: 0.4px;
+    }
+
+    .exp-body {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .exp-ref {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Sticky Bottom Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 45;
+      box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .bottom-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1.35fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-prev {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .nav-grid {
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 12px 13px;
+    }
+
+    .nav-next {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Modal Grid */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .grid-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .grid-num {
+      aspect-ratio: 1;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .grid-num.current {
+      outline: 2px solid var(--accent);
+    }
+
+    .grid-num.done-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .grid-num.done-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 18px;
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
 
-    <!-- 1. Compact Header -->
-    <header class="app-header">
-        <div class="header-inner">
-            <div class="header-top">
-                <div class="brand-wrap">
-                    <div class="brand-logo">MK</div>
-                    <div>
-                        <div class="brand-title">MK Study Hub</div>
-                        <div class="brand-sub">by Mudassir Khan • UHS Pharmacology Sem 3</div>
-                    </div>
-                </div>
-                <div class="header-actions">
-                    <button type="button" class="hdr-btn" id="themeToggleBtn">🌙 Dark</button>
-                    <button type="button" class="hdr-btn" id="resetOpenBtn">↺ Reset</button>
-                </div>
-            </div>
-
-            <!-- 2. Simple Progress & Score Strip -->
-            <div class="status-strip">
-                <span class="status-label" id="headerProgressLabel">Question 1 of 60</span>
-                <div class="progress-track">
-                    <div class="progress-fill" id="progressBarFill"></div>
-                </div>
-                <span class="score-pill" id="headerScoreLabel">Score: 0</span>
-            </div>
-        </div>
-    </header>
-
-    <!-- 3. Horizontally Scrollable Unit Filter Pills -->
-    <div class="unit-bar">
-        <div class="unit-scroll" id="unitPillsContainer">
-            <button type="button" class="unit-pill active" data-unit="ALL">All (60)</button>
-            <button type="button" class="unit-pill" data-unit="Unit I">Unit I: Intro (12)</button>
-            <button type="button" class="unit-pill" data-unit="Unit II">Unit II: Anti-Infectives (12)</button>
-            <button type="button" class="unit-pill" data-unit="Unit III">Unit III: GI Drugs (12)</button>
-            <button type="button" class="unit-pill" data-unit="Unit IV">Unit IV: Hematology (12)</button>
-            <button type="button" class="unit-pill" data-unit="Unit V">Unit V: Anti-Neoplastic (12)</button>
-        </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand-title">MK Study Hub by Mudassir Khan</div>
+        <div class="brand-sub">UHS BSN Sem 3 • Pharmacology VVVIP 60 MCQs</div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="resetBtn">Reset</button>
+        <button type="button" class="icon-btn" id="themeBtn">Dark</button>
+      </div>
     </div>
+  </header>
 
-    <!-- 4. Permanently Visible Main Question Card -->
-    <main class="main-container">
-        <div class="reset-confirm-bar" id="resetConfirmBar">
-            <span>Clear all answers and restart from Q1?</span>
-            <div class="reset-btn-group">
-                <button type="button" class="btn-confirm-no" id="resetCancelBtn">Cancel</button>
-                <button type="button" class="btn-confirm-yes" id="resetConfirmBtn">Yes, Reset</button>
-            </div>
-        </div>
+  <main class="container">
+    <!-- Score & Progress Stats -->
+    <section class="stats-bar">
+      <div class="stat-box">
+        <div class="stat-label">Question</div>
+        <div class="stat-val" id="statIndex">1 / 60</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Score</div>
+        <div class="stat-val" id="statScore">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Attempted</div>
+        <div class="stat-val" id="statAttempted">0 / 60</div>
+      </div>
+    </section>
 
-        <article class="question-card" id="questionCard">
-            <div class="card-header-badges">
-                <div class="badge-left">
-                    <span class="q-num-badge" id="cardQuestionNumber">Q1 / 60</span>
-                    <span class="unit-badge" id="cardUnitLabel">Unit I: Introduction to Pharmacology</span>
-                </div>
-                <span class="type-tag" id="cardTypeTag">Clinical Scenario</span>
-            </div>
-
-            <h1 class="question-stem" id="cardQuestionText">Loading question...</h1>
-
-            <div class="options-stack" id="cardOptionsList">
-                <button type="button" class="option-btn" data-index="0">
-                    <span class="option-letter">A</span>
-                    <span class="option-label" id="optLabel0"></span>
-                </button>
-                <button type="button" class="option-btn" data-index="1">
-                    <span class="option-letter">B</span>
-                    <span class="option-label" id="optLabel1"></span>
-                </button>
-                <button type="button" class="option-btn" data-index="2">
-                    <span class="option-letter">C</span>
-                    <span class="option-label" id="optLabel2"></span>
-                </button>
-                <button type="button" class="option-btn" data-index="3">
-                    <span class="option-letter">D</span>
-                    <span class="option-label" id="optLabel3"></span>
-                </button>
-            </div>
-
-            <div class="explanation-panel" id="cardExplanationPanel">
-                <div class="exp-header">
-                    <span class="exp-source">Explanation (Lippincott / Katzung)</span>
-                    <span id="expVerdictText"></span>
-                </div>
-                <p class="exp-text" id="expBodyText"></p>
-            </div>
-        </article>
-    </main>
-
-    <!-- 5. Fixed Bottom Navigation Bar -->
-    <nav class="bottom-nav">
-        <div class="bottom-nav-inner">
-            <button type="button" class="nav-btn btn-prev" id="prevQuestionBtn">← Previous</button>
-            <button type="button" class="nav-btn btn-grid" id="openGridBtn">1–60 Grid</button>
-            <button type="button" class="nav-btn btn-next" id="nextQuestionBtn">Next Question →</button>
-        </div>
+    <!-- Unit Filter Pills -->
+    <nav class="unit-tabs" id="unitTabs">
+      <button type="button" class="unit-pill active" data-unit="ALL">All (60)</button>
+      <button type="button" class="unit-pill" data-unit="1">Unit I: Intro (12)</button>
+      <button type="button" class="unit-pill" data-unit="2">Unit II: Anti-Infectives (12)</button>
+      <button type="button" class="unit-pill" data-unit="3">Unit III: GI Drugs (12)</button>
+      <button type="button" class="unit-pill" data-unit="4">Unit IV: Hematology (12)</button>
+      <button type="button" class="unit-pill" data-unit="5">Unit V: Anti-Neoplastic (12)</button>
     </nav>
 
-    <!-- Question Grid Modal -->
-    <div class="grid-modal" id="gridModal">
-        <div class="grid-sheet">
-            <div class="grid-sheet-header">
-                <h2 class="grid-sheet-title" id="gridModalTitle">Jump to Question (1–60)</h2>
-                <button type="button" class="grid-close-btn" id="closeGridBtn">Close ✕</button>
-            </div>
-            <div class="grid-legend">
-                <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span> Current</span>
-                <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span> Correct</span>
-                <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span> Wrong</span>
-            </div>
-            <div class="numbers-grid" id="numbersGridContainer"></div>
-        </div>
+    <!-- Progress Bar -->
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill"></div>
     </div>
 
-    <script>
-        (function () {
-            "use strict";
+    <!-- Static Question Card -->
+    <article class="q-card" id="questionCard">
+      <div class="q-meta">
+        <span class="q-badge" id="qUnitBadge">Unit I • General Pharmacology</span>
+        <span class="q-type" id="qTypeBadge">Clinical Scenario</span>
+      </div>
 
-            // =====================================================================
-            // ALL 60 COMPLETE VVVIP UHS BSN SEMESTER 3 PHARMACOLOGY MCQs (UNITS I–V)
-            // =====================================================================
-            const QUESTIONS_DB = [
-                // ---------------- UNIT I: INTRODUCTION TO PHARMACOLOGY (Q1–Q12) ----------------
-                {
-                    id: 1,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Clinical Scenario",
-                    question: "A 54-year-old patient with severe postoperative pain requires 30 mg of oral morphine to achieve analgesia equivalent to 10 mg administered intravenously. Which pharmacokinetic process accounts for this threefold difference in required dose?",
-                    options: [
-                        "Extensive hepatic first-pass metabolism via the portal venous system before reaching systemic circulation",
-                        "Rapid active tubular secretion of ionized morphine in the proximal renal tubule",
-                        "Irreversible binding of oral morphine to gastric mucin glycoproteins",
-                        "Saturation of zero-order hepatic clearance enzymes at standard oral doses"
-                    ],
-                    answer: 0,
-                    rationale: "Orally absorbed drugs pass through the portal vein directly into the liver before entering systemic circulation. High-extraction drugs such as morphine, propranolol, and nitroglycerin undergo extensive hepatic first-pass biotransformation, markedly lowering oral bioavailability (Lippincott 8th Ed., Ch. 1)."
-                },
-                {
-                    id: 2,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Clinical Scenario",
-                    question: "A 27-year-old woman in her 7th week of pregnancy requires anticoagulation for deep vein thrombosis. Oral warfarin is strictly avoided in favor of subcutaneous low-molecular-weight heparin because warfarin causes which gestational complication?",
-                    options: [
-                        "Maternal acute tubular necrosis during the first trimester",
-                        "Fetal warfarin syndrome (nasal hypoplasia, stippled epiphyses, and CNS abnormalities) due to placental transfer during organogenesis",
-                        "Premature closure of the maternal ductus venosus",
-                        "Complete inhibition of maternal pituitary oxytocin release"
-                    ],
-                    answer: 1,
-                    rationale: "Warfarin is a small, lipid-soluble molecule that crosses the placenta and acts as a potent teratogen (FDA Pregnancy Category X), causing fetal warfarin embryopathy and fetal hemorrhage during the first trimester. Heparin does not cross the placenta (Katzung 14th Ed., Ch. 34 & 59)."
-                },
-                {
-                    id: 3,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Clinical Scenario",
-                    question: "A 66-year-old patient with heart failure and atrial fibrillation takes digoxin (therapeutic serum window: 0.5–0.9 ng/mL) and develops yellow-green visual halos and premature ventricular contractions at a serum level of 2.3 ng/mL. Which pharmacological property characterizes digoxin?",
-                    options: [
-                        "High therapeutic index with negligible inter-patient variability",
-                        "Narrow therapeutic index (NTI) where toxic concentrations lie dangerously close to effective concentrations, requiring therapeutic drug monitoring",
-                        "Complete biliary elimination independent of glomerular filtration",
-                        "Zero-order gastric absorption across all pH ranges"
-                    ],
-                    answer: 1,
-                    rationale: "A narrow therapeutic index (TI = TD50 / ED50) means minimal elevations in plasma drug concentration can trigger life-threatening toxicity. Classic NTI drugs requiring close monitoring include digoxin, lithium, warfarin, phenytoin, and aminoglycosides (Lippincott 8th Ed., Ch. 2)."
-                },
-                {
-                    id: 4,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Clinical Scenario",
-                    question: "On a graded log dose–response curve, Drug X achieves a maximal bronchodilation (Emax) of 95% with an EC50 of 2 mg, whereas Drug Y achieves an Emax of 95% with an EC50 of 20 mg. How do Drug X and Drug Y compare pharmacodynamically?",
-                    options: [
-                        "Drug X has tenfold greater potency than Drug Y, while both drugs possess equal maximal efficacy",
-                        "Drug Y has greater intrinsic efficacy than Drug X",
-                        "Drug X acts as a partial agonist while Drug Y acts as a competitive antagonist",
-                        "Drug X has a wider therapeutic index than Drug Y"
-                    ],
-                    answer: 0,
-                    rationale: "Potency (measured by EC50) reflects the dose required to produce 50% of maximal response—a lower EC50 indicates higher potency. Efficacy (Emax) reflects the maximum biological response achievable regardless of dose; equal Emax values signify identical efficacy (Katzung 14th Ed., Ch. 2)."
-                },
-                {
-                    id: 5,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Clinical Scenario",
-                    question: "In a busy 40-bed medical ward, transitioning from open bulk ward stock bottles to individually barcoded, single-dose packages dispensed for a 24-hour cycle dramatically lowers wrong-dose medication errors. Which hospital drug distribution system is described?",
-                    options: [
-                        "Complete Floor-Stock Distribution System",
-                        "Individual Bulk Prescription Order System",
-                        "Unit-Dose Drug Distribution System (UDDDS)",
-                        "Unrestricted Ward Formulary System"
-                    ],
-                    answer: 2,
-                    rationale: "The Unit-Dose Drug Distribution System dispenses single, ready-to-administer doses per patient for a 24-hour window after pharmacist verification, eliminating ward-level multi-dose calculations and significantly reducing administration errors."
-                },
-                {
-                    id: 6,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Clinical Scenario",
-                    question: "A 19-year-old patient with newly diagnosed Type 1 diabetes mellitus is started on human regular insulin synthesized by inserting the human proinsulin gene into Escherichia coli bacteria. Which drug source classification applies to this preparation?",
-                    options: [
-                        "Natural plant alkaloid extract",
-                        "Recombinant DNA / Biotechnological source",
-                        "Inorganic mineral compound",
-                        "Porcine pancreatic animal extract"
-                    ],
-                    answer: 1,
-                    rationale: "Recombinant DNA biotechnology uses genetically engineered microorganisms or cell lines to produce human proteins (human insulin, epoetin alfa, filgrastim, monoclonal antibodies), eliminating immunogenic reactions associated with animal-derived insulins (Lippincott 8th Ed., Ch. 25)."
-                },
-                {
-                    id: 7,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Clinical Scenario",
-                    question: "Under controlled substance legislation, parenteral fentanyl and morphine sulfate must be stored in a double-locked vault with strict count logs because they carry high abuse potential alongside accepted medical use. Which controlled substance schedule governs these analgesics?",
-                    options: [
-                        "Schedule I (high abuse potential, no accepted medical use, e.g., heroin)",
-                        "Schedule II (high abuse potential with severe dependence risk, accepted medical use)",
-                        "Schedule IV (low abuse potential, e.g., diazepam)",
-                        "Schedule V (minimal abuse potential, e.g., codeine cough syrups)"
-                    ],
-                    answer: 1,
-                    rationale: "Schedule II medications (morphine, fentanyl, oxycodone, amphetamines) possess accepted medical indications but carry high potential for severe psychological and physical dependence, requiring strict inventory records and non-refillable prescriptions."
-                },
-                {
-                    id: 8,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Clinical Scenario",
-                    question: "A 23-year-old male develops acute jaundice, dark hemoglobinuria, and a sharp drop in hemoglobin 48 hours after taking standard-dose primaquine. Enzyme testing confirms Glucose-6-Phosphate Dehydrogenase (G6PD) deficiency. How is this adverse event classified?",
-                    options: [
-                        "Predictable dose-dependent Type A toxicity",
-                        "Genetically determined idiosyncratic drug reaction",
-                        "IgE-mediated Type I anaphylactic hypersensitivity",
-                        "Pharmacodynamic tachyphylaxis"
-                    ],
-                    answer: 1,
-                    rationale: "An idiosyncratic drug reaction is an abnormal, genetically determined, unpredictable response occurring in a susceptible subpopulation—such as oxidative hemolysis induced by primaquine, dapsone, or sulfonamides in G6PD-deficient individuals (Lippincott 8th Ed., Ch. 2)."
-                },
-                {
-                    id: 9,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Clinical Scenario",
-                    question: "A 31-year-old woman taking a combined oral contraceptive pill is initiated on rifampin for tuberculosis and experiences an unintended pregnancy despite 100% pill adherence. What pharmacokinetic mechanism explains this failure?",
-                    options: [
-                        "Rifampin chelates ethinyl estradiol in the intestinal lumen",
-                        "Rifampin potently induces hepatic cytochrome P450 (CYP3A4) enzymes, accelerating metabolism and clearance of contraceptive steroids",
-                        "Rifampin blocks estrogen receptors in the endometrium",
-                        "Rifampin inhibits renal tubular reabsorption of progestins"
-                    ],
-                    answer: 1,
-                    rationale: "Rifampin is a potent CYP450 enzyme inducer that accelerates the hepatic biotransformation of oral contraceptives, warfarin, protease inhibitors, and cyclosporine, leading to subtherapeutic plasma concentrations and treatment failure (Katzung 14th Ed., Ch. 4)."
-                },
-                {
-                    id: 10,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Core Concept",
-                    question: "Which statement accurately distinguishes Pharmacokinetics from Pharmacodynamics?",
-                    options: [
-                        "Pharmacokinetics describes 'what the drug does to the body' via receptors, whereas pharmacodynamics describes 'what the body does to the drug'",
-                        "Pharmacokinetics describes 'what the body does to the drug' (Absorption, Distribution, Metabolism, Excretion), whereas pharmacodynamics describes 'what the drug does to the body' (mechanism and effects)",
-                        "Pharmacokinetics applies only to intravenous medications, whereas pharmacodynamics applies only to oral drugs",
-                        "Pharmacokinetics measures receptor affinity, whereas pharmacodynamics measures renal clearance"
-                    ],
-                    answer: 1,
-                    rationale: "Pharmacokinetics encompasses ADME (Absorption, Distribution, Metabolism, and Excretion) determining drug concentration at the site of action, whereas pharmacodynamics defines biochemical and physiological effects and receptor mechanisms (Lippincott 8th Ed., Ch. 1–2)."
-                },
-                {
-                    id: 11,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Core Concept",
-                    question: "Who is recognized as the 'Father of Modern Pharmacology' for founding the first independent university pharmacology laboratory in Dorpat and establishing the relationship between chemical structure and biological activity?",
-                    options: [
-                        "Oswald Schmiedeberg",
-                        "Paul Ehrlich",
-                        "Alexander Fleming",
-                        "Friedrich Sertürner"
-                    ],
-                    answer: 0,
-                    rationale: "Oswald Schmiedeberg (1838–1921) established modern experimental pharmacology as an independent scientific discipline. Paul Ehrlich pioneered antimicrobial chemotherapy ('magic bullet' Salvarsan), and Sertürner isolated morphine."
-                },
-                {
-                    id: 12,
-                    unit: "Unit I",
-                    unitFull: "Unit I: Introduction to Pharmacology",
-                    type: "Core Concept",
-                    question: "Which reference represents an authoritative, evidence-based drug information resource used to verify official therapeutic indications, dosing adjustments, contraindications, and adverse effects when preparing a Pharmacology Drug Card?",
-                    options: [
-                        "AHFS Drug Information / British National Formulary (BNF) / Micromedex",
-                        "Pharmaceutical manufacturer promotional brochures",
-                        "Hospital billing and inventory supply invoices",
-                        "Unverified social media pharmacology summaries"
-                    ],
-                    answer: 0,
-                    rationale: "Authoritative compendia such as AHFS Drug Information, British National Formulary (BNF), USP-NF, and Micromedex provide peer-reviewed monographs detailing generic/trade names, class, mechanism, indications, contraindications, adverse effects, and patient education."
-                },
+      <div class="q-text" id="qText">Loading question...</div>
 
-                // ---------------- UNIT II: DRUGS USED TO PREVENT & TREAT INFECTION (Q13–Q24) ----------------
-                {
-                    id: 13,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 34-year-old patient with severe Gram-negative pyelonephritis has a documented history of life-threatening IgE-mediated anaphylaxis (bronchospasm and hypotension) to penicillin G. Which beta-lactam antibiotic lacks cross-reactivity in penicillin-anaphylactic patients?",
-                    options: [
-                        "Ampicillin",
-                        "Aztreonam (a monobactam)",
-                        "Cefazolin",
-                        "Piperacillin-tazobactam"
-                    ],
-                    answer: 1,
-                    rationale: "Aztreonam is a monobactam with a monocyclic beta-lactam ring that exhibits virtually zero immunological cross-reactivity in patients with severe IgE-mediated penicillin allergy, offering safe Gram-negative aerobic coverage (Lippincott 8th Ed., Ch. 38)."
-                },
-                {
-                    id: 14,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Clinical Scenario",
-                    question: "Fifteen minutes into an intravenous infusion of vancomycin delivered over 20 minutes for MRSA bacteremia, a 42-year-old patient develops intense flushing, erythema, and pruritus over the face, neck, and upper torso ('Red Man Syndrome'). What is the mechanism and appropriate intervention?",
-                    options: [
-                        "IgE-mediated anaphylaxis requiring permanent discontinuation of vancomycin",
-                        "Direct non-IgE-mediated mast cell histamine release triggered by rapid infusion; pause infusion, administer diphenhydramine, and resume slowly over at least 60–90 minutes",
-                        "Acute hemolytic transfusion reaction",
-                        "Renal tubular precipitation of vancomycin crystals"
-                    ],
-                    answer: 1,
-                    rationale: "Red Man Syndrome is an infusion-rate-dependent, non-allergic histamine release from mast cells—not a true IgE allergy. Infusing vancomycin slowly over >=60–90 minutes prevents this reaction (Katzung 14th Ed., Ch. 43)."
-                },
-                {
-                    id: 15,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 69-year-old man receiving intravenous gentamicin for Pseudomonas sepsis develops bilateral high-frequency hearing loss, disequilibrium, and a rise in serum creatinine from 1.0 to 2.6 mg/dL. Which two hallmark toxicities of aminoglycosides are demonstrated?",
-                    options: [
-                        "Irreversible eighth cranial nerve ototoxicity and acute proximal tubular nephrotoxicity",
-                        "Cholestatic hepatitis and agranulocytosis",
-                        "Dilated cardiomyopathy and hemorrhagic cystitis",
-                        "Optic neuritis and peripheral neuropathy"
-                    ],
-                    answer: 0,
-                    rationale: "Aminoglycosides (gentamicin, amikacin, tobramycin) exhibit concentration-dependent killing and a prolonged post-antibiotic effect, but accumulate in renal cortex and inner ear endolymph causing nephrotoxicity and irreversible cochlear/vestibular ototoxicity (Lippincott 8th Ed., Ch. 39)."
-                },
-                {
-                    id: 16,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 24-year-old patient prescribed oral doxycycline for Lyme disease takes each capsule with a glass of milk and ferrous sulfate tablets, resulting in clinical relapse. Why did treatment fail, and why is doxycycline contraindicated in children under 8 years?",
-                    options: [
-                        "Milk destroys the beta-lactam ring; causes Reye syndrome in children",
-                        "Divalent cations (Ca2+, Fe2+, Mg2+, Al3+) chelate tetracyclines in the gut forming insoluble complexes; deposits in developing bones and teeth causing permanent enamel discoloration",
-                        "Calcium induces hepatic CYP450 enzymes; causes Achilles tendon rupture",
-                        "Iron competes at the 50S ribosomal subunit; causes kernicterus"
-                    ],
-                    answer: 1,
-                    rationale: "Tetracyclines chelate polyvalent metal ions (calcium in dairy, iron, magnesium/aluminum antacids), drastically reducing oral absorption. They also bind calcium in calcifying teeth and bones, causing permanent yellow-brown tooth staining in fetuses and children <8 years (Katzung 14th Ed., Ch. 44)."
-                },
-                {
-                    id: 17,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 64-year-old patient taking oral ciprofloxacin alongside prednisone for an acute COPD flare develops sudden severe pain and swelling over the posterior ankle. How does ciprofloxacin kill bacteria, and what serious adverse effect has occurred?",
-                    options: [
-                        "Inhibits 30S ribosomal translation; acute gouty arthritis",
-                        "Inhibits bacterial DNA gyrase (topoisomerase II) and topoisomerase IV; fluoroquinolone-induced Achilles tendinitis and tendon rupture",
-                        "Inhibits fungal ergosterol synthesis; peripheral neuropathy",
-                        "Cross-links peptidoglycan chains; deep venous thrombosis"
-                    ],
-                    answer: 1,
-                    rationale: "Fluoroquinolones inhibit bacterial DNA gyrase and topoisomerase IV. They carry an FDA Boxed Warning for tendinitis and spontaneous Achilles tendon rupture, especially in patients >60 years or taking concurrent corticosteroids (Lippincott 8th Ed., Ch. 40)."
-                },
-                {
-                    id: 18,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 38-year-old patient started on standard RIPE anti-tuberculosis therapy (Rifampin, Isoniazid, Pyrazinamide, Ethambutol) reports harmless orange-red discoloration of urine and tears, while a co-prescribed vitamin prevents numbness and tingling in the hands and feet. Which drugs explain these two findings?",
-                    options: [
-                        "Isoniazid causes orange tears; Vitamin C prevents ethambutol hepatotoxicity",
-                        "Rifampin causes orange-red body fluids; Pyridoxine (Vitamin B6) prevents isoniazid-induced peripheral neuropathy (and ethambutol risks optic neuritis)",
-                        "Pyrazinamide causes orange urine; Vitamin B12 prevents rifampin nephrotoxicity",
-                        "Ethambutol causes orange tears; Folic acid prevents pyrazinamide gout"
-                    ],
-                    answer: 1,
-                    rationale: "In the RIPE regimen: Rifampin causes harmless red-orange body secretions and potent CYP450 induction; Isoniazid depletes Vitamin B6 causing peripheral neuropathy (prevented by pyridoxine); Pyrazinamide causes hyperuricemia; Ethambutol causes retrobulbar optic neuritis (loss of red-green color discrimination) (Katzung 14th Ed., Ch. 47)."
-                },
-                {
-                    id: 19,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 45-year-old immunocompromised patient receiving intravenous amphotericin B for systemic cryptococcosis develops high fever, rigors, rising serum creatinine, and severe hypokalemia (K+ 2.7 mEq/L). What is the mechanism of amphotericin B?",
-                    options: [
-                        "Inhibits viral DNA polymerase",
-                        "Binds ergosterol in fungal cell membranes to create transmembrane pores causing cell leakage, while partial binding to human renal cholesterol causes nephrotoxicity and potassium/magnesium wasting",
-                        "Inhibits bacterial transpeptidase enzymes",
-                        "Blocks fungal microtubule spindle formation"
-                    ],
-                    answer: 1,
-                    rationale: "Amphotericin B binds fungal membrane ergosterol to form artificial pores. Infusion-related fever/chills ('shake and bake') and dose-limiting renal tubular toxicity with severe hypokalemia and hypomagnesemia are classic adverse effects (Lippincott 8th Ed., Ch. 42)."
-                },
-                {
-                    id: 20,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 39-year-old dehydrated patient receiving high-dose intravenous acyclovir for herpes simplex encephalitis develops oliguria and needle-shaped crystals in the urine. How is acyclovir selectively activated inside infected cells, and how is this renal toxicity prevented?",
-                    options: [
-                        "Activated by host hepatic CYP3A4; prevented by urine acidification",
-                        "Monophosphorylated selectively by herpesvirus thymidine kinase to inhibit viral DNA polymerase; crystalline nephropathy is prevented by vigorous IV hydration and slow 1-hour infusion",
-                        "Activated by bacterial beta-lactamase; prevented by loop diuretics",
-                        "Activated by fungal squalene epoxidase; prevented by fluid restriction"
-                    ],
-                    answer: 1,
-                    rationale: "Acyclovir requires viral thymidine kinase for initial phosphorylation, selectively targeting HSV/VZV-infected cells to terminate viral DNA synthesis. Poor aqueous solubility in renal tubules causes crystalline nephropathy unless accompanied by aggressive IV hydration (Katzung 14th Ed., Ch. 49)."
-                },
-                {
-                    id: 21,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 29-year-old traveler returning from a chloroquine-resistant region is diagnosed with uncomplicated Plasmodium falciparum malaria, while another patient has Plasmodium vivax requiring radical cure to eradicate dormant liver hypnozoites. Which drug choices are indicated?",
-                    options: [
-                        "Chloroquine for P. falciparum; Metronidazole for P. vivax hypnozoites",
-                        "Artemether-lumefantrine (ACT) for chloroquine-resistant P. falciparum; Primaquine (after ruling out G6PD deficiency) to eradicate P. vivax liver hypnozoites",
-                        "Acyclovir for P. falciparum; Amphotericin B for P. vivax",
-                        "Vancomycin for P. falciparum; Albendazole for P. vivax"
-                    ],
-                    answer: 1,
-                    rationale: "Artemisinin-based combination therapy (artemether-lumefantrine) is first-line for chloroquine-resistant P. falciparum. Primaquine is the only antimalarial that eradicates dormant hepatic hypnozoites of P. vivax and P. ovale to prevent relapse (Lippincott 8th Ed., Ch. 43)."
-                },
-                {
-                    id: 22,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 36-year-old man prescribed oral metronidazole for amoebic dysentery experiences a persistent metallic taste and develops severe nausea, vomiting, flushing, and throbbing headache after drinking wine. Which enzyme does metronidazole inhibit?",
-                    options: [
-                        "Aldehyde dehydrogenase, causing toxic acetaldehyde accumulation (disulfiram-like reaction)",
-                        "Monoamine oxidase-B (MAO-B)",
-                        "Dihydrofolate reductase",
-                        "Acetylcholinesterase"
-                    ],
-                    answer: 0,
-                    rationale: "Metronidazole generates toxic free radicals inside anaerobic bacteria and protozoa (Entamoeba, Giardia, Trichomonas). It causes a metallic taste and inhibits aldehyde dehydrogenase, triggering a severe disulfiram-like reaction if alcohol is consumed during or within 48–72 hours after therapy (Katzung 14th Ed., Ch. 52)."
-                },
-                {
-                    id: 23,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Core Concept",
-                    question: "Which grouping correctly pairs Bactericidal antibiotics with Bacteriostatic antibiotics?",
-                    options: [
-                        "Bactericidal: Penicillins, Cephalosporins, Vancomycin, Fluoroquinolones, Aminoglycosides | Bacteriostatic: Macrolides, Tetracyclines, Clindamycin, Sulfonamides",
-                        "Bactericidal: Tetracyclines, Erythromycin, Sulfonamides | Bacteriostatic: Vancomycin, Gentamicin, Ciprofloxacin",
-                        "Bactericidal: Clindamycin, Linezolid, Doxycycline | Bacteriostatic: Ceftriaxone, Meropenem, Amoxicillin",
-                        "Bactericidal: Chloramphenicol, Azithromycin | Bacteriostatic: Ampicillin, Levofloxacin"
-                    ],
-                    answer: 0,
-                    rationale: "Cell-wall inhibitors (penicillins, cephalosporins, carbapenems, vancomycin), DNA gyrase inhibitors (fluoroquinolones), and aminoglycosides are bactericidal. Most ribosomal protein-synthesis inhibitors (macrolides, tetracyclines, clindamycin) and folate antagonists (sulfonamides) are bacteriostatic (Lippincott 8th Ed., Ch. 37)."
-                },
-                {
-                    id: 24,
-                    unit: "Unit II",
-                    unitFull: "Unit II: Anti-Infective Drugs",
-                    type: "Core Concept",
-                    question: "How do Azole antifungals (e.g., fluconazole) differ mechanistically from the anthelmintic drug Albendazole?",
-                    options: [
-                        "Azoles inhibit fungal CYP450 14-alpha-demethylase to block ergosterol synthesis; Albendazole binds helminthic beta-tubulin to inhibit microtubule polymerization and glucose uptake",
-                        "Azoles inhibit bacterial DNA gyrase; Albendazole binds ergosterol to form membrane pores",
-                        "Azoles block viral neuraminidase; Albendazole inhibits fungal squalene epoxidase",
-                        "Azoles stimulate host NK cells; Albendazole inhibits folate synthesis in protozoa"
-                    ],
-                    answer: 0,
-                    rationale: "Azole antifungals inhibit fungal cytochrome P450 14-alpha-demethylase, preventing conversion of lanosterol to ergosterol. Albendazole selectively binds parasitic beta-tubulin, disrupting cytoplasmic microtubules and depleting glycogen stores in intestinal/tissue helminths (Katzung 14th Ed., Ch. 48 & 53)."
-                },
+      <div class="options-list" id="optionsList">
+        <button type="button" class="opt-btn" data-opt="0">
+          <span class="opt-letter">A</span>
+          <span class="opt-text" id="optText0"></span>
+        </button>
+        <button type="button" class="opt-btn" data-opt="1">
+          <span class="opt-letter">B</span>
+          <span class="opt-text" id="optText1"></span>
+        </button>
+        <button type="button" class="opt-btn" data-opt="2">
+          <span class="opt-letter">C</span>
+          <span class="opt-text" id="optText2"></span>
+        </button>
+        <button type="button" class="opt-btn" data-opt="3">
+          <span class="opt-letter">D</span>
+          <span class="opt-text" id="optText3"></span>
+        </button>
+      </div>
 
-                // ---------------- UNIT III: DRUGS AFFECTING THE GASTROINTESTINAL SYSTEM (Q25–Q36) ----------------
-                {
-                    id: 25,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 51-year-old patient with gastroesophageal reflux disease (GERD) is prescribed oral omeprazole 20 mg daily. Why must omeprazole be taken 30–60 minutes before breakfast, and what long-term adverse effects are associated with chronic multi-year PPI use?",
-                    options: [
-                        "Food destroys the enteric coating; chronic use causes severe hypercalcemia",
-                        "Meal stimulation activates parietal cell H+/K+ ATPase proton pumps so the prodrug can irreversibly bind them; long-term hypochlorhydria increases risk of C. difficile colitis, osteoporotic hip fractures, and hypomagnesemia",
-                        "Bedtime dosing causes acute pancreatitis; chronic use causes hyperkalemia",
-                        "Morning cortisol activates omeprazole; chronic use causes pulmonary fibrosis"
-                    ],
-                    answer: 1,
-                    rationale: "PPIs irreversibly inhibit active H+/K+ ATPase proton pumps stimulated by food intake. Prolonged acid suppression impairs intestinal calcium, magnesium, and vitamin B12 absorption (raising fracture and hypomagnesemia risk) and reduces gastric acid defense against C. difficile (Lippincott 8th Ed., Ch. 31)."
-                },
-                {
-                    id: 26,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 58-year-old man treated with cimetidine for peptic ulcer disease develops painful bilateral gynecomastia and elevated serum phenytoin levels. Switching to famotidine resolves both issues because famotidine:",
-                    options: [
-                        "Acts as a prostaglandin E1 analog rather than an H2-receptor antagonist",
-                        "Potently blocks H2 receptors without anti-androgenic receptor blockade or hepatic cytochrome P450 enzyme inhibition",
-                        "Is excreted completely unchanged in feces",
-                        "Stimulates hepatic CYP3A4 metabolism"
-                    ],
-                    answer: 1,
-                    rationale: "Cimetidine inhibits hepatic CYP450 enzymes (increasing warfarin, phenytoin, and theophylline toxicity) and blocks androgen receptors (causing gynecomastia and galactorrhea). Famotidine is a selective H2 blocker devoid of CYP450 or endocrine effects (Katzung 14th Ed., Ch. 62)."
-                },
-                {
-                    id: 27,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 30-year-old woman taking chronic diclofenac for ankylosing spondylitis is prescribed misoprostol to prevent NSAID-induced gastric ulcers. Why is misoprostol strictly contraindicated during pregnancy?",
-                    options: [
-                        "It causes irreversible fetal ototoxicity",
-                        "As a prostaglandin E1 analog, it stimulates potent uterine smooth muscle contractions and cervical ripening, inducing abortion or uterine rupture",
-                        "It inhibits fetal thyroid hormone synthesis",
-                        "It causes severe maternal hypoglycemia"
-                    ],
-                    answer: 1,
-                    rationale: "Misoprostol (PGE1 analog) increases gastric mucus/bicarbonate secretion and inhibits acid secretion, but simultaneously stimulates myometrial contractions and cervical softening—making it an abortifacient contraindicated in pregnancy (Lippincott 8th Ed., Ch. 31)."
-                },
-                {
-                    id: 28,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 46-year-old patient with an active duodenal ulcer is prescribed oral sucralfate four times daily alongside an aluminum-magnesium antacid and oral ciprofloxacin. Why must sucralfate be separated by at least 2 hours from both antacids and fluoroquinolones?",
-                    options: [
-                        "Sucralfate chemically neutralizes ciprofloxacin into a nephrotoxic metabolite",
-                        "Sucralfate requires an acidic gastric pH (<4) to polymerize into a viscous protective barrier over the ulcer crater, and its aluminum complex binds and blocks oral absorption of fluoroquinolones",
-                        "Antacids accelerate renal clearance of sucralfate",
-                        "Simultaneous intake causes severe secretory diarrhea"
-                    ],
-                    answer: 1,
-                    rationale: "Sucralfate polymerizes in gastric acid (pH <4) into a sticky gel adhering to ulcer proteins. Antacids/PPIs raise gastric pH and prevent polymer activation, while sucralfate's aluminum ions chelate fluoroquinolones, tetracyclines, and phenytoin in the gut (Katzung 14th Ed., Ch. 62)."
-                },
-                {
-                    id: 29,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 65-year-old patient with advanced chronic kidney disease (eGFR 15 mL/min) uses daily magnesium hydroxide (Milk of Magnesia) for dyspepsia and develops hypotension, bradycardia, and absent deep tendon reflexes, whereas aluminum hydroxide typically causes which contrasting GI side effect?",
-                    options: [
-                        "Magnesium causes severe constipation; aluminum causes osmotic diarrhea",
-                        "Magnesium causes osmotic diarrhea and toxic hypermagnesemia in renal failure; aluminum hydroxide causes constipation and hypophosphatemia",
-                        "Both antacids cause severe metabolic acidosis",
-                        "Both antacids inhibit parietal cell H+/K+ ATPase"
-                    ],
-                    answer: 1,
-                    rationale: "Magnesium hydroxide draws water into the gut (osmotic diarrhea) and absorbed Mg2+ accumulates to toxic levels in renal failure. Aluminum hydroxide relaxes GI smooth muscle (causing constipation) and binds dietary phosphate (hypophosphatemia) (Lippincott 8th Ed., Ch. 31)."
-                },
-                {
-                    id: 30,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 49-year-old cancer patient receiving intravenous ondansetron develops QTc prolongation on ECG, whereas another patient given metoclopramide for diabetic gastroparesis develops acute facial grimacing and oculogyric crisis. Which receptors do these two antiemetics block?",
-                    options: [
-                        "Ondansetron blocks 5-HT3 serotonin receptors; Metoclopramide blocks central dopamine D2 receptors (causing extrapyramidal symptoms)",
-                        "Ondansetron blocks muscarinic M1 receptors; Metoclopramide blocks H1 histamine receptors",
-                        "Ondansetron blocks NK1 receptors; Metoclopramide blocks 5-HT3 receptors",
-                        "Ondansetron blocks alpha-1 adrenergic receptors; Metoclopramide blocks GABA-A receptors"
-                    ],
-                    answer: 0,
-                    rationale: "Ondansetron is a selective 5-HT3 antagonist (risk: headache, constipation, QTc prolongation). Metoclopramide stimulates upper GI motility via 5-HT4 agonism and D2 blockade, crossing the blood-brain barrier to block nigrostriatal D2 receptors and trigger extrapyramidal symptoms (Katzung 14th Ed., Ch. 62)."
-                },
-                {
-                    id: 31,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 56-year-old man with decompensated hepatic cirrhosis presents with confusion, asterixis, and hyperammonemia (hepatic encephalopathy). Administration of oral lactulose improves mental status via which pharmacological mechanism?",
-                    options: [
-                        "Direct inhibition of hepatic urea cycle enzymes",
-                        "Colonic bacteria ferment lactulose into lactic and acetic acids, lowering luminal pH to convert diffusible ammonia (NH3) into non-absorbable ammonium ions (NH4+) trapped in stool",
-                        "Competitive blockade of cerebral ammonia receptors",
-                        "Accelerated glomerular filtration of ammonia"
-                    ],
-                    answer: 1,
-                    rationale: "Lactulose is a non-absorbable synthetic disaccharide fermented by colonic bacteria into organic acids. Acidifying colonic contents protonates lipid-soluble NH3 into charged NH4+ ions that cannot diffuse across the mucosa and are expelled in feces (Lippincott 8th Ed., Ch. 31)."
-                },
-                {
-                    id: 32,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 28-year-old patient with high fever (39.4°C) and bloody mucoid stools from invasive Shigella dysentery develops abdominal distension and toxic megacolon after taking loperamide. Why is loperamide contraindicated in invasive infectious diarrhea?",
-                    options: [
-                        "Loperamide activates cholera-toxin cAMP chloride channels",
-                        "Peripheral mu-opioid receptor activation slows peristalsis, trapping invasive pathogens and enterotoxins against the colonic mucosa and risking bacteremia or toxic megacolon",
-                        "Loperamide causes severe respiratory depression at standard doses",
-                        "Loperamide induces acute renal tubular necrosis"
-                    ],
-                    answer: 1,
-                    rationale: "Loperamide is a peripheral mu-opioid agonist that inhibits acetylcholine release and slows intestinal motility. In dysentery (bloody stools, high fever) or C. difficile colitis, halting gut transit prevents pathogen clearance and precipitates toxic megacolon (Katzung 14th Ed., Ch. 62)."
-                },
-                {
-                    id: 33,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 44-year-old patient with a urea breath test positive for Helicobacter pylori peptic ulcer disease is prescribed standard first-line Triple Therapy. Which combination comprises standard H. pylori triple therapy?",
-                    options: [
-                        "Omeprazole (PPI) + Clarithromycin + Amoxicillin (or Metronidazole)",
-                        "Ranitidine + Sucralfate + Loperamide",
-                        "Aluminum hydroxide + Metoclopramide + Ciprofloxacin",
-                        "Misoprostol + Ondansetron + Psyllium"
-                    ],
-                    answer: 0,
-                    rationale: "Standard H. pylori eradication regimens combine a Proton Pump Inhibitor (to raise gastric pH and enhance antibiotic stability/bactericidal activity) with two antibiotics—typically clarithromycin plus amoxicillin (or metronidazole in penicillin allergy), or bismuth quadruple therapy (Lippincott 8th Ed., Ch. 31)."
-                },
-                {
-                    id: 34,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Clinical Scenario",
-                    question: "DOSAGE CALCULATION: Intravenous ondansetron is ordered at 0.15 mg/kg for a 24 kg pediatric patient with severe postoperative vomiting. The available vial concentration is 2 mg/mL. What exact volume (in mL) should be administered?",
-                    options: [
-                        "1.2 mL",
-                        "1.8 mL",
-                        "2.4 mL",
-                        "3.6 mL"
-                    ],
-                    answer: 1,
-                    rationale: "Step 1: Total Dose = 0.15 mg/kg × 24 kg = 3.6 mg. Step 2: Volume (mL) = Desired Dose (3.6 mg) ÷ Concentration (2 mg/mL) = 1.8 mL."
-                },
-                {
-                    id: 35,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Core Concept",
-                    question: "Which classification correctly matches each laxative class with its representative drug and mechanism of action?",
-                    options: [
-                        "Bulk-forming: Psyllium (absorbs water to distend colon) | Osmotic: Polyethylene glycol / Lactulose (draws water into lumen) | Stimulant: Bisacodyl / Senna (stimulates enteric nerves) | Stool softener: Docusate sodium (surfactant emulsifying water and lipids)",
-                        "Bulk-forming: Bisacodyl | Osmotic: Docusate sodium | Stimulant: Psyllium | Stool softener: Lactulose",
-                        "Bulk-forming: Loperamide | Osmotic: Sucralfate | Stimulant: Ondansetron | Stool softener: Famotidine",
-                        "Bulk-forming: Magnesium hydroxide | Osmotic: Senna | Stimulant: Psyllium | Stool softener: Misoprostol"
-                    ],
-                    answer: 0,
-                    rationale: "Psyllium is a hydrophilic bulk-forming colloid (must be taken with 240 mL water); PEG and lactulose are osmotic agents; senna and bisacodyl stimulate myenteric peristalsis; docusate sodium is an anionic surfactant lowering stool surface tension (Katzung 14th Ed., Ch. 62)."
-                },
-                {
-                    id: 36,
-                    unit: "Unit III",
-                    unitFull: "Unit III: GI Drugs",
-                    type: "Core Concept",
-                    question: "How does a transdermal scopolamine patch applied behind the ear prevent motion sickness, and what are its classic adverse effects?",
-                    options: [
-                        "Blocks central muscarinic (M1) acetylcholine receptors in the vestibular nuclei; causes dry mouth (xerostomia), blurred vision (mydriasis/cycloplegia), drowsiness, and urinary retention",
-                        "Stimulates peripheral 5-HT4 receptors; causes watery diarrhea and bradycardia",
-                        "Blocks H2 gastric receptors; causes gynecomastia",
-                        "Activates mu-opioid receptors; causes pinpoint pupils"
-                    ],
-                    answer: 0,
-                    rationale: "Scopolamine is a muscarinic antagonist that blocks cholinergic transmission from vestibular nuclei to the vomiting center, producing classic anticholinergic side effects (dry mouth, blurred vision, urinary retention, contraindicated in narrow-angle glaucoma) (Lippincott 8th Ed., Ch. 31)."
-                },
+      <div class="exp-box" id="expBox">
+        <div class="exp-title">High-Yield Explanation</div>
+        <div class="exp-body" id="expBody"></div>
+        <div class="exp-ref" id="expRef"></div>
+      </div>
+    </article>
 
-                // ---------------- UNIT IV: DRUGS AFFECTING THE HEMATOLOGY SYSTEM (Q37–Q48) ----------------
-                {
-                    id: 37,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 61-year-old man receiving continuous intravenous unfractionated heparin (UFH) for pulmonary embolism develops epistaxis with an aPTT of 130 seconds, while another patient on day 6 of UFH develops a 55% drop in platelets and new arterial thrombosis (HIT). Which enzyme complex does UFH activate, and what is its specific antidote?",
-                    options: [
-                        "Activates Plasminogen; reversed by Vitamin K1",
-                        "Activates Antithrombin III (inactivating Factors Xa and IIa/thrombin); reversed rapidly by Protamine Sulfate (and HIT is treated by stopping all heparin and starting a direct thrombin inhibitor like argatroban)",
-                        "Inhibits COX-1; reversed by Idarucizumab",
-                        "Inhibits VKORC1; reversed by Andexanet alfa"
-                    ],
-                    answer: 1,
-                    rationale: "Unfractionated heparin accelerates Antithrombin III inactivation of thrombin (IIa) and Factor Xa (~1,000-fold), monitored via aPTT and neutralized by positively charged Protamine Sulfate. Type II HIT results from IgG antibodies against heparin–PF4 complexes triggering platelet activation and thrombosis (Lippincott 8th Ed., Ch. 22)."
-                },
-                {
-                    id: 38,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 68-year-old patient with deep vein thrombosis is prescribed subcutaneous enoxaparin (a low-molecular-weight heparin). Compared with unfractionated heparin, enoxaparin preferentially inhibits which coagulation factor, and in which organ impairment does it accumulate?",
-                    options: [
-                        "Preferentially inhibits Factor IIa; accumulates in hepatic failure",
-                        "Preferentially inhibits Factor Xa via Antithrombin III with predictable bioavailability (no routine aPTT needed); accumulates in severe renal impairment (CrCl <30 mL/min)",
-                        "Directly inhibits Factor VIIa; accumulates in pulmonary fibrosis",
-                        "Cleaves fibrinogen directly; accumulates in splenomegaly"
-                    ],
-                    answer: 1,
-                    rationale: "Low-molecular-weight heparins (enoxaparin, dalteparin) selectively catalyze Antithrombin III inactivation of Factor Xa over thrombin, yielding predictable pharmacokinetics without routine aPTT monitoring. Because LMWHs are cleared renally, dose reduction is required when CrCl <30 mL/min (Katzung 14th Ed., Ch. 34)."
-                },
-                {
-                    id: 39,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 55-year-old patient starting oral warfarin requires overlapping heparin bridging for the first 5 days, maintains a target INR of 2.0–3.0, and presents later with an INR of 7.8 and active GI bleeding. Why is heparin bridging required initially, and how is life-threatening warfarin bleeding reversed?",
-                    options: [
-                        "Warfarin takes 3–5 days to deplete existing clotting factors (and initially depletes short-lived Protein C causing transient hypercoagulability); major bleeding is reversed with IV Vitamin K1 (phytonadione) plus 4-factor Prothrombin Complex Concentrate (PCC)",
-                        "Warfarin acts within 10 minutes; reversed with Protamine sulfate",
-                        "Warfarin directly lyses fibrin clots; reversed with Tranexamic acid",
-                        "Warfarin inhibits platelet aggregation; reversed with Desmopressin"
-                    ],
-                    answer: 0,
-                    rationale: "Warfarin inhibits VKORC1, blocking synthesis of Factors II, VII, IX, X and anticoagulant Proteins C & S. Because Protein C has a short half-life (~8 hrs), transient hypercoagulability occurs initially, requiring heparin overlap. Severe bleeding requires immediate 4-factor PCC plus IV Vitamin K1 (Lippincott 8th Ed., Ch. 22)."
-                },
-                {
-                    id: 40,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 71-year-old patient with non-valvular atrial fibrillation is prescribed apixaban, whereas another patient receives dabigatran. How do their mechanisms and specific reversal agents differ?",
-                    options: [
-                        "Apixaban is a direct Factor Xa inhibitor (reversed by Andexanet alfa); Dabigatran is a direct thrombin/Factor IIa inhibitor (reversed by Idarucizumab)",
-                        "Apixaban inhibits VKORC1 (reversed by Vitamin K); Dabigatran activates Antithrombin III (reversed by Protamine)",
-                        "Both drugs inhibit platelet P2Y12 receptors and have no reversal agents",
-                        "Apixaban is a direct thrombin inhibitor; Dabigatran is a fibrinolytic"
-                    ],
-                    answer: 0,
-                    rationale: "Direct Oral Anticoagulants (DOACs) act rapidly without routine INR monitoring: apixaban and rivaroxaban directly inhibit Factor Xa (reversed by andexanet alfa), whereas dabigatran directly inhibits thrombin/Factor IIa (reversed by the monoclonal antibody idarucizumab) (Katzung 14th Ed., Ch. 34)."
-                },
-                {
-                    id: 41,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 60-year-old patient receiving dual antiplatelet therapy (aspirin 81 mg + clopidogrel 75 mg) after coronary stenting experiences reduced clopidogrel efficacy when started on omeprazole. How does clopidogrel prevent platelet aggregation, and why does omeprazole interfere?",
-                    options: [
-                        "Clopidogrel irreversibly blocks platelet P2Y12 ADP receptors after hepatic CYP2C19 bioactivation; omeprazole inhibits CYP2C19, reducing active clopidogrel metabolite formation",
-                        "Clopidogrel inhibits COX-1; omeprazole neutralizes gastric acid required for aspirin hydrolysis",
-                        "Clopidogrel activates plasminogen; omeprazole blocks fibrin binding",
-                        "Clopidogrel chelates plasma calcium; omeprazole increases calcium absorption"
-                    ],
-                    answer: 0,
-                    rationale: "Clopidogrel is a prodrug requiring hepatic CYP2C19 activation to irreversibly block platelet P2Y12 ADP receptors (preventing GP IIb/IIIa expression). Strong CYP2C19 inhibitors like omeprazole/esomeprazole reduce clopidogrel's antiplatelet efficacy; pantoprazole is preferred (Lippincott 8th Ed., Ch. 22)."
-                },
-                {
-                    id: 42,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 64-year-old patient presenting 90 minutes after acute onset of right hemiparesis and aphasia has a non-contrast head CT negative for hemorrhage and is treated with intravenous alteplase (tPA). How does alteplase dissolve the thrombus, and what is an absolute contraindication?",
-                    options: [
-                        "Inhibits Factor Xa; contraindicated in controlled hypertension",
-                        "Converts fibrin-bound plasminogen into active plasmin to degrade cross-linked fibrin clots; absolutely contraindicated in any history of intracranial hemorrhage or ischemic stroke/head trauma within 3 months",
-                        "Blocks platelet GP IIb/IIIa receptors; contraindicated in diabetes",
-                        "Activates Antithrombin III; contraindicated in atrial fibrillation"
-                    ],
-                    answer: 1,
-                    rationale: "Alteplase (recombinant tPA) binds fibrin in thrombi and converts entrapped plasminogen to plasmin, dissolving clots within the 3–4.5 hour acute ischemic stroke window. Any prior hemorrhagic stroke, active internal bleeding, or recent intracranial surgery/trauma is an absolute contraindication (Katzung 14th Ed., Ch. 34)."
-                },
-                {
-                    id: 43,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 24-year-old woman with iron-deficiency anemia is prescribed oral ferrous sulfate tablets on an empty stomach with orange juice (Vitamin C), while a 3-year-old child who accidentally ingested 15 iron tablets receives intravenous deferoxamine. Why is Vitamin C helpful, and how does deferoxamine treat acute iron toxicity?",
-                    options: [
-                        "Vitamin C converts ferric (Fe3+) to absorbable ferrous (Fe2+) iron (causing harmless dark-green/black stools); Deferoxamine chelates free systemic iron into water-soluble ferrioxamine for renal excretion",
-                        "Vitamin C alkalizes duodenal fluid; Deferoxamine induces vomiting",
-                        "Vitamin C stimulates erythropoietin; Deferoxamine blocks DMT1 channels",
-                        "Vitamin C prevents constipation; Deferoxamine neutralizes gastric acid"
-                    ],
-                    answer: 0,
-                    rationale: "Oral iron is absorbed in the reduced ferrous (Fe2+) state in the duodenum—enhanced by Vitamin C/acidic juice and inhibited by antacids, milk, and tea (liquid iron should be taken via straw to avoid tooth staining). Deferoxamine is the specific iron chelator for acute iron poisoning (Lippincott 8th Ed., Ch. 30)."
-                },
-                {
-                    id: 44,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 67-year-old vegan patient presents with macrocytic anemia (MCV 118 fL), symmetric paresthesias, and loss of vibration/position sense in the lower extremities. Why must Vitamin B12 (cyanocobalamin) deficiency be treated rather than giving folic acid monotherapy?",
-                    options: [
-                        "Folic acid triggers severe hemolytic crisis in Vitamin B12 deficiency",
-                        "Folic acid corrects the megaloblastic anemia hematologically while masking progressive, irreversible Vitamin B12-mediated demyelination (subacute combined degeneration) of the spinal cord",
-                        "Folic acid prevents intrinsic factor secretion in the stomach",
-                        "Folic acid chelates cyanocobalamin in plasma"
-                    ],
-                    answer: 1,
-                    rationale: "High-dose folic acid restores DNA synthesis in erythroid precursors and normalizes hemoglobin, masking the hematologic signs of Vitamin B12 deficiency while allowing irreversible neurological damage (subacute combined degeneration of dorsal and lateral spinal columns) to progress (Katzung 14th Ed., Ch. 33)."
-                },
-                {
-                    id: 45,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 63-year-old patient with chronic kidney disease on hemodialysis receives subcutaneous epoetin alfa three times weekly, and hemoglobin rises from 8.4 g/dL to 12.9 g/dL alongside severe hypertension (BP 186/104 mmHg). Why must hemoglobin targets not exceed 11–12 g/dL during epoetin therapy?",
-                    options: [
-                        "Excess hemoglobin causes iron-overload cirrhosis",
-                        "Rapidly expanded red blood cell mass increases whole-blood viscosity and peripheral vascular resistance, markedly raising risks of severe hypertension, myocardial infarction, stroke, and vascular access thrombosis",
-                        "High hemoglobin suppresses bone marrow leukopoiesis",
-                        "Epoetin alfa directly constricts coronary arteries at high hemoglobin"
-                    ],
-                    answer: 1,
-                    rationale: "Epoetin alfa stimulates erythroid progenitor proliferation (requiring adequate iron stores for efficacy). Raising hemoglobin >11–12 g/dL or faster than 1 g/dL per 2 weeks elevates blood viscosity and risk of cardiovascular thromboembolic events and hypertension (Lippincott 8th Ed., Ch. 30)."
-                },
-                {
-                    id: 46,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Clinical Scenario",
-                    question: "DOSAGE CALCULATION: An institutional venous thromboembolism protocol prescribes an intravenous unfractionated heparin loading bolus of 80 units/kg for a patient weighing 70 kg. The available heparin vial contains 5,000 units/mL. What exact volume (in mL) delivers the bolus dose?",
-                    options: [
-                        "0.80 mL",
-                        "1.12 mL",
-                        "1.40 mL",
-                        "5.60 mL"
-                    ],
-                    answer: 1,
-                    rationale: "Step 1: Total Bolus Dose = 80 units/kg × 70 kg = 5,600 units. Step 2: Volume (mL) = Desired Dose (5,600 units) ÷ Concentration (5,000 units/mL) = 1.12 mL."
-                },
-                {
-                    id: 47,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Core Concept",
-                    question: "Which vitamin K-dependent coagulation factors are inhibited by warfarin (mnemonic '1972'), and which factor has the shortest plasma half-life (~6 hours), explaining why early INR elevation reflects its depletion first?",
-                    options: [
-                        "Factors II, VII, IX, and X (plus Proteins C & S); Factor VII has the shortest half-life (~6 hours)",
-                        "Factors I, V, VIII, and XIII; Factor VIII has the shortest half-life",
-                        "Factors XI, XII, and von Willebrand factor; Factor XII has the shortest half-life",
-                        "Factors II, V, X, and fibrinogen; Factor II has the shortest half-life"
-                    ],
-                    answer: 0,
-                    rationale: "Warfarin inhibits hepatic VKORC1, blocking gamma-carboxylation of Factors II, VII, IX, and X (1972) as well as anticoagulant Proteins C and S. Factor VII has the shortest half-life (~6 hours), whereas Factor II (prothrombin) takes ~60 hours to clear (Katzung 14th Ed., Ch. 34)."
-                },
-                {
-                    id: 48,
-                    unit: "Unit IV",
-                    unitFull: "Unit IV: Hematology Drugs",
-                    type: "Core Concept",
-                    question: "How do the antifibrinolytic drugs Tranexamic acid and Aminocaproic acid control severe surgical, traumatic, or postpartum hemorrhage?",
-                    options: [
-                        "They competitively bind lysine-binding sites on plasminogen and plasmin, preventing plasmin from binding and degrading cross-linked fibrin clots",
-                        "They directly activate Factor Xa and thrombin",
-                        "They stimulate bone marrow release of fresh platelets",
-                        "They neutralize circulating heparin molecules"
-                    ],
-                    answer: 0,
-                    rationale: "Tranexamic acid and aminocaproic acid are synthetic lysine analogs that competitively block plasminogen activation and prevent plasmin from lysing fibrin clots, stabilizing hemostasis in trauma, surgery, and heavy menstrual/postpartum bleeding (Lippincott 8th Ed., Ch. 22)."
-                },
+    <div class="footer-credit">
+      Prepared by Mudassir Khan • MK Study Hub • Aligned with UHS Curriculum, Lippincott (8th Ed.) &amp; Katzung (14th Ed.)
+    </div>
+  </main>
 
-                // ---------------- UNIT V: ANTI-NEOPLASTIC DRUGS (Q49–Q60) ----------------
-                {
-                    id: 49,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Clinical Scenario",
-                    question: "Combination chemotherapy regimens pair agents acting on specific phases of dividing tumor cells with agents active throughout all cell phases. Which classification correctly distinguishes Cell-Cycle Specific (CCS) from Cell-Cycle Non-Specific (CCNS) antineoplastic drugs?",
-                    options: [
-                        "CCS: Methotrexate, 5-Fluorouracil, Cytarabine (S-phase) and Vincristine, Paclitaxel (M-phase) | CCNS: Cyclophosphamide, Cisplatin (alkylating/platinum agents) and Doxorubicin (anthracycline)",
-                        "CCS: Cyclophosphamide, Cisplatin, Doxorubicin | CCNS: Methotrexate, Vincristine, Paclitaxel",
-                        "CCS: Bleomycin only | CCNS: 5-Fluorouracil and Cytarabine only",
-                        "CCS: Tamoxifen and Imatinib | CCNS: Filgrastim and Leucovorin"
-                    ],
-                    answer: 0,
-                    rationale: "Antimetabolites (methotrexate, 5-FU, cytarabine) act specifically in S-phase (DNA synthesis) and plant alkaloids (vincristine, paclitaxel) act in M-phase (mitosis). Alkylating agents (cyclophosphamide), platinum analogs (cisplatin), and antitumor antibiotics (doxorubicin) kill cells in both dividing and resting phases (Lippincott 8th Ed., Ch. 46)."
-                },
-                {
-                    id: 50,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 52-year-old patient receiving high-dose intravenous cyclophosphamide for non-Hodgkin lymphoma is co-administered vigorous IV hydration and intravenous mesna. Which toxic urinary metabolite of cyclophosphamide causes hemorrhagic cystitis, and how does mesna prevent it?",
-                    options: [
-                        "Uric acid; mesna inhibits xanthine oxidase",
-                        "Acrolein; mesna provides free sulfhydryl (-SH) groups that bind and detoxify acrolein inside the urinary bladder",
-                        "Ammonia; mesna acidifies the urine",
-                        "Methotrexate polyglutamate; mesna supplies reduced folate"
-                    ],
-                    answer: 1,
-                    rationale: "Hepatic CYP450 bioactivates cyclophosphamide into phosphoramide mustard (cytotoxic) and acrolein (urotoxic). Excretion of acrolein irritates bladder urothelium causing hemorrhagic cystitis; aggressive hydration and mesna neutralize acrolein in urine (Katzung 14th Ed., Ch. 54)."
-                },
-                {
-                    id: 51,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 50-year-old woman treated with doxorubicin for breast carcinoma develops dyspnea on exertion, orthopnea, S3 gallop, and a drop in left ventricular ejection fraction (LVEF) from 62% to 37%. What is the mechanism of doxorubicin cardiotoxicity, and which cardioprotective agent mitigates it?",
-                    options: [
-                        "Coronary vasospasm; prevented by nifedipine",
-                        "Iron-dependent generation of reactive oxygen free radicals damaging cardiomyocytes (cumulative lifetime dose limit ~450–550 mg/m2); mitigated by the iron chelator dexrazoxane",
-                        "Autoimmune pericarditis; prevented by aspirin",
-                        "Blockade of cardiac sodium channels; reversed by lidocaine"
-                    ],
-                    answer: 1,
-                    rationale: "Doxorubicin (an anthracycline producing red-orange urine) complexes with intracellular iron to generate toxic free radicals, causing cumulative, irreversible dilated cardiomyopathy. Baseline and serial echocardiography plus dexrazoxane iron chelation protect the myocardium (Lippincott 8th Ed., Ch. 46)."
-                },
-                {
-                    id: 52,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 43-year-old patient with osteosarcoma receives high-dose intravenous methotrexate followed 24 hours later by scheduled doses of leucovorin (folinic acid). How does 'leucovorin rescue' prevent fatal bone marrow suppression and mucositis?",
-                    options: [
-                        "Leucovorin directly chelates methotrexate in serum",
-                        "Leucovorin supplies reduced tetrahydrofolate directly to normal host cells, bypassing methotrexate's blockade of dihydrofolate reductase (DHFR) to restore purine and thymidylate synthesis",
-                        "Leucovorin accelerates biliary excretion of methotrexate",
-                        "Leucovorin stimulates granulocyte colony-stimulating factor receptors"
-                    ],
-                    answer: 1,
-                    rationale: "Methotrexate inhibits dihydrofolate reductase (DHFR), starving rapidly dividing cells of reduced folates in S-phase. Leucovorin (N5-formyl-THF) is already reduced and bypasses DHFR, rescuing healthy bone marrow and GI epithelium without reversing antitumor efficacy (Katzung 14th Ed., Ch. 54)."
-                },
-                {
-                    id: 53,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 38-year-old man receiving cisplatin for testicular cancer develops tinnitus, high-frequency sensorineural hearing loss, and acute tubular necrosis, alongside severe acute and delayed emesis. How is cisplatin nephrotoxicity prevented, and how is its severe emetogenicity controlled?",
-                    options: [
-                        "Fluid restriction; treated with metoclopramide alone",
-                        "Aggressive IV normal saline pre- and post-hydration plus mannitol diuresis (and amifostine); emesis controlled with a 5-HT3 antagonist (ondansetron) + NK1 antagonist (aprepitant) + dexamethasone",
-                        "Urine acidification; treated with loperamide",
-                        "Co-administration of gentamicin; treated with scopolamine"
-                    ],
-                    answer: 1,
-                    rationale: "Cisplatin cross-links DNA strands and causes dose-limiting proximal tubular nephrotoxicity, irreversible cochlear ototoxicity, peripheral neuropathy, and severe nausea/vomiting. Vigorous saline hydration with mannitol diuresis protects the kidneys, while triple antiemetic therapy prevents emesis (Lippincott 8th Ed., Ch. 46)."
-                },
-                {
-                    id: 54,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 35-year-old patient receiving weekly intravenous vincristine for acute lymphoblastic leukemia develops stocking-glove numbness, absent Achilles tendon reflexes, foot drop, and severe paralytic ileus, while platelet and neutrophil counts remain normal. What is vincristine's mechanism, and what administration error is universally fatal?",
-                    options: [
-                        "Inhibits topoisomerase II; fatal if given subcutaneously",
-                        "Binds beta-tubulin to inhibit microtubule polymerization during M-phase (causing dose-limiting peripheral/autonomic neuropathy without major myelosuppression); universally fatal if administered intrathecally",
-                        "Alkylates guanine bases; fatal if given orally",
-                        "Inhibits ribonucleotide reductase; fatal if infused over 1 hour"
-                    ],
-                    answer: 1,
-                    rationale: "Vincristine (a Vinca alkaloid) blocks tubulin polymerization into mitotic spindles, causing dose-limiting sensory/motor/autonomic neuropathy (constipation/ileus) while sparing bone marrow. Accidental intrathecal injection causes fatal ascending myeloencephalopathy (Katzung 14th Ed., Ch. 54)."
-                },
-                {
-                    id: 55,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 61-year-old man treated with bleomycin for Hodgkin lymphoma develops progressive dry cough, exertional dyspnea, and bibasilar fine inspiratory crackles with interstitial infiltrates on chest CT. Why does bleomycin selectively damage the lungs?",
-                    options: [
-                        "Bleomycin induces pulmonary venous thromboembolism",
-                        "Pulmonary and cutaneous tissues lack the inactivating enzyme bleomycin hydrolase, allowing free-radical DNA strand breaks and dose-limiting interstitial pulmonary fibrosis",
-                        "Bleomycin blocks beta-2 adrenergic receptors in bronchioles",
-                        "Bleomycin precipitates inside pulmonary capillaries"
-                    ],
-                    answer: 1,
-                    rationale: "Bleomycin forms free radicals causing DNA strand breaks in G2-phase. Because lungs and skin express very low levels of bleomycin hydrolase, drug accumulation causes hyperpigmentation and cumulative interstitial pneumonitis/pulmonary fibrosis (exacerbated by high FiO2 oxygen) (Lippincott 8th Ed., Ch. 46)."
-                },
-                {
-                    id: 56,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 57-year-old postmenopausal woman with estrogen-receptor-positive (ER+) breast cancer taking adjuvant tamoxifen reports new-onset vaginal bleeding. How does tamoxifen act as a Selective Estrogen Receptor Modulator (SERM)?",
-                    options: [
-                        "Inhibits peripheral aromatase enzymes to eliminate all circulating estrogen",
-                        "Acts as an estrogen receptor antagonist in breast tissue while acting as a partial agonist in bone (preserving bone density) and endometrium (increasing risk of endometrial hyperplasia/cancer and thromboembolism)",
-                        "Blocks HER2/neu tyrosine kinase receptors on tumor cells",
-                        "Suppresses pituitary LH and FSH secretion"
-                    ],
-                    answer: 1,
-                    rationale: "Tamoxifen competitively blocks estrogen receptors in ER+ breast tumor tissue, whereas its partial estrogen-agonist activity in the uterus increases the risk of endometrial hyperplasia, endometrial adenocarcinoma, hot flashes, and deep vein thrombosis (Katzung 14th Ed., Ch. 40 & 54)."
-                },
-                {
-                    id: 57,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Clinical Scenario",
-                    question: "A 47-year-old patient with Philadelphia-chromosome-positive Chronic Myeloid Leukemia (CML) achieves complete cytogenetic remission on oral imatinib, whereas a patient with HER2-overexpressing breast cancer receives trastuzumab. What are the molecular targets of imatinib and trastuzumab?",
-                    options: [
-                        "Imatinib inhibits the constitutively active BCR-ABL tyrosine kinase; Trastuzumab is a monoclonal antibody blocking the extracellular HER2/neu receptor (requiring LVEF monitoring for cardiotoxicity)",
-                        "Imatinib inhibits dihydrofolate reductase; Trastuzumab inhibits DNA gyrase",
-                        "Imatinib blocks androgen receptors; Trastuzumab inhibits aromatase",
-                        "Imatinib inhibits proteasome degradation; Trastuzumab inhibits topoisomerase I"
-                    ],
-                    answer: 0,
-                    rationale: "Imatinib selectively inhibits the BCR-ABL fusion tyrosine kinase created by the t(9;22) Philadelphia chromosome in CML. Trastuzumab (Herceptin) is a humanized monoclonal antibody targeting HER2/neu receptors on breast cancer cells, carrying a risk of reversible cardiomyopathy (Lippincott 8th Ed., Ch. 46)."
-                },
-                {
-                    id: 58,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Clinical Scenario",
-                    question: "DOSAGE CALCULATION: An oncology protocol prescribes intravenous cisplatin at 75 mg/m2 for a patient whose calculated Body Surface Area (BSA) is 1.8 m2. The pharmacy supplies cisplatin at a concentration of 1 mg/mL. What is the exact total dose in mg and volume in mL to administer?",
-                    options: [
-                        "75 mg / 75 mL",
-                        "135 mg / 135 mL",
-                        "150 mg / 150 mL",
-                        "180 mg / 180 mL"
-                    ],
-                    answer: 1,
-                    rationale: "Step 1: Total Dose = 75 mg/m2 × 1.8 m2 = 135 mg. Step 2: Volume (mL) = 135 mg ÷ 1 mg/mL = 135 mL."
-                },
-                {
-                    id: 59,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Core Concept",
-                    question: "When does the bone marrow nadir (lowest counts of neutrophils, platelets, and RBCs) typically occur after myelosuppressive chemotherapy, and how does Filgrastim (G-CSF) reduce febrile neutropenia?",
-                    options: [
-                        "Nadir occurs 7–14 days post-chemotherapy; Filgrastim stimulates bone marrow granulocyte progenitor proliferation and differentiation to accelerate neutrophil recovery",
-                        "Nadir occurs within 2 hours of infusion; Filgrastim stimulates megakaryocytes to raise platelets",
-                        "Nadir occurs at 6 months; Filgrastim acts as a broad-spectrum antibiotic",
-                        "Nadir occurs at 24 hours; Filgrastim chelates free radicals in marrow"
-                    ],
-                    answer: 0,
-                    rationale: "Cytotoxic chemotherapy causes bone marrow nadir 7–14 days post-dose (ANC <500/mm3 requires immediate empiric IV antibiotics if fever >=38.0°C occurs). Filgrastim (recombinant G-CSF) stimulates neutrophil maturation and release (common side effect: medullary bone pain) (Katzung 14th Ed., Ch. 33 & 54)."
-                },
-                {
-                    id: 60,
-                    unit: "Unit V",
-                    unitFull: "Unit V: Anti-Neoplastic Drugs",
-                    type: "Core Concept",
-                    question: "During intravenous infusion of a vesicant antineoplastic agent (such as doxorubicin or vincristine), the patient reports burning pain and swelling at the peripheral IV site (extravasation). What is the immediate first action?",
-                    options: [
-                        "Increase the IV flow rate to flush the vein quickly",
-                        "Stop the infusion immediately, leave the cannula in place briefly to aspirate any residual drug from the tissue/line, remove the cannula, and apply agent-specific antidotes and cold (e.g., doxorubicin) or warm (e.g., vinca alkaloids) compresses",
-                        "Apply a tight tourniquet proximal to the site for 2 hours",
-                        "Inject intravenous potassium chloride through the same cannula"
-                    ],
-                    answer: 1,
-                    rationale: "Extravasation of vesicant chemotherapy causes severe tissue necrosis. Immediately stop the infusion, aspirate residual medication before removing the catheter, administer the specific antidote (e.g., dexrazoxane for anthracyclines; hyaluronidase for vinca alkaloids), and apply cold compresses for most vesicants or warm compresses for vinca alkaloids."
-                }
-            ];
+  <!-- Fixed Bottom Thumb Navigation -->
+  <footer class="bottom-nav">
+    <div class="bottom-inner">
+      <button type="button" class="nav-btn nav-prev" id="prevBtn">← Previous</button>
+      <button type="button" class="nav-btn nav-grid" id="gridBtn">Grid 1–60</button>
+      <button type="button" class="nav-btn nav-next" id="nextBtn">Next Question →</button>
+    </div>
+  </footer>
 
-            // =====================================================================
-            // APPLICATION STATE & DOM REFERENCES (STATIC CARD, ZERO DISAPPEARING)
-            // =====================================================================
-            const LETTERS = ["A", "B", "C", "D"];
-            let activeUnit = "ALL";
-            let currentPos = 0;
-            let userAnswers = {}; // { [questionId]: selectedOptionIndex }
+  <!-- Question Jumper Grid Modal -->
+  <div class="modal-backdrop" id="gridModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>Jump to Question (1–60)</span>
+        <button type="button" class="modal-close" id="closeModalBtn">Close ✕</button>
+      </div>
+      <div class="grid-body" id="gridBody"></div>
+    </div>
+  </div>
 
-            const dom = {
-                themeToggleBtn: document.getElementById("themeToggleBtn"),
-                resetOpenBtn: document.getElementById("resetOpenBtn"),
-                resetConfirmBar: document.getElementById("resetConfirmBar"),
-                resetCancelBtn: document.getElementById("resetCancelBtn"),
-                resetConfirmBtn: document.getElementById("resetConfirmBtn"),
-                headerProgressLabel: document.getElementById("headerProgressLabel"),
-                progressBarFill: document.getElementById("progressBarFill"),
-                headerScoreLabel: document.getElementById("headerScoreLabel"),
-                unitPillsContainer: document.getElementById("unitPillsContainer"),
-                questionCard: document.getElementById("questionCard"),
-                cardQuestionNumber: document.getElementById("cardQuestionNumber"),
-                cardUnitLabel: document.getElementById("cardUnitLabel"),
-                cardTypeTag: document.getElementById("cardTypeTag"),
-                cardQuestionText: document.getElementById("cardQuestionText"),
-                cardOptionsList: document.getElementById("cardOptionsList"),
-                optButtons: Array.from(document.querySelectorAll("#cardOptionsList .option-btn")),
-                optLabels: [
-                    document.getElementById("optLabel0"),
-                    document.getElementById("optLabel1"),
-                    document.getElementById("optLabel2"),
-                    document.getElementById("optLabel3")
-                ],
-                cardExplanationPanel: document.getElementById("cardExplanationPanel"),
-                expVerdictText: document.getElementById("expVerdictText"),
-                expBodyText: document.getElementById("expBodyText"),
-                prevQuestionBtn: document.getElementById("prevQuestionBtn"),
-                openGridBtn: document.getElementById("openGridBtn"),
-                nextQuestionBtn: document.getElementById("nextQuestionBtn"),
-                gridModal: document.getElementById("gridModal"),
-                gridModalTitle: document.getElementById("gridModalTitle"),
-                closeGridBtn: document.getElementById("closeGridBtn"),
-                numbersGridContainer: document.getElementById("numbersGridContainer")
-            };
+  <script>
+    const MCQS = [
+      // ==================== UNIT I: INTRODUCTION TO PHARMACOLOGY (1-12) ====================
+      {
+        id: 1,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 48-year-old man with chronic epilepsy is prescribed phenytoin. Increasing his daily dose slightly from 300 mg to 350 mg causes a sudden, disproportionate spike in plasma drug concentration and nystagmus. Which pharmacokinetic principle explains this toxicity?",
+        opts: [
+          "First-order elimination kinetics with constant half-life",
+          "Saturation of hepatic metabolizing enzymes leading to zero-order kinetics",
+          "Increased glomerular filtration rate in renal tubules",
+          "Induction of P-glycoprotein intestinal efflux pumps"
+        ],
+        ans: 1,
+        exp: "Phenytoin (along with aspirin at high doses and ethanol) saturates hepatic metabolizing enzymes at therapeutic levels, switching from first-order to zero-order (capacity-limited) kinetics where a constant amount—not fraction—is eliminated per hour.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 1 • Katzung (14th Ed.), Ch. 3"
+      },
+      {
+        id: 2,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 24-year-old woman is brought to the emergency department after an intentional overdose of phenobarbital (a weak acid). After airway stabilization, intravenous sodium bicarbonate is administered to enhance urinary excretion. What is the pharmacological basis for this intervention?",
+        opts: [
+          "Alkalinizing the urine ionizes weak acids, preventing tubular reabsorption (ion trapping)",
+          "Sodium bicarbonate directly chelates phenobarbital in plasma",
+          "Acidifying the urine increases hepatic Phase II glucuronidation",
+          "Bicarbonate blocks loop of Henle active secretion of weak acids"
+        ],
+        ans: 0,
+        exp: "Weak acids like phenobarbital and salicylates become ionized (charged) in alkaline urine. Because ionized drugs cannot diffuse across lipid renal tubular membranes, they remain trapped in urine and are excreted.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 1 • Katzung (14th Ed.), Ch. 1"
+      },
+      {
+        id: 3,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 66-year-old man receiving warfarin for mechanical heart valve prophylaxis is started on rifampin for latent tuberculosis. Two weeks later, his INR drops from 2.8 to 1.2, placing him at high risk of thromboembolism. Which mechanism accounts for this interaction?",
+        opts: [
+          "Rifampin displaces warfarin from plasma albumin binding sites",
+          "Rifampin induces hepatic CYP450 enzymes, accelerating warfarin clearance",
+          "Rifampin inhibits vitamin K epoxide reductase directly",
+          "Rifampin decreases oral absorption of warfarin by chelating calcium"
+        ],
+        ans: 1,
+        exp: "Rifampin is a potent CYP450 enzyme inducer (especially CYP2C9 and CYP3A4), increasing hepatic metabolism of warfarin and lowering its plasma levels and anticoagulant effect.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 1 • Katzung (14th Ed.), Ch. 4"
+      },
+      {
+        id: 4,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 55-year-old man with severe hepatic cirrhosis requires an anxiolytic for acute alcohol withdrawal. Which benzodiazepine is safest because it undergoes direct Phase II glucuronidation without requiring Phase I CYP450 oxidation?",
+        opts: [
+          "Diazepam",
+          "Chlordiazepoxide",
+          "Lorazepam",
+          "Midazolam"
+        ],
+        ans: 2,
+        exp: "Lorazepam, Oxazepam, and Temazepam ('LOT' drugs) bypass Phase I CYP450 reactions and undergo direct Phase II glucuronidation, which is preserved even in advanced liver disease.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 1 & 9 • Katzung (14th Ed.), Ch. 4"
+      },
+      {
+        id: 5,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 60-year-old patient with acute angina places a nitroglycerin tablet sublingually rather than swallowing it orally. What is the primary pharmacokinetic advantage of the sublingual route for nitroglycerin?",
+        opts: [
+          "It increases gastric acid stability and prolongs half-life to 12 hours",
+          "It bypasses the portal circulation and extensive hepatic first-pass metabolism",
+          "It allows binding to plasma albumin before reaching coronary arteries",
+          "It prevents conversion to active nitric oxide in vascular smooth muscle"
+        ],
+        ans: 1,
+        exp: "Oral nitroglycerin undergoes ~90% first-pass hepatic inactivation. Sublingual venous drainage empties directly into the superior vena cava, bypassing the liver for rapid systemic onset.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 1 • Katzung (14th Ed.), Ch. 1"
+      },
+      {
+        id: 6,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Clinical Scenario",
+        q: "During a clinical trial of two antihypertensive agents, Drug X lowers systolic blood pressure by 25 mmHg at a dose of 5 mg, whereas Drug Y lowers systolic blood pressure by 25 mmHg at a dose of 100 mg. Which statement accurately compares Drug X and Drug Y?",
+        opts: [
+          "Drug X has greater efficacy than Drug Y",
+          "Drug X is more potent than Drug Y, while both have equal efficacy",
+          "Drug Y has a higher therapeutic index than Drug X",
+          "Drug Y is a partial agonist and Drug X is an inverse agonist"
+        ],
+        ans: 1,
+        exp: "Potency refers to the dose required to produce a given effect (lower EC50 = higher potency). Since both produce the same maximal reduction (25 mmHg), they have equal efficacy, but Drug X is 20 times more potent.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 2 • Katzung (14th Ed.), Ch. 2"
+      },
+      {
+        id: 7,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 32-year-old man is brought to the emergency room with respiratory depression and pinpoint pupils following an opioid overdose. Intravenous naloxone rapidly restores respiration by competing with morphine at mu-opioid receptors without activating them. Naloxone acts as a:",
+        opts: [
+          "Noncompetitive allosteric antagonist",
+          "Pharmacologic competitive antagonist",
+          "Physiologic antagonist",
+          "Chemical antagonist"
+        ],
+        ans: 1,
+        exp: "Naloxone binds reversibly to the same active site on mu-opioid receptors as morphine with zero intrinsic activity, shifting the agonist dose-response curve to the right.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 2 • Katzung (14th Ed.), Ch. 2"
+      },
+      {
+        id: 8,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Clinical Scenario",
+        q: "A hospitalized patient receives a single intravenous bolus of an antibiotic with a half-life (t1/2) of 4 hours. Assuming first-order kinetics and no further doses, approximately what percentage of the drug remains in the body after 16 hours?",
+        opts: [
+          "50%",
+          "25%",
+          "12.5%",
+          "6.25%"
+        ],
+        ans: 3,
+        exp: "16 hours equals 4 half-lives (16 / 4 = 4). After 1 t1/2 = 50%; 2 t1/2 = 25%; 3 t1/2 = 12.5%; 4 t1/2 = 6.25% remaining (93.75% eliminated).",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 1 • Katzung (14th Ed.), Ch. 3"
+      },
+      {
+        id: 9,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 70-year-old man with atrial fibrillation is prescribed digoxin (therapeutic plasma range: 0.5–0.9 ng/mL; toxic level >2.0 ng/mL). Because the ratio between its toxic dose (TD50) and effective dose (ED50) is small, digoxin is classified as having a:",
+        opts: [
+          "High volume of distribution",
+          "Narrow therapeutic index",
+          "High first-pass extraction ratio",
+          "Zero-order bioavailability"
+        ],
+        ans: 1,
+        exp: "Therapeutic Index (TI = TD50 / ED50) measures drug safety. Drugs like digoxin, warfarin, lithium, and phenytoin have narrow TIs and require therapeutic drug monitoring.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 2 • Katzung (14th Ed.), Ch. 2"
+      },
+      {
+        id: 10,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Core Concept",
+        q: "In hospital medication distribution, which drug supply system dispenses individually packaged, single-dose medications labeled for a specific patient for a 24-hour period to minimize medication errors?",
+        opts: [
+          "Complete floor-stock system",
+          "Unit-dose drug distribution system",
+          "Individual prescription order system",
+          "Automated bulk ward-cabinet system"
+        ],
+        ans: 1,
+        exp: "The Unit-Dose Drug Distribution System supplies ready-to-administer single doses for a 24-hour cycle, maximizing pharmacy double-checks and reducing ward wastage and errors.",
+        ref: "Ref: UHS BSN Sem 3 Curriculum • Unit I (Drug Supply Systems)"
+      },
+      {
+        id: 11,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Core Concept",
+        q: "Which receptor family mediates rapid synaptic transmission within milliseconds by directly opening transmembrane ion channels upon ligand binding (e.g., nicotinic acetylcholine and GABA-A receptors)?",
+        opts: [
+          "G-protein coupled receptors (GPCRs)",
+          "Ligand-gated ion channels (ionotropic receptors)",
+          "Enzyme-linked tyrosine kinase receptors",
+          "Intracellular nuclear steroid receptors"
+        ],
+        ans: 1,
+        exp: "Ligand-gated ion channels (such as nicotinic ACh and GABA-A receptors) alter membrane potential within milliseconds, whereas intracellular steroid receptors take hours via gene transcription.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 2 • Katzung (14th Ed.), Ch. 2"
+      },
+      {
+        id: 12,
+        unit: "1",
+        unitTitle: "Unit I • Introduction to Pharmacology",
+        type: "Core Concept",
+        q: "Under drug legislation and regulatory standards, which official compendial reference establishes legally enforceable standards for drug identity, strength, quality, and purity?",
+        opts: [
+          "Physicians' Desk Reference (PDR)",
+          "United States Pharmacopeia–National Formulary (USP-NF) / British Pharmacopoeia (BP)",
+          "Merck Manual of Diagnosis and Therapy",
+          "Goodman & Gilman's Textbook"
+        ],
+        ans: 1,
+        exp: "Official pharmacopeias such as the USP-NF and British Pharmacopoeia (BP) set legally recognized standards of strength, quality, and purity for approved drugs.",
+        ref: "Ref: UHS BSN Sem 3 Curriculum • Unit I (Drug Standards & Legislation)"
+      },
 
-            function getVisibleQuestions() {
-                if (activeUnit === "ALL") {
-                    return QUESTIONS_DB;
-                }
-                return QUESTIONS_DB.filter(function (item) {
-                    return item.unit === activeUnit;
-                });
-            }
+      // ==================== UNIT II: DRUGS USED TO PREVENT & TREAT INFECTION (13-24) ====================
+      {
+        id: 13,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 58-year-old man receiving rapid intravenous vancomycin for MRSA bacteremia develops intense flushing, erythema, and pruritus over his face, neck, and upper torso ('Red Man Syndrome'). What is the underlying mechanism of this reaction?",
+        opts: [
+          "IgE-mediated type I anaphylactic hypersensitivity",
+          "Direct non-IgE-mediated mast cell degranulation and histamine release",
+          "Complement-mediated immune complex vasculitis",
+          "Inhibition of hepatic histamine N-methyltransferase"
+        ],
+        ans: 1,
+        exp: "Rapid IV infusion of vancomycin directly triggers mast cell degranulation and histamine release (not a true IgE allergy). Slowing the infusion over 60–90 minutes and pretreating with antihistamines prevents it.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 38 • Katzung (14th Ed.), Ch. 43"
+      },
+      {
+        id: 14,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 34-year-old man initiated on isoniazid (INH) and rifampin for active pulmonary tuberculosis complains of numbness, tingling, and burning pain in his hands and feet after 6 weeks. Co-administration of which vitamin prevents this adverse effect?",
+        opts: [
+          "Vitamin B1 (Thiamine)",
+          "Vitamin B6 (Pyridoxine)",
+          "Vitamin B12 (Cyanocobalamin)",
+          "Vitamin C (Ascorbic acid)"
+        ],
+        ans: 1,
+        exp: "Isoniazid accelerates renal excretion and depletes pyridoxine (Vitamin B6), impairing neurotransmitter synthesis and causing peripheral neuropathy. Prophylactic Vitamin B6 prevents this toxicity.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 41 • Katzung (14th Ed.), Ch. 47"
+      },
+      {
+        id: 15,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 29-year-old runner treated with ciprofloxacin for complicated pyelonephritis develops sudden severe pain and swelling above his right heel while jogging. Which adverse reaction is strongly associated with fluoroquinolones?",
+        opts: [
+          "Achilles tendinitis and tendon rupture",
+          "Irreversible cochlear hair cell necrosis",
+          "Permanent gray-brown tooth discoloration",
+          "Drug-induced systemic lupus erythematosus"
+        ],
+        ans: 0,
+        exp: "Fluoroquinolones carry a black-box warning for tendinitis and tendon rupture (most commonly the Achilles tendon), especially in older adults, athletes, and patients taking corticosteroids.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 40 • Katzung (14th Ed.), Ch. 46"
+      },
+      {
+        id: 16,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Clinical Scenario",
+        q: "A preterm neonate treated with high-dose intravenous chloramphenicol for suspected meningitis develops abdominal distension, vomiting, progressive cyanosis, and flaccid cardiovascular collapse ('Gray Baby Syndrome'). Why are neonates uniquely susceptible?",
+        opts: [
+          "Immature hepatic UDP-glucuronosyltransferase activity and reduced renal clearance",
+          "Excessive gastric acid destruction of chloramphenicol",
+          "Overexpression of bacterial 50S ribosomal subunits in neonatal tissues",
+          "Hyperactive renal tubular secretion causing severe hypokalemia"
+        ],
+        ans: 0,
+        exp: "Neonates lack mature hepatic glucuronyl transferase needed to conjugate chloramphenicol and have immature renal filtration, causing toxic drug accumulation that inhibits mitochondrial electron transport.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 39 • Katzung (14th Ed.), Ch. 44"
+      },
+      {
+        id: 17,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 42-year-old immunocompromised man receiving intravenous amphotericin B deoxycholate for systemic candidiasis develops rigors, fever, rising serum creatinine, and serum potassium of 2.8 mEq/L. What is the mechanism of action of amphotericin B?",
+        opts: [
+          "Inhibits fungal squalene epoxidase",
+          "Binds to ergosterol in fungal cell membranes, forming artificial pores that leak electrolytes",
+          "Inhibits fungal 1,3-beta-D-glucan cell wall synthesis",
+          "Blocks fungal mitotic spindle microtubule polymerization"
+        ],
+        ans: 1,
+        exp: "Amphotericin B binds ergosterol in fungal membranes to create transmembrane pores causing cell death, while partial binding to human renal tubular cholesterol causes nephrotoxicity and K+/Mg2+ wasting.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 42 • Katzung (14th Ed.), Ch. 48"
+      },
+      {
+        id: 18,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 27-year-old woman treated for Trichomonas vaginalis vaginitis consumes two glasses of wine at a dinner party and within 20 minutes develops severe throbbing headache, flushing, nausea, and violent vomiting. Which antimicrobial was she prescribed?",
+        opts: [
+          "Azithromycin",
+          "Metronidazole",
+          "Fluconazole",
+          "Doxycycline"
+        ],
+        ans: 1,
+        exp: "Metronidazole inhibits aldehyde dehydrogenase, causing acetaldehyde accumulation and a classic disulfiram-like reaction when combined with ethanol.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 43 • Katzung (14th Ed.), Ch. 52"
+      },
+      {
+        id: 19,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 19-year-old student prescribed oral doxycycline for acne vulgaris takes the capsule together with milk and an aluminum-magnesium antacid to prevent stomach upset, resulting in treatment failure. Why did doxycycline lose effectiveness?",
+        opts: [
+          "Antacids accelerate hepatic CYP3A4 clearance of tetracyclines",
+          "Divalent and trivalent cations (Ca2+, Mg2+, Al3+) chelate doxycycline in the gut, preventing absorption",
+          "Milk increases gastric pH and destroys the beta-lactam ring",
+          "Calcium competitively blocks bacterial 30S ribosomal binding"
+        ],
+        ans: 1,
+        exp: "Tetracyclines form insoluble chelates with polyvalent cations (Ca2+, Mg2+, Al3+, Fe2+) found in dairy products, antacids, and iron supplements, markedly reducing oral absorption.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 39 • Katzung (14th Ed.), Ch. 44"
+      },
+      {
+        id: 20,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 38-year-old man returning from a malaria-endemic region is diagnosed with Plasmodium vivax malaria. After clearing blood schizonts with chloroquine, primaquine is prescribed to prevent relapse by eradicating hepatic hypnozoites. Which enzyme deficiency must be ruled out before starting primaquine?",
+        opts: [
+          "Glucose-6-phosphate dehydrogenase (G6PD) deficiency",
+          "Pseudocholinesterase deficiency",
+          "N-acetyltransferase slow acetylator phenotype",
+          "Thiopurine methyltransferase (TPMT) deficiency"
+        ],
+        ans: 0,
+        exp: "Primaquine induces severe oxidative stress in red blood cells and precipitates acute hemolytic anemia in patients with G6PD deficiency.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 43 • Katzung (14th Ed.), Ch. 52"
+      },
+      {
+        id: 21,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 63-year-old man receiving high-dose intravenous acyclovir for herpes simplex encephalitis develops oliguria and needle-shaped crystals in his urine. Which intervention best prevents acyclovir-induced nephrotoxicity?",
+        opts: [
+          "Administering the drug as a rapid IV push over 2 minutes",
+          "Maintaining vigorous intravenous hydration and infusing slowly over 1 hour",
+          "Co-administering loop diuretics without fluid replacement",
+          "Acidifying the urine with ammonium chloride"
+        ],
+        ans: 1,
+        exp: "Acyclovir has poor solubility in renal tubular fluid and can precipitate as crystals (crystalline nephropathy) if infused rapidly or if the patient is dehydrated.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 45 • Katzung (14th Ed.), Ch. 49"
+      },
+      {
+        id: 22,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 65-year-old hospitalized patient develops watery diarrhea, fever, and leukocytosis 8 days after completing a course of clindamycin for aspiration pneumonia. Stool toxin assay confirms Clostridioides difficile colitis. Which oral agent is a first-line treatment?",
+        opts: [
+          "Oral vancomycin or fidaxomicin",
+          "Intravenous gentamicin",
+          "Oral amoxicillin-clavulanate",
+          "Oral ciprofloxacin"
+        ],
+        ans: 0,
+        exp: "Oral vancomycin (not absorbed systemically, achieving high colonic luminal concentrations) and oral fidaxomicin are first-line therapies for C. difficile colitis.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 38 • Katzung (14th Ed.), Ch. 43"
+      },
+      {
+        id: 23,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Core Concept",
+        q: "Which antitubercular agent selectively inhibits bacterial DNA-dependent RNA polymerase and characteristically imparts a harmless red-orange color to urine, tears, sweat, and contact lenses?",
+        opts: [
+          "Ethambutol",
+          "Pyrazinamide",
+          "Rifampin",
+          "Streptomycin"
+        ],
+        ans: 2,
+        exp: "Rifampin inhibits bacterial DNA-dependent RNA polymerase and turns body fluids (urine, saliva, sweat, tears) red-orange, which can permanently stain soft contact lenses.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 41 • Katzung (14th Ed.), Ch. 47"
+      },
+      {
+        id: 24,
+        unit: "2",
+        unitTitle: "Unit II • Anti-Infective Pharmacology",
+        type: "Core Concept",
+        q: "Which pair of antibacterial classes are both concentration-dependent bactericidal inhibitors of protein synthesis that act at the 30S and 50S ribosomal subunits respectively, though macrolides are typically bacteriostatic?",
+        opts: [
+          "Aminoglycosides (30S) and Macrolides (50S)",
+          "Penicillins (30S) and Cephalosporins (50S)",
+          "Fluoroquinolones (30S) and Sulfonamides (50S)",
+          "Glycopeptides (30S) and Carbapenems (50S)"
+        ],
+        ans: 0,
+        exp: "Aminoglycosides (e.g., gentamicin, amikacin) bind the 30S ribosomal subunit (bactericidal), whereas macrolides (e.g., azithromycin, erythromycin) bind the 50S ribosomal subunit.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 39 • Katzung (14th Ed.), Ch. 44 & 45"
+      },
 
-            function updateTopStatus() {
-                const answeredKeys = Object.keys(userAnswers);
-                let totalScore = 0;
+      // ==================== UNIT III: DRUGS AFFECTING THE GASTROINTESTINAL SYSTEM (25-36) ====================
+      {
+        id: 25,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 52-year-old man with erosive esophagitis takes omeprazole every night right before bedtime and reports persistent daytime heartburn. What adjustment optimizes omeprazole's antisecretory efficacy?",
+        opts: [
+          "Take omeprazole 30 to 60 minutes before breakfast",
+          "Take omeprazole immediately after a heavy fatty dinner",
+          "Co-administer omeprazole with ranitidine at the exact same minute",
+          "Crush the enteric-coated granules and dissolve them in orange juice"
+        ],
+        ans: 0,
+        exp: "Proton pump inhibitors (PPIs) are prodrugs that require an acidic canalicular environment and actively secreting parietal cell H+/K+-ATPase pumps—stimulated by a meal 30–60 minutes after dosing.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 49 • Katzung (14th Ed.), Ch. 62"
+      },
+      {
+        id: 26,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 26-year-old woman with severe diabetic gastroparesis is started on intravenous metoclopramide. Two hours later, she develops acute involuntary upward deviation of the eyes (oculogyric crisis) and painful neck spasms (torticollis). What explains this acute dystonic reaction?",
+        opts: [
+          "Blockade of central nigrostriatal dopamine D2 receptors",
+          "Excessive stimulation of peripheral muscarinic M3 receptors",
+          "Antagonism of medullary 5-HT3 serotonin receptors",
+          "Activation of central histamine H1 receptors"
+        ],
+        ans: 0,
+        exp: "Metoclopramide crosses the blood-brain barrier and blocks central D2 receptors in the basal ganglia, causing extrapyramidal symptoms (acute dystonia, akathisia, tardive dyskinesia).",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 50 • Katzung (14th Ed.), Ch. 62"
+      },
+      {
+        id: 27,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 30-year-old pregnant woman at 10 weeks gestation with severe rheumatoid arthritis requires long-term NSAID therapy and asks for misoprostol to prevent gastric ulcers. Why is misoprostol strictly contraindicated in this patient?",
+        opts: [
+          "It causes severe maternal hyperkalemia and cardiac arrest",
+          "It is a prostaglandin E1 analog that stimulates uterine contractions and causes abortion",
+          "It crosses the placenta and causes fetal kernicterus",
+          "It induces irreversible maternal pulmonary fibrosis"
+        ],
+        ans: 1,
+        exp: "Misoprostol (a synthetic PGE1 analog) stimulates uterine smooth muscle contractions and cervical ripening, leading to miscarriage/abortion (FDA Pregnancy Category X).",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 49 • Katzung (14th Ed.), Ch. 62"
+      },
+      {
+        id: 28,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 61-year-old man with duodenal ulcer disease is prescribed sucralfate four times daily along with oral ciprofloxacin for a urinary infection. How should these two drugs be scheduled?",
+        opts: [
+          "Give both together with food to maximize mucosal coating",
+          "Administer ciprofloxacin at least 2 hours before sucralfate because sucralfate binds and prevents its absorption",
+          "Dissolve sucralfate in sodium bicarbonate before giving ciprofloxacin",
+          "Discontinue sucralfate because it lowers gastric pH to 1.0"
+        ],
+        ans: 1,
+        exp: "Sucralfate forms a viscous, negatively charged paste in acidic pH that adheres to ulcer bases and binds co-administered drugs (fluoroquinolones, phenytoin, digoxin, warfarin), reducing their absorption.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 49 • Katzung (14th Ed.), Ch. 62"
+      },
+      {
+        id: 29,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 71-year-old man on omeprazole for 4 years presents with muscle cramps, carpopedal spasm, and premature ventricular contractions. Laboratory evaluation reveals severe hypomagnesemia and hypocalcemia. What is the most likely mechanism?",
+        opts: [
+          "Impaired intestinal active and passive magnesium absorption due to chronic hypochlorhydria",
+          "Direct stimulation of renal loop of Henle magnesium wasting by omeprazole",
+          "Autoimmune destruction of the parathyroid glands",
+          "Excessive intracellular shift of magnesium driven by gastrin"
+        ],
+        ans: 0,
+        exp: "Long-term PPI therapy reduces intestinal magnesium absorption (via TRPM6/7 channels), causing refractory hypomagnesemia, secondary hypocalcemia, and increased risk of C. difficile and fractures.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 49 • Katzung (14th Ed.), Ch. 62"
+      },
+      {
+        id: 30,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 45-year-old woman receiving cisplatin-based chemotherapy is given ondansetron prior to infusion to prevent acute emesis. Ondansetron prevents vomiting primarily by blocking which receptors?",
+        opts: [
+          "5-HT3 serotonin receptors in the vagal afferents of the GI tract and chemoreceptor trigger zone (CTZ)",
+          "H1 histamine receptors in the vestibular apparatus",
+          "M1 muscarinic receptors in the solitary tract nucleus",
+          "NK1 neurokinin receptors in the area postrema"
+        ],
+        ans: 0,
+        exp: "Ondansetron is a selective 5-HT3 receptor antagonist acting both peripherally on vagal nerve terminals in the GI mucosa and centrally in the chemoreceptor trigger zone (CTZ).",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 50 • Katzung (14th Ed.), Ch. 62"
+      },
+      {
+        id: 31,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 57-year-old man with decompensated cirrhosis and hepatic encephalopathy is prescribed oral lactulose 30 mL three times daily. How does lactulose lower blood ammonia levels?",
+        opts: [
+          "Colonic bacteria ferment lactulose into lactic/acetic acids, converting NH3 to non-absorbable ammonium (NH4+)",
+          "It directly inhibits hepatic urea cycle enzymes",
+          "It selectively eradicates Gram-negative aerobic gut flora",
+          "It binds ammonia in the portal vein and excretes it in bile"
+        ],
+        ans: 0,
+        exp: "Lactulose is fermented by colonic bacteria into organic acids, acidifying the stool so diffusible ammonia (NH3) is protonated into non-absorbable ammonium ions (NH4+) and expelled via osmotic catharsis.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 50 • Katzung (14th Ed.), Ch. 62"
+      },
+      {
+        id: 32,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 68-year-old man with stage 4 chronic kidney disease (eGFR 18 mL/min) uses over-the-counter Milk of Magnesia (magnesium hydroxide) daily for constipation and presents with lethargy, bradycardia, and absent deep tendon reflexes. What caused his condition?",
+        opts: [
+          "Hypermagnesemia due to impaired renal excretion of absorbed magnesium",
+          "Severe metabolic acidosis from bicarbonate loss",
+          "Hypercalcemia from intestinal calcium hyperabsorption",
+          "Osmotic dehydration causing hypernatremic coma"
+        ],
+        ans: 0,
+        exp: "Magnesium-containing antacids and osmotic laxatives are contraindicated in severe renal insufficiency because absorbed Mg2+ cannot be excreted, causing CNS and neuromuscular depression.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 49 & 50 • Katzung (14th Ed.), Ch. 62"
+      },
+      {
+        id: 33,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 22-year-old traveler develops watery diarrhea with high fever (39.2°C) and grossly bloody stools after eating street food. Why is loperamide contraindicated in this patient?",
+        opts: [
+          "Slowing intestinal motility traps invasive pathogens and toxins, risking toxic megacolon",
+          "Loperamide causes severe central respiratory depression at standard doses",
+          "Loperamide stimulates colonic chloride secretion and worsens dehydration",
+          "It irreversibly destroys intestinal brush-border disaccharidases"
+        ],
+        ans: 0,
+        exp: "Antimotility opioids like loperamide are contraindicated in bloody diarrhea/dysentery with fever because delaying bowel transit prolongs mucosal invasion and can precipitate toxic megacolon.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 50 • Katzung (14th Ed.), Ch. 62"
+      },
+      {
+        id: 34,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Clinical Scenario",
+        q: "Dosage Calculation: A physician orders ondansetron 0.15 mg/kg IV prior to chemotherapy for a patient weighing 60 kg. The vial available is labeled 2 mg/mL. What exact volume (in mL) should be drawn up?",
+        opts: [
+          "3.0 mL",
+          "4.5 mL",
+          "6.0 mL",
+          "9.0 mL"
+        ],
+        ans: 1,
+        exp: "Total dose = 0.15 mg/kg × 60 kg = 9 mg. Volume = Desired Dose / Concentration = 9 mg ÷ 2 mg/mL = 4.5 mL.",
+        ref: "Ref: UHS BSN Sem 3 Curriculum • Unit III (Dosage Calculation)"
+      },
+      {
+        id: 35,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Core Concept",
+        q: "Which antiemetic agent acts centrally by blocking Neurokinin-1 (NK1) substance P receptors in the area postrema and is specifically indicated to prevent delayed chemotherapy-induced nausea and vomiting?",
+        opts: [
+          "Aprepitant",
+          "Scopolamine",
+          "Meclizine",
+          "Famotidine"
+        ],
+        ans: 0,
+        exp: "Aprepitant (and fosaprepitant) selectively blocks NK1 substance P receptors in the brain, making it highly effective against delayed CINV when paired with a 5-HT3 antagonist and dexamethasone.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 50 • Katzung (14th Ed.), Ch. 62"
+      },
+      {
+        id: 36,
+        unit: "3",
+        unitTitle: "Unit III • Gastrointestinal Pharmacology",
+        type: "Core Concept",
+        q: "Which combination constitutes standard 14-day bismuth quadruple therapy for Helicobacter pylori eradication in regions with high clarithromycin resistance?",
+        opts: [
+          "Proton pump inhibitor + bismuth subsalicylate + metronidazole + tetracycline",
+          "Ranitidine + sucralfate + amoxicillin + erythromycin",
+          "Omeprazole + misoprostol + ciprofloxacin + azithromycin",
+          "Calcium carbonate + aluminum hydroxide + doxycycline + vancomycin"
+        ],
+        ans: 0,
+        exp: "Standard bismuth quadruple therapy combines a PPI + bismuth subsalicylate + metronidazole + tetracycline for 10–14 days to eradicate H. pylori.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 49 • Katzung (14th Ed.), Ch. 62"
+      },
 
-                for (let i = 0; i < answeredKeys.length; i++) {
-                    const qId = Number(answeredKeys[i]);
-                    const qObj = QUESTIONS_DB[qId - 1];
-                    if (qObj && userAnswers[qId] === qObj.answer) {
-                        totalScore++;
-                    }
-                }
+      // ==================== UNIT IV: DRUGS AFFECTING HEMATOLOGY SYSTEM (37-48) ====================
+      {
+        id: 37,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 69-year-old man taking dabigatran for non-valvular atrial fibrillation presents with life-threatening intracranial hemorrhage after a fall. Which specific monoclonal antibody fragment reverses dabigatran's anticoagulant effect within minutes?",
+        opts: [
+          "Idarucizumab",
+          "Andexanet alfa",
+          "Protamine sulfate",
+          "Phytonadione (Vitamin K1)"
+        ],
+        ans: 0,
+        exp: "Idarucizumab is a humanized monoclonal antibody fragment that binds free and thrombin-bound dabigatran with 350-fold higher affinity than thrombin, immediately reversing anticoagulation.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 34 • Katzung (14th Ed.), Ch. 34"
+      },
+      {
+        id: 38,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 51-year-old woman started on high-dose warfarin without heparin bridging develops painful, well-demarcated erythematous plaques that progress to hemorrhagic skin necrosis on her breasts and thighs on day 4 of therapy. Deficiency of which natural anticoagulant explains this complication?",
+        opts: [
+          "Protein C (and Protein S)",
+          "Antithrombin III",
+          "von Willebrand factor",
+          "Plasminogen activator inhibitor-1"
+        ],
+        ans: 0,
+        exp: "Protein C has a much shorter half-life (~8 hours) than clotting factors II, IX, and X. Warfarin initially depletes Protein C faster than procoagulant factors, causing a transient hypercoagulable state and microvascular thrombosis.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 34 • Katzung (14th Ed.), Ch. 34"
+      },
+      {
+        id: 39,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 64-year-old man undergoes percutaneous coronary intervention with drug-eluting stent placement and is prescribed clopidogrel plus aspirin. Genetic testing reveals he is a poor metabolizer of CYP2C19. Why does this place him at high risk of stent thrombosis?",
+        opts: [
+          "Clopidogrel is a prodrug that requires hepatic CYP2C19 bioactivation to inhibit platelet P2Y12 receptors",
+          "CYP2C19 deficiency accelerates renal clearance of aspirin",
+          "Clopidogrel causes thrombocytopenia in CYP2C19 poor metabolizers",
+          "CYP2C19 converts clopidogrel into a direct thrombin agonist"
+        ],
+        ans: 0,
+        exp: "Clopidogrel is an inactive prodrug requiring two-step hepatic CYP2C19 oxidation to form its active metabolite. Poor metabolizers achieve inadequate platelet inhibition and have higher stent thrombosis rates.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 34 • Katzung (14th Ed.), Ch. 34"
+      },
+      {
+        id: 40,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 59-year-old man presents to the emergency department 90 minutes after the sudden onset of right-sided hemiplegia and aphasia. Non-contrast head CT rules out hemorrhage, and intravenous alteplase (tPA) is administered. What is the mechanism of action of alteplase?",
+        opts: [
+          "Directly cleaves fibrin-bound plasminogen into active plasmin to lyse thrombi",
+          "Binds antithrombin III to accelerate inactivation of Factor Xa",
+          "Blocks platelet glycoprotein IIb/IIIa fibrinogen cross-linking",
+          "Inhibits hepatic gamma-carboxylation of clotting factors"
+        ],
+        ans: 0,
+        exp: "Alteplase (recombinant tissue plasminogen activator, tPA) preferentially binds fibrin within a thrombus and converts entrapped plasminogen to plasmin, dissolving the fibrin clot.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 34 • Katzung (14th Ed.), Ch. 34"
+      },
+      {
+        id: 41,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 54-year-old woman with end-stage renal disease on hemodialysis receives epoetin alfa three times weekly for normocytic anemia. After 4 weeks, her hemoglobin rises from 7.8 to 11.4 g/dL, and her blood pressure increases from 128/80 to 164/96 mmHg. What is the most common adverse effect of epoetin alfa?",
+        opts: [
+          "Hypertension and increased risk of thrombotic events",
+          "Severe agranulocytosis and neutropenic fever",
+          "Immune-mediated hemolytic anemia",
+          "Profound thrombocytopenia"
+        ],
+        ans: 0,
+        exp: "Epoetin alfa stimulates erythropoiesis, increasing red cell mass, blood viscosity, and peripheral vascular resistance—making hypertension (and thrombosis if Hb rises too rapidly >11–12 g/dL) its primary toxicity.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 33 • Katzung (14th Ed.), Ch. 33"
+      },
+      {
+        id: 42,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 67-year-old man with severe renal failure (creatinine clearance 14 mL/min) is diagnosed with acute deep vein thrombosis (DVT). Why is unfractionated heparin (UFH) preferred over enoxaparin (LMWH) in this patient?",
+        opts: [
+          "UFH is cleared primarily by the reticuloendothelial system/liver rather than kidneys, avoiding accumulation",
+          "Enoxaparin cannot activate antithrombin III in uremic plasma",
+          "UFH is administered orally whereas enoxaparin requires continuous IV infusion",
+          "Enoxaparin causes severe hyperkalemia in renal failure"
+        ],
+        ans: 0,
+        exp: "Low-molecular-weight heparins (enoxaparin) rely heavily on renal excretion and accumulate in severe renal impairment, increasing bleeding risk. UFH is cleared extrarenally and monitored via aPTT.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 34 • Katzung (14th Ed.), Ch. 34"
+      },
+      {
+        id: 43,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 28-year-old pregnant woman at 24 weeks gestation with iron-deficiency anemia is prescribed oral ferrous sulfate 325 mg twice daily. Which dietary instruction enhances intestinal iron absorption?",
+        opts: [
+          "Take ferrous sulfate with orange juice (ascorbic acid) on an empty stomach if tolerated",
+          "Take ferrous sulfate with black tea or coffee to prevent nausea",
+          "Take ferrous sulfate together with calcium carbonate tablets",
+          "Take ferrous sulfate with whole-grain bran cereal and milk"
+        ],
+        ans: 0,
+        exp: "Vitamin C (ascorbic acid) maintains iron in its absorbable ferrous (Fe2+) state and forms soluble chelates, whereas tea (tannins), milk/calcium, antacids, and phytates inhibit absorption.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 33 • Katzung (14th Ed.), Ch. 33"
+      },
+      {
+        id: 44,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 60-year-old man with macrocytic anemia and symmetric paresthesias with loss of vibration sense in both feet is mistakenly treated with high-dose folic acid monotherapy. What happens to his condition?",
+        opts: [
+          "Hematologic anemia improves, but irreversible subacute combined degeneration of the spinal cord progresses",
+          "Both anemia and neurologic deficits resolve completely within 2 weeks",
+          "Folic acid precipitates acute hemolytic crisis",
+          "Folic acid chelates intrinsic factor in the stomach"
+        ],
+        ans: 0,
+        exp: "Folic acid corrects megaloblastic anemia in Vitamin B12 deficiency by supplying tetrahydrofolate for DNA synthesis, masking the anemia while allowing B12-dependent neurologic demyelination to progress.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 33 • Katzung (14th Ed.), Ch. 33"
+      },
+      {
+        id: 45,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 46-year-old woman undergoing dental extraction has severe hemophilia A (Factor VIII deficiency) and experiences prolonged mucosal bleeding. Administration of tranexamic acid controls bleeding by which mechanism?",
+        opts: [
+          "Competitively inhibits plasminogen activation and prevents fibrin clot dissolution (antifibrinolytic)",
+          "Directly activates Factor X to thrombin",
+          "Stimulates endothelial release of von Willebrand factor",
+          "Inhibits platelet cyclooxygenase-1"
+        ],
+        ans: 0,
+        exp: "Tranexamic acid and aminocaproic acid are lysine analogs that bind plasminogen, blocking its conversion to plasmin and stabilizing existing fibrin clots.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 34 • Katzung (14th Ed.), Ch. 34"
+      },
+      {
+        id: 46,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Clinical Scenario",
+        q: "Dosage Calculation: A continuous IV heparin infusion is ordered at 1,200 units/hour for a patient with pulmonary embolism. The IV bag contains 25,000 units of heparin in 500 mL of D5W. At what infusion rate (mL/hour) should the IV pump be set?",
+        opts: [
+          "18 mL/hour",
+          "24 mL/hour",
+          "30 mL/hour",
+          "48 mL/hour"
+        ],
+        ans: 1,
+        exp: "Concentration = 25,000 units ÷ 500 mL = 50 units/mL. Rate = 1,200 units/hour ÷ 50 units/mL = 24 mL/hour.",
+        ref: "Ref: UHS BSN Sem 3 Curriculum • Unit IV (Dosage Calculation)"
+      },
+      {
+        id: 47,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Core Concept",
+        q: "Which glycoprotein IIb/IIIa receptor antagonist prevents platelet aggregation by blocking the final common pathway of fibrinogen cross-linking between adjacent platelets?",
+        opts: [
+          "Abciximab (or Eptifibatide / Tirofiban)",
+          "Cilostazol",
+          "Dipyridamole",
+          "Fondaparinux"
+        ],
+        ans: 0,
+        exp: "Abciximab, eptifibatide, and tirofiban block platelet GP IIb/IIIa receptors, preventing fibrinogen and vWF from cross-linking platelets regardless of the activating stimulus.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 34 • Katzung (14th Ed.), Ch. 34"
+      },
+      {
+        id: 48,
+        unit: "4",
+        unitTitle: "Unit IV • Hematology Pharmacology",
+        type: "Core Concept",
+        q: "Which recombinant myeloid growth factor is administered after cytotoxic chemotherapy to accelerate neutrophil recovery and reduce the duration of severe febrile neutropenia?",
+        opts: [
+          "Filgrastim (G-CSF)",
+          "Oprelvekin (IL-11)",
+          "Darbepoetin alfa",
+          "Romiplostim"
+        ],
+        ans: 0,
+        exp: "Filgrastim (granulocyte colony-stimulating factor, G-CSF) stimulates proliferation and differentiation of neutrophil progenitors in bone marrow, shortening post-chemotherapy neutropenia.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 33 • Katzung (14th Ed.), Ch. 33"
+      },
 
-                const list = getVisibleQuestions();
-                const currentQ = list[currentPos];
-                const pctComplete = Math.round((answeredKeys.length / QUESTIONS_DB.length) * 100);
+      // ==================== UNIT V: ANTI-NEOPLASTIC DRUGS (49-60) ====================
+      {
+        id: 49,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 16-year-old boy receiving vincristine as part of multi-agent therapy for acute lymphoblastic leukemia (ALL) develops constipation, loss of Achilles deep tendon reflexes, and foot drop, while his blood counts remain normal. What is the mechanism of vincristine?",
+        opts: [
+          "Inhibits microtubule polymerization during M phase, arresting mitotic spindle formation",
+          "Cross-links DNA guanine bases at the N7 position",
+          "Inhibits dihydrofolate reductase during S phase",
+          "Generates oxygen free radicals that cleave single-stranded DNA"
+        ],
+        ans: 0,
+        exp: "Vincristine is an M-phase-specific vinca alkaloid that binds beta-tubulin to prevent microtubule polymerization. Its dose-limiting toxicity is peripheral/autonomic neuropathy, notably sparing bone marrow.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
+      },
+      {
+        id: 50,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 22-year-old man receiving high-dose methotrexate for osteosarcoma is started on leucovorin (folinic acid) 24 hours after the infusion. What is the biochemical rationale for 'leucovorin rescue'?",
+        opts: [
+          "Leucovorin bypasses dihydrofolate reductase to replenish reduced tetrahydrofolate in normal host cells",
+          "Leucovorin directly binds and precipitates methotrexate in the bloodstream",
+          "Leucovorin induces hepatic CYP450 enzymes to clear methotrexate",
+          "Leucovorin blocks renal tubular secretion of methotrexate"
+        ],
+        ans: 0,
+        exp: "Methotrexate inhibits dihydrofolate reductase (DHFR). Leucovorin (N5-formyl-THF) is already reduced and bypasses DHFR, rescuing normal bone marrow and GI mucosal cells from lethal thymidylate/purine depletion.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
+      },
+      {
+        id: 51,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 56-year-old woman treated with paclitaxel for metastatic breast cancer develops severe myalgias, peripheral neuropathy, and neutropenia. Unlike vinca alkaloids, how does paclitaxel disrupt the mitotic spindle?",
+        opts: [
+          "Hyperstabilizes polymerized microtubules and prevents their disassembly during anaphase",
+          "Inhibits topoisomerase I during DNA replication",
+          "Depletes extracellular L-asparagine in leukemic blasts",
+          "Blocks estrogen receptors on mammary tumor nuclei"
+        ],
+        ans: 0,
+        exp: "Taxanes (paclitaxel, docetaxel) bind polymerized beta-tubulin and hyperstabilize microtubules, freezing the mitotic spindle and preventing chromosome separation in M phase.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
+      },
+      {
+        id: 52,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 49-year-old man receiving ifosfamide for soft-tissue sarcoma is given intravenous mesna along with aggressive hydration. How does mesna prevent hemorrhagic cystitis?",
+        opts: [
+          "Mesna's sulfhydryl group binds and detoxifies acrolein in the urinary bladder",
+          "Mesna inhibits hepatic CYP2B6 activation of ifosfamide",
+          "Mesna alkalinizes the urine to pH 8.5",
+          "Mesna stimulates urothelial prostaglandin synthesis"
+        ],
+        ans: 0,
+        exp: "Cyclophosphamide and ifosfamide generate the urotoxic metabolite acrolein. Mesna concentrates in urine and reacts via its thiol (-SH) group with acrolein to form an inert, non-toxic thioether.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
+      },
+      {
+        id: 53,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 53-year-old woman with estrogen-receptor-positive (ER+) breast cancer is started on tamoxifen. Six months later, she presents with postmenopausal vaginal bleeding and pelvic ultrasound reveals endometrial thickening. What explains this adverse effect?",
+        opts: [
+          "Tamoxifen acts as an ER antagonist in breast tissue but a partial ER agonist in the endometrium",
+          "Tamoxifen inhibits aromatase and raises serum testosterone",
+          "Tamoxifen causes severe thrombocytopenia and mucosal hemorrhage",
+          "Tamoxifen directly stimulates ovarian FSH secretion"
+        ],
+        ans: 0,
+        exp: "Tamoxifen is a Selective Estrogen Receptor Modulator (SERM): it blocks ERs in breast tissue (therapeutic) while acting as a partial agonist in the uterus (increasing endometrial hyperplasia/cancer risk) and bone.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
+      },
+      {
+        id: 54,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 44-year-old man with Philadelphia chromosome-positive chronic myeloid leukemia (CML) achieves complete cytogenetic remission on oral imatinib. What is the molecular target of imatinib?",
+        opts: [
+          "Constitutively active BCR-ABL tyrosine kinase",
+          "HER2/neu epidermal growth factor receptor",
+          "CD20 surface antigen on mature B lymphocytes",
+          "Vascular endothelial growth factor (VEGF)"
+        ],
+        ans: 0,
+        exp: "Imatinib selectively occupies the ATP-binding pocket of the BCR-ABL fusion tyrosine kinase produced by the t(9;22) Philadelphia chromosome translocation in CML.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
+      },
+      {
+        id: 55,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 62-year-old man treated with 5-fluorouracil (5-FU) for colon adenocarcinoma develops painful oral mucositis, watery diarrhea, and hand-foot syndrome (palmar-plantar erythrodysesthesia). Which enzyme is inhibited by 5-FU's active metabolite (FdUMP)?",
+        opts: [
+          "Thymidylate synthase, blocking dTMP and DNA synthesis in S phase",
+          "Ribonucleotide reductase",
+          "Xanthine oxidase",
+          "Topoisomerase II"
+        ],
+        ans: 0,
+        exp: "5-Fluorouracil is bioactivated to FdUMP, which forms a covalent ternary complex with thymidylate synthase and N5,N10-methylene-THF, causing 'thymineless death' in S-phase cells.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
+      },
+      {
+        id: 56,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 50-year-old woman with HER2-overexpressing breast cancer receives trastuzumab combined with doxorubicin and develops symptomatic left ventricular systolic dysfunction. What is the mechanism of trastuzumab?",
+        opts: [
+          "Monoclonal antibody targeting the extracellular domain of the HER2/neu receptor",
+          "Alkylating agent that cross-links mitochondrial DNA",
+          "Antimetabolite inhibiting purine salvage pathways",
+          "Aromatase inhibitor blocking peripheral estrogen synthesis"
+        ],
+        ans: 0,
+        exp: "Trastuzumab is a humanized monoclonal antibody against the HER2 receptor. Its major toxicity is reversible cardiotoxicity, which is potentiated when combined with anthracyclines like doxorubicin.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
+      },
+      {
+        id: 57,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Clinical Scenario",
+        q: "A 47-year-old man receiving intravenous doxorubicin through a peripheral forearm vein complains of sudden burning pain at the catheter site, followed by erythema and swelling (extravasation). What is the immediate priority action?",
+        opts: [
+          "Stop the infusion immediately while leaving the cannula in place to aspirate residual drug and apply cold compresses/dexrazoxane",
+          "Flush the cannula rapidly with 20 mL of normal saline to clear the vein",
+          "Apply warm moist heat and massage the area firmly",
+          "Continue the infusion at half the original rate"
+        ],
+        ans: 0,
+        exp: "Doxorubicin is a potent vesicant that causes severe tissue necrosis if extravasated. The infusion must be halted immediately, residual drug aspirated, and cold compresses plus topical DMSO or IV dexrazoxane applied.",
+        ref: "Ref: UHS BSN Sem 3 Curriculum • Unit V (Antineoplastic Adverse Reactions)"
+      },
+      {
+        id: 58,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Clinical Scenario",
+        q: "Dosage Calculation: A chemotherapy protocol orders cisplatin 75 mg/m2 IV for a patient with a body surface area (BSA) of 1.8 m2. How many milligrams of cisplatin should be prepared?",
+        opts: [
+          "115 mg",
+          "135 mg",
+          "150 mg",
+          "165 mg"
+        ],
+        ans: 1,
+        exp: "Total Dose = Prescribed Dose/m2 × Patient BSA = 75 mg/m2 × 1.8 m2 = 135 mg.",
+        ref: "Ref: UHS BSN Sem 3 Curriculum • Unit V (Dosage Calculation)"
+      },
+      {
+        id: 59,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Core Concept",
+        q: "Which iron-chelating cardioprotective agent is co-administered with doxorubicin to prevent anthracycline-induced free-radical cardiomyopathy?",
+        opts: [
+          "Dexrazoxane",
+          "Amifostine",
+          "Filgrastim",
+          "Palifermin"
+        ],
+        ans: 0,
+        exp: "Dexrazoxane chelates intracellular iron, preventing formation of iron-doxorubicin complexes that generate cardiotoxic reactive oxygen species in cardiomyocytes.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
+      },
+      {
+        id: 60,
+        unit: "5",
+        unitTitle: "Unit V • Anti-Neoplastic Pharmacology",
+        type: "Core Concept",
+        q: "Which antineoplastic drug class acts throughout all phases of the cell cycle (cell-cycle nonspecific) by forming covalent bonds with nucleophilic N7 atoms of guanine in DNA?",
+        opts: [
+          "Alkylating agents (e.g., cyclophosphamide, carmustine)",
+          "Vinca alkaloids (e.g., vincristine, vinblastine)",
+          "Antimetabolites (e.g., methotrexate, cytarabine)",
+          "Taxanes (e.g., paclitaxel, docetaxel)"
+        ],
+        ans: 0,
+        exp: "Alkylating agents and platinum analogs are cell-cycle nonspecific (acting on both proliferating and resting cells), whereas antimetabolites (S phase) and vinca alkaloids/taxanes (M phase) are cell-cycle specific.",
+        ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 46 • Katzung (14th Ed.), Ch. 54"
+      }
+    ];
 
-                if (activeUnit === "ALL") {
-                    dom.headerProgressLabel.textContent = "Question " + currentQ.id + " of 60";
-                } else {
-                    dom.headerProgressLabel.textContent = activeUnit + ": " + (currentPos + 1) + " of " + list.length;
-                }
+    // State
+    let filteredQuestions = [...MCQS];
+    let currentIndex = 0;
+    let userAnswers = {}; // { [questionId]: selectedOptionIndex }
 
-                dom.headerScoreLabel.textContent = "Score: " + totalScore;
-                dom.progressBarFill.style.width = pctComplete + "%";
-            }
+    // DOM References
+    const statIndex = document.getElementById("statIndex");
+    const statScore = document.getElementById("statScore");
+    const statAttempted = document.getElementById("statAttempted");
+    const progressFill = document.getElementById("progressFill");
+    const qUnitBadge = document.getElementById("qUnitBadge");
+    const qTypeBadge = document.getElementById("qTypeBadge");
+    const qText = document.getElementById("qText");
+    const optionsList = document.getElementById("optionsList");
+    const optButtons = Array.from(optionsList.querySelectorAll(".opt-btn"));
+    const optTexts = [
+      document.getElementById("optText0"),
+      document.getElementById("optText1"),
+      document.getElementById("optText2"),
+      document.getElementById("optText3")
+    ];
+    const expBox = document.getElementById("expBox");
+    const expBody = document.getElementById("expBody");
+    const expRef = document.getElementById("expRef");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const gridBtn = document.getElementById("gridBtn");
+    const gridModal = document.getElementById("gridModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const gridBody = document.getElementById("gridBody");
+    const unitTabs = document.getElementById("unitTabs");
+    const themeBtn = document.getElementById("themeBtn");
+    const resetBtn = document.getElementById("resetBtn");
 
-            function renderQuestion() {
-                const list = getVisibleQuestions();
-                if (currentPos < 0) currentPos = 0;
-                if (currentPos >= list.length) currentPos = list.length - 1;
+    function updateStats() {
+      const total = filteredQuestions.length;
+      const answeredIds = Object.keys(userAnswers);
+      let correctCount = 0;
 
-                const q = list[currentPos];
-                const chosenIdx = userAnswers[q.id];
-                const hasAnswered = chosenIdx !== undefined;
-                const isRight = hasAnswered && chosenIdx === q.answer;
+      answeredIds.forEach((idStr) => {
+        const qObj = MCQS.find((item) => item.id === Number(idStr));
+        if (qObj && userAnswers[idStr] === qObj.ans) {
+          correctCount++;
+        }
+      });
 
-                // Update static card header badges
-                dom.cardQuestionNumber.textContent = activeUnit === "ALL"
-                    ? "Question " + q.id + " of 60"
-                    : q.unit + " • " + (currentPos + 1) + "/" + list.length + " (Q" + q.id + ")";
-                dom.cardUnitLabel.textContent = q.unitFull;
-                dom.cardTypeTag.textContent = q.type;
+      statIndex.textContent = `${currentIndex + 1} / ${total}`;
+      statScore.textContent = `${correctCount}`;
+      statAttempted.textContent = `${answeredIds.length} / ${MCQS.length}`;
 
-                // Update static question text
-                dom.cardQuestionText.textContent = q.question;
+      const pct = ((currentIndex + 1) / total) * 100;
+      progressFill.style.width = `${pct}%`;
+    }
 
-                // Update 4 static option buttons without destroying DOM nodes
-                for (let i = 0; i < 4; i++) {
-                    const btn = dom.optButtons[i];
-                    dom.optLabels[i].textContent = q.options[i];
-                    btn.classList.remove("state-correct", "state-wrong", "state-dimmed");
+    function renderQuestion() {
+      const item = filteredQuestions[currentIndex];
+      if (!item) return;
 
-                    if (hasAnswered) {
-                        btn.disabled = true;
-                        if (i === q.answer) {
-                            btn.classList.add("state-correct");
-                        } else if (i === chosenIdx) {
-                            btn.classList.add("state-wrong");
-                        } else {
-                            btn.classList.add("state-dimmed");
-                        }
-                    } else {
-                        btn.disabled = false;
-                    }
-                }
+      qUnitBadge.textContent = item.unitTitle;
+      qTypeBadge.textContent = `${item.type} • Q${item.id}`;
+      qText.textContent = `${item.id}. ${item.q}`;
 
-                // Update static explanation panel
-                if (hasAnswered) {
-                    dom.cardExplanationPanel.classList.add("visible");
-                    dom.cardExplanationPanel.classList.toggle("is-right", isRight);
-                    dom.cardExplanationPanel.classList.toggle("is-wrong", !isRight);
+      const chosen = userAnswers[item.id];
+      const isAnswered = chosen !== undefined;
 
-                    if (isRight) {
-                        dom.expVerdictText.textContent = "✓ Correct Answer";
-                        dom.expVerdictText.className = "exp-verdict-right";
-                    } else {
-                        dom.expVerdictText.textContent = "✕ Wrong • Correct: " + LETTERS[q.answer];
-                        dom.expVerdictText.className = "exp-verdict-wrong";
-                    }
-                    dom.expBodyText.textContent = q.rationale;
-                } else {
-                    dom.cardExplanationPanel.classList.remove("visible", "is-right", "is-wrong");
-                    dom.expVerdictText.textContent = "";
-                    dom.expBodyText.textContent = "";
-                }
+      optButtons.forEach((btn, idx) => {
+        optTexts[idx].textContent = item.opts[idx];
+        btn.classList.remove("correct", "wrong");
 
-                // Update bottom navigation buttons
-                dom.prevQuestionBtn.disabled = currentPos === 0;
-                dom.openGridBtn.textContent = activeUnit === "ALL"
-                    ? "1–60 Grid"
-                    : "1–" + list.length + " Grid";
-                dom.nextQuestionBtn.textContent = currentPos === list.length - 1
-                    ? "Review Grid ▦"
-                    : "Next Question →";
+        if (isAnswered) {
+          if (idx === item.ans) {
+            btn.classList.add("correct");
+          } else if (idx === chosen) {
+            btn.classList.add("wrong");
+          }
+        }
+      });
 
-                updateTopStatus();
-            }
+      if (isAnswered) {
+        expBody.textContent = item.exp;
+        expRef.textContent = item.ref;
+        expBox.classList.add("visible");
+      } else {
+        expBox.classList.remove("visible");
+      }
 
-            function scrollToCardTop() {
-                const y = dom.questionCard.getBoundingClientRect().top + window.pageYOffset - 115;
-                window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-            }
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === filteredQuestions.length - 1;
+      gridBtn.textContent = `Grid (${currentIndex + 1}/${filteredQuestions.length})`;
 
-            // Attach static option button listeners once
-            dom.optButtons.forEach(function (btn) {
-                btn.addEventListener("click", function () {
-                    const list = getVisibleQuestions();
-                    const q = list[currentPos];
-                    if (!q || userAnswers[q.id] !== undefined) return;
+      updateStats();
+    }
 
-                    const selectedIndex = Number(btn.getAttribute("data-index"));
-                    userAnswers[q.id] = selectedIndex;
-                    renderQuestion();
-                });
-            });
+    // Handle Option Tap
+    optButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = filteredQuestions[currentIndex];
+        if (!item) return;
 
-            // Previous & Next Question navigation listeners
-            dom.prevQuestionBtn.addEventListener("click", function () {
-                if (currentPos > 0) {
-                    currentPos--;
-                    renderQuestion();
-                    scrollToCardTop();
-                }
-            });
+        // Allow direct selection once per question
+        if (userAnswers[item.id] !== undefined) return;
 
-            dom.nextQuestionBtn.addEventListener("click", function () {
-                const list = getVisibleQuestions();
-                if (currentPos < list.length - 1) {
-                    currentPos++;
-                    renderQuestion();
-                    scrollToCardTop();
-                } else {
-                    openQuestionGrid();
-                }
-            });
+        const selectedIdx = Number(btn.getAttribute("data-opt"));
+        userAnswers[item.id] = selectedIdx;
+        renderQuestion();
+      });
+    });
 
-            // Unit Filter Pill listeners
-            dom.unitPillsContainer.addEventListener("click", function (event) {
-                const pill = event.target.closest(".unit-pill");
-                if (!pill) return;
+    // Previous & Next Navigation
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
 
-                activeUnit = pill.getAttribute("data-unit") || "ALL";
-                currentPos = 0;
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
 
-                const allPills = dom.unitPillsContainer.querySelectorAll(".unit-pill");
-                allPills.forEach(function (p) {
-                    p.classList.toggle("active", p === pill);
-                });
+    // Unit Filter Tabs
+    unitTabs.addEventListener("click", (e) => {
+      const pill = e.target.closest(".unit-pill");
+      if (!pill) return;
 
-                renderQuestion();
-                scrollToCardTop();
-            });
+      unitTabs.querySelectorAll(".unit-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
 
-            // 1–60 Grid Modal listeners
-            function openQuestionGrid() {
-                const list = getVisibleQuestions();
-                dom.gridModalTitle.textContent = activeUnit === "ALL"
-                    ? "Jump to Question (1–60)"
-                    : activeUnit + " Questions (1–" + list.length + ")";
+      const selectedUnit = pill.getAttribute("data-unit");
+      if (selectedUnit === "ALL") {
+        filteredQuestions = [...MCQS];
+      } else {
+        filteredQuestions = MCQS.filter((q) => q.unit === selectedUnit);
+      }
 
-                dom.numbersGridContainer.innerHTML = "";
+      currentIndex = 0;
+      renderQuestion();
+    });
 
-                list.forEach(function (q, idx) {
-                    const numBtn = document.createElement("button");
-                    numBtn.type = "button";
-                    numBtn.className = "grid-num-btn";
-                    numBtn.textContent = activeUnit === "ALL" ? String(q.id) : String(idx + 1);
+    // Grid Jumper Modal
+    function openGridModal() {
+      gridBody.innerHTML = "";
+      filteredQuestions.forEach((item, idx) => {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "grid-num";
+        cell.textContent = item.id;
 
-                    if (idx === currentPos) {
-                        numBtn.classList.add("is-current");
-                    } else if (userAnswers[q.id] !== undefined) {
-                        if (userAnswers[q.id] === q.answer) {
-                            numBtn.classList.add("is-correct");
-                        } else {
-                            numBtn.classList.add("is-wrong");
-                        }
-                    }
+        if (idx === currentIndex) {
+          cell.classList.add("current");
+        }
+        if (userAnswers[item.id] !== undefined) {
+          if (userAnswers[item.id] === item.ans) {
+            cell.classList.add("done-correct");
+          } else {
+            cell.classList.add("done-wrong");
+          }
+        }
 
-                    numBtn.addEventListener("click", function () {
-                        currentPos = idx;
-                        dom.gridModal.classList.remove("open");
-                        renderQuestion();
-                        scrollToCardTop();
-                    });
+        cell.addEventListener("click", () => {
+          currentIndex = idx;
+          renderQuestion();
+          gridModal.classList.remove("open");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
 
-                    dom.numbersGridContainer.appendChild(numBtn);
-                });
+        gridBody.appendChild(cell);
+      });
 
-                dom.gridModal.classList.add("open");
-            }
+      gridModal.classList.add("open");
+    }
 
-            dom.openGridBtn.addEventListener("click", openQuestionGrid);
-            dom.closeGridBtn.addEventListener("click", function () {
-                dom.gridModal.classList.remove("open");
-            });
-            dom.gridModal.addEventListener("click", function (event) {
-                if (event.target === dom.gridModal) {
-                    dom.gridModal.classList.remove("open");
-                }
-            });
+    gridBtn.addEventListener("click", openGridModal);
+    closeModalBtn.addEventListener("click", () => gridModal.classList.remove("open"));
+    gridModal.addEventListener("click", (e) => {
+      if (e.target === gridModal) {
+        gridModal.classList.remove("open");
+      }
+    });
 
-            // Light / Dark Mode toggle
-            dom.themeToggleBtn.addEventListener("click", function () {
-                const isDark = document.body.classList.toggle("dark-mode");
-                dom.themeToggleBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
-                try {
-                    localStorage.setItem("mk_study_hub_theme", isDark ? "dark" : "light");
-                } catch (e) {}
-            });
+    // Dark Mode Toggle
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeBtn.textContent = document.body.classList.contains("dark") ? "Light" : "Dark";
+    });
 
-            // Reset confirmation flow
-            dom.resetOpenBtn.addEventListener("click", function () {
-                dom.resetConfirmBar.classList.add("visible");
-            });
-            dom.resetCancelBtn.addEventListener("click", function () {
-                dom.resetConfirmBar.classList.remove("visible");
-            });
-            dom.resetConfirmBtn.addEventListener("click", function () {
-                userAnswers = {};
-                currentPos = 0;
-                dom.resetConfirmBar.classList.remove("visible");
-                renderQuestion();
-                scrollToCardTop();
-            });
+    // Reset Progress
+    resetBtn.addEventListener("click", () => {
+      userAnswers = {};
+      currentIndex = 0;
+      renderQuestion();
+    });
 
-            // Restore saved theme and render Q1 immediately
-            try {
-                if (localStorage.getItem("mk_study_hub_theme") === "dark") {
-                    document.body.classList.add("dark-mode");
-                    dom.themeToggleBtn.textContent = "☀️ Light";
-                }
-            } catch (e) {}
-
-            renderQuestion();
-        })();
-    </script>
+    // Initial Render
+    renderQuestion();
+  </script>
 </body>
 </html>
