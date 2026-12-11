@@ -158,28 +158,28 @@
     /* Glass KPI Strip */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
     }
 
     .kpi-card {
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 12px;
-      padding: 7px 4px;
+      padding: 7px 6px;
       text-align: center;
     }
 
     .kpi-label {
-      font-size: 0.58rem;
+      font-size: 0.62rem;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       opacity: 0.88;
       font-weight: 700;
     }
 
     .kpi-val {
-      font-size: 0.92rem;
+      font-size: 0.98rem;
       font-weight: 800;
       margin-top: 1px;
     }
@@ -945,10 +945,6 @@
         <div class="kpi-card">
           <div class="kpi-label">Solved</div>
           <div class="kpi-val" id="statAttempted">0 / 60</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Attempts</div>
-          <div class="kpi-val" id="statAttempts">0</div>
         </div>
       </div>
     </div>
@@ -2082,26 +2078,18 @@
       }
     ];
 
-    // CounterAPI v2 Config (replace workspace/name with your CounterAPI setup)
-    const COUNTER_WORKSPACE = "mk-study-hub";
-    const COUNTER_NAME = "pharma-60-attempts";
-    const COUNTER_API_BASE = "https://api.counterapi.dev/v2";
-    const LOCAL_ATTEMPTS_KEY = "mk_pharma60_attempts_v1";
-
     // State
     let activeUnitFilter = "ALL";
     let filteredQuestions = [...MCQS];
     let currentIndex = 0;
     let userAnswers = {}; // { [questionId]: selectedOptionIndex }
     let shownUnitPopups = {}; // tracks which units already triggered auto-popup
-    let attemptCountedThisSession = false;
 
     // DOM References
     const statIndex = document.getElementById("statIndex");
     const statScore = document.getElementById("statScore");
     const statAccuracy = document.getElementById("statAccuracy");
     const statAttempted = document.getElementById("statAttempted");
-    const statAttempts = document.getElementById("statAttempts");
     const progressLabel = document.getElementById("progressLabel");
     const progressPctText = document.getElementById("progressPctText");
     const progressFill = document.getElementById("progressFill");
@@ -2151,45 +2139,6 @@
     const rmMiniList = document.getElementById("rmMiniList");
     const rmCloseBtn = document.getElementById("rmCloseBtn");
     const rmContinueBtn = document.getElementById("rmContinueBtn");
-
-    function getLocalAttempts() {
-      return Number(localStorage.getItem(LOCAL_ATTEMPTS_KEY) || "0");
-    }
-
-    function setLocalAttempts(val) {
-      localStorage.setItem(LOCAL_ATTEMPTS_KEY, String(val));
-    }
-
-    async function syncAttemptCounter(increment = false) {
-      if (increment) {
-        setLocalAttempts(getLocalAttempts() + 1);
-      }
-      if (statAttempts) {
-        statAttempts.textContent = String(getLocalAttempts());
-      }
-
-      try {
-        const endpoint = increment
-          ? `${COUNTER_API_BASE}/${encodeURIComponent(COUNTER_WORKSPACE)}/${encodeURIComponent(COUNTER_NAME)}/up`
-          : `${COUNTER_API_BASE}/${encodeURIComponent(COUNTER_WORKSPACE)}/${encodeURIComponent(COUNTER_NAME)}/`;
-
-        const res = await fetch(endpoint);
-        if (!res.ok) return;
-        const payload = await res.json();
-
-        const countVal =
-          payload?.data?.up_count ??
-          payload?.data?.value ??
-          payload?.value;
-
-        if (typeof countVal === "number" && statAttempts) {
-          setLocalAttempts(countVal);
-          statAttempts.textContent = String(countVal);
-        }
-      } catch (err) {
-        // Keep UI working smoothly if offline or rate-limited
-      }
-    }
 
     function getGradeInfo(pct) {
       if (pct >= 85) {
@@ -2509,16 +2458,10 @@
         userAnswers[item.id] = selectedIdx;
         renderQuestion(false);
 
+        // Automatically show Chapter Result or Final Result when chapter / all 60 complete
         const overall = getOverallStats();
         const unitStat = getUnitStats(item.unit);
 
-        // Count 1 attempt per session as soon as ANY 1 chapter (12 MCQs) or all 60 MCQs are completed
-        if ((unitStat.done || overall.allDone) && !attemptCountedThisSession) {
-          attemptCountedThisSession = true;
-          syncAttemptCounter(true);
-        }
-
-        // Show Chapter Result or Final Result modal
         if (overall.allDone) {
           setTimeout(() => openChapterOrFinalModal(item.unit, true), 450);
         } else if (unitStat.done && !shownUnitPopups[item.unit]) {
@@ -2546,10 +2489,6 @@
 
       if (isLastInView) {
         const overall = getOverallStats();
-        if (overall.allDone && !attemptCountedThisSession) {
-          attemptCountedThisSession = true;
-          syncAttemptCounter(true);
-        }
         if (activeUnitFilter === "ALL") {
           openChapterOrFinalModal(item.unit, overall.allDone);
         } else {
@@ -2657,14 +2596,12 @@
     resetBtn.addEventListener("click", () => {
       userAnswers = {};
       shownUnitPopups = {};
-      attemptCountedThisSession = false;
       currentIndex = 0;
       renderQuestion(true);
     });
 
-    // Initial Render & Counter Sync
+    // Initial Render
     renderQuestion(false);
-    syncAttemptCounter(false);
   </script>
 </body>
 </html>
