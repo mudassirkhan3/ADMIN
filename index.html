@@ -6,47 +6,53 @@
   <title>MK Study Hub by Mudassir Khan | UHS BSN Sem 3 Pharmacology VVVIP 60 MCQs</title>
   <style>
     :root {
-      --bg: #eef2f6;
+      --bg: #f4f7fb;
       --surface: #ffffff;
       --surface-alt: #f8fafc;
       --text: #0f172a;
       --text-muted: #475569;
       --border: #e2e8f0;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
-      --accent: #0284c7;
-      --accent-soft: #e0f2fe;
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-soft: #ccfbf1;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
       --correct-bg: #dcfce7;
       --correct-border: #16a34a;
       --correct-text: #14532d;
       --wrong-bg: #fee2e2;
       --wrong-border: #dc2626;
       --wrong-text: #7f1d1d;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.14);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(13, 148, 136, 0.16);
     }
 
     body.dark {
-      --bg: #070d1a;
-      --surface: #111c30;
-      --surface-alt: #0b1324;
+      --bg: #060b16;
+      --surface: #0f172a;
+      --surface-alt: #162036;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --border: #1e293b;
       --primary: #14b8a6;
       --primary-dark: #0d9488;
-      --primary-light: #134e4a;
+      --primary-soft: #115e59;
       --accent: #38bdf8;
       --accent-soft: #0c4a6e;
+      --gold: #fbbf24;
+      --gold-soft: #451a03;
       --correct-bg: #052e16;
       --correct-border: #22c55e;
       --correct-text: #dcfce7;
       --wrong-bg: #450a0a;
       --wrong-border: #f87171;
       --wrong-text: #fee2e2;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.65);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.65);
     }
 
     * {
@@ -61,120 +67,152 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 96px;
+      padding-bottom: 100px;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Header */
-    .topbar {
-      background: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #1d4ed8 100%);
+    /* Premium Hero Header */
+    .hero-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 52%, #1e40af 100%);
       color: #ffffff;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.25);
+      padding: 16px 16px 22px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 8px 24px rgba(3, 105, 161, 0.25);
     }
 
-    .topbar-inner {
+    .hero-inner {
       max-width: 820px;
       margin: 0 auto;
+    }
+
+    .hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
+      line-height: 1.2;
     }
 
     .brand-sub {
       font-size: 0.74rem;
-      opacity: 0.92;
+      opacity: 0.9;
       font-weight: 600;
+      margin-top: 2px;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.34);
+    .top-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       color: #ffffff;
-      padding: 6px 10px;
-      border-radius: 9px;
-      font-size: 0.78rem;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .icon-btn.highlight {
+    .top-btn.accent-pill {
       background: #ffffff;
       color: #0f766e;
       border-color: #ffffff;
     }
 
-    .icon-btn:active {
+    .top-btn:active {
       transform: scale(0.96);
     }
 
-    /* Container */
+    /* Glass KPI Strip inside Hero */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 9px 10px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .kpi-label {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.88;
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Main Container */
     .container {
       max-width: 820px;
       margin: 0 auto;
       padding: 14px 14px 24px;
     }
 
-    /* Stats Strip */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 520px) {
-      .stats-bar {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 9px 10px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-label {
-      font-size: 0.68rem;
+    /* Unit Filter Bar */
+    .unit-bar-label {
+      font-size: 0.72rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--text-muted);
-      font-weight: 800;
+      margin-bottom: 6px;
+      padding-left: 2px;
     }
 
-    .stat-val {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: 2px;
-    }
-
-    /* Unit Filter Tabs */
     .unit-tabs {
       display: flex;
-      gap: 7px;
+      gap: 8px;
       overflow-x: auto;
       padding-bottom: 8px;
       margin-bottom: 10px;
@@ -190,11 +228,24 @@
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 999px;
+      padding: 8px 14px;
+      border-radius: 12px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .unit-pill .pill-count {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
     }
 
     .unit-pill.active {
@@ -203,7 +254,22 @@
       border-color: var(--primary);
     }
 
+    .unit-pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
     /* Progress Bar */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
     .progress-wrap {
       width: 100%;
       height: 8px;
@@ -216,7 +282,8 @@
     .progress-fill {
       height: 100%;
       width: 1.66%;
-      background: linear-gradient(90deg, #0f766e, #0284c7, #2563eb);
+      background: linear-gradient(90deg, #0d9488, #2563eb);
+      border-radius: 999px;
       transition: width 0.25s ease;
     }
 
@@ -224,10 +291,11 @@
     .q-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      border-top: 4px solid var(--primary);
+      border-radius: 20px;
+      padding: 20px 16px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
     }
 
     .q-meta {
@@ -236,15 +304,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .q-badge {
-      background: var(--primary-light);
+      background: var(--primary-soft);
       color: var(--primary-dark);
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 800;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
     }
 
@@ -254,27 +322,26 @@
 
     .q-type {
       font-size: 0.73rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
       border-radius: 999px;
     }
 
     .q-text {
-      font-size: 1.03rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 16px;
-      line-height: 1.56;
+      margin-bottom: 18px;
+      line-height: 1.58;
     }
 
     /* Options List */
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .opt-btn {
@@ -282,16 +349,16 @@
       text-align: left;
       background: var(--surface-alt);
       border: 2px solid var(--border);
-      border-radius: 13px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 13px 14px;
       color: var(--text);
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: flex-start;
-      gap: 11px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      gap: 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
     }
 
     .opt-btn:active {
@@ -299,22 +366,22 @@
     }
 
     .opt-letter {
-      flex: 0 0 28px;
-      height: 28px;
-      border-radius: 8px;
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 9px;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--primary);
     }
 
     .opt-text {
       flex: 1;
-      padding-top: 2px;
+      padding-top: 3px;
     }
 
     .opt-btn.correct {
@@ -343,11 +410,12 @@
 
     /* Explanation Box */
     .exp-box {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 13px;
+      margin-top: 18px;
+      padding: 15px;
+      border-radius: 14px;
       background: var(--surface-alt);
-      border-left: 4px solid var(--primary);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
       display: none;
     }
 
@@ -356,34 +424,34 @@
     }
 
     .exp-title {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--primary);
-      margin-bottom: 5px;
-      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
     }
 
     .exp-body {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text);
-      line-height: 1.52;
+      line-height: 1.54;
     }
 
     .exp-ref {
-      margin-top: 7px;
+      margin-top: 8px;
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--text-muted);
     }
 
-    /* Unit & Final Scorecard Section */
+    /* Unit & Final Result Dashboard */
     .results-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px 16px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-md);
     }
 
     .results-panel.grand-complete {
@@ -396,7 +464,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
@@ -408,8 +476,15 @@
       color: var(--text);
     }
 
+    .results-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
     .results-pill {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       padding: 5px 12px;
       border-radius: 999px;
@@ -423,14 +498,15 @@
       border: 1px solid var(--correct-border);
     }
 
-    /* Grand Summary Banner (Visible when all 60 MCQs solved) */
+    /* Final Grand Result Banner (Revealed automatically once all 60 MCQs are solved) */
     .grand-banner {
       display: none;
-      background: linear-gradient(135deg, rgba(15, 118, 110, 0.14), rgba(2, 132, 199, 0.14));
-      border: 1px solid var(--primary);
-      border-radius: 14px;
-      padding: 14px 16px;
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px 16px;
       margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.28);
     }
 
     .grand-banner.show {
@@ -443,45 +519,59 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .grand-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      font-weight: 800;
+      opacity: 0.9;
     }
 
     .grand-heading {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--primary);
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-top: 2px;
     }
 
     .grade-badge {
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 12px;
+      background: #ffffff;
+      color: #0f766e;
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 6px 14px;
       border-radius: 999px;
     }
 
     .grand-summary-text {
       font-size: 0.9rem;
-      color: var(--text);
+      line-height: 1.5;
+      opacity: 0.95;
     }
 
     /* Unit Breakdown Cards */
     .unit-scores-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 11px;
     }
 
     .unit-score-card {
       background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      transition: border-color 0.2s ease;
     }
 
     .unit-score-card.active-unit {
       border-color: var(--primary);
+    }
+
+    .unit-score-card.unit-finished {
+      border-color: var(--correct-border);
     }
 
     .usc-top {
@@ -489,19 +579,19 @@
       justify-content: space-between;
       align-items: center;
       gap: 6px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .usc-name {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: var(--text);
     }
 
     .usc-status {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: var(--border);
       color: var(--text-muted);
@@ -512,16 +602,28 @@
       color: var(--correct-text);
     }
 
+    .usc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
     .usc-metric {
-      font-size: 0.96rem;
-      font-weight: 800;
+      font-size: 1.05rem;
+      font-weight: 900;
       color: var(--primary);
-      margin-bottom: 7px;
+    }
+
+    .usc-sub {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
     .usc-bar {
       width: 100%;
-      height: 6px;
+      height: 7px;
       background: var(--border);
       border-radius: 999px;
       overflow: hidden;
@@ -530,7 +632,8 @@
     .usc-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #0f766e, #0284c7);
+      background: linear-gradient(90deg, #0d9488, #2563eb);
+      border-radius: 999px;
       transition: width 0.25s ease;
     }
 
@@ -544,7 +647,7 @@
       border-top: 1px solid var(--border);
       padding: 10px 14px;
       z-index: 45;
-      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.09);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
     }
 
     .bottom-inner {
@@ -558,7 +661,7 @@
 
     .nav-btn {
       border: none;
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 12px 14px;
       font-size: 0.92rem;
       font-weight: 800;
@@ -574,12 +677,12 @@
     .nav-grid {
       background: var(--surface-alt);
       color: var(--primary);
-      border: 1px solid var(--primary);
+      border: 1.5px solid var(--primary);
       padding: 12px 13px;
     }
 
     .nav-next {
-      background: var(--primary);
+      background: linear-gradient(135deg, #0d9488, #0284c7);
       color: #ffffff;
     }
 
@@ -592,7 +695,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.68);
+      background: rgba(15, 23, 42, 0.7);
       z-index: 60;
       display: none;
       align-items: center;
@@ -607,7 +710,7 @@
     .modal-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       width: 100%;
       max-width: 480px;
       max-height: 82vh;
@@ -617,7 +720,7 @@
     }
 
     .modal-head {
-      padding: 14px 16px;
+      padding: 15px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -629,8 +732,8 @@
       background: var(--surface-alt);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 5px 11px;
+      border-radius: 9px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -645,7 +748,7 @@
 
     .grid-num {
       aspect-ratio: 1;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
@@ -655,7 +758,7 @@
     }
 
     .grid-num.current {
-      outline: 2px solid var(--accent);
+      outline: 2.5px solid var(--accent);
     }
 
     .grid-num.done-correct {
@@ -681,52 +784,80 @@
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div>
-        <div class="brand-title">MK Study Hub by Mudassir Khan</div>
-        <div class="brand-sub">UHS BSN Sem 3 • Pharmacology VVVIP 60 MCQs</div>
+  <!-- Premium Hero Header + Live KPI Strip -->
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="brand-wrap">
+          <div class="brand-logo">MK</div>
+          <div>
+            <div class="brand-title">MK Study Hub by Mudassir Khan</div>
+            <div class="brand-sub">UHS BSN Sem 3 • Pharmacology VVVIP 60 MCQs</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="top-btn accent-pill" id="resultsJumpBtn">Results</button>
+          <button type="button" class="top-btn" id="resetBtn">Reset</button>
+          <button type="button" class="top-btn" id="themeBtn">Dark</button>
+        </div>
       </div>
-      <div class="top-actions">
-        <button type="button" class="icon-btn highlight" id="resultsJumpBtn">Unit Results</button>
-        <button type="button" class="icon-btn" id="resetBtn">Reset</button>
-        <button type="button" class="icon-btn" id="themeBtn">Dark</button>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Current</div>
+          <div class="kpi-val" id="statIndex">1 / 60</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Score</div>
+          <div class="kpi-val" id="statScore">0 / 60</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Accuracy</div>
+          <div class="kpi-val" id="statAccuracy">0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Solved</div>
+          <div class="kpi-val" id="statAttempted">0 / 60</div>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Live Score & Progress Stats -->
-    <section class="stats-bar">
-      <div class="stat-box">
-        <div class="stat-label">Question</div>
-        <div class="stat-val" id="statIndex">1 / 60</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Total Score</div>
-        <div class="stat-val" id="statScore">0 / 60</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Accuracy</div>
-        <div class="stat-val" id="statAccuracy">0%</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Attempted</div>
-        <div class="stat-val" id="statAttempted">0 / 60</div>
-      </div>
-    </section>
-
     <!-- Unit Filter Pills -->
+    <div class="unit-bar-label">Select Curriculum Unit</div>
     <nav class="unit-tabs" id="unitTabs">
-      <button type="button" class="unit-pill active" data-unit="ALL">All (60)</button>
-      <button type="button" class="unit-pill" data-unit="1">Unit I: Intro (12)</button>
-      <button type="button" class="unit-pill" data-unit="2">Unit II: Anti-Infectives (12)</button>
-      <button type="button" class="unit-pill" data-unit="3">Unit III: GI Drugs (12)</button>
-      <button type="button" class="unit-pill" data-unit="4">Unit IV: Hematology (12)</button>
-      <button type="button" class="unit-pill" data-unit="5">Unit V: Anti-Neoplastic (12)</button>
+      <button type="button" class="unit-pill active" data-unit="ALL">
+        <span>All Units</span>
+        <span class="pill-count">60</span>
+      </button>
+      <button type="button" class="unit-pill" data-unit="1">
+        <span>Unit I: Intro</span>
+        <span class="pill-count">12</span>
+      </button>
+      <button type="button" class="unit-pill" data-unit="2">
+        <span>Unit II: Anti-Infectives</span>
+        <span class="pill-count">12</span>
+      </button>
+      <button type="button" class="unit-pill" data-unit="3">
+        <span>Unit III: GI Drugs</span>
+        <span class="pill-count">12</span>
+      </button>
+      <button type="button" class="unit-pill" data-unit="4">
+        <span>Unit IV: Hematology</span>
+        <span class="pill-count">12</span>
+      </button>
+      <button type="button" class="unit-pill" data-unit="5">
+        <span>Unit V: Anti-Neoplastic</span>
+        <span class="pill-count">12</span>
+      </button>
     </nav>
 
     <!-- Progress Bar -->
+    <div class="progress-header">
+      <span id="progressLabel">Progress in View</span>
+      <span id="progressPctText">2%</span>
+    </div>
     <div class="progress-wrap">
       <div class="progress-fill" id="progressFill"></div>
     </div>
@@ -766,37 +897,43 @@
       </div>
     </article>
 
-    <!-- Unit-Wise & Final Exam Result Dashboard -->
+    <!-- Unit-Wise & Final Complete Result Dashboard -->
     <section class="results-panel" id="resultsPanel">
       <div class="results-header">
-        <div class="results-title" id="resultsHeading">Unit-Wise Performance Tracker</div>
-        <span class="results-pill" id="resultsStatusPill">In Progress • 0/60 Solved</span>
+        <div>
+          <div class="results-title" id="resultsHeading">Unit-Wise Performance Scorecard</div>
+          <div class="results-subtitle" id="resultsSubheading">Live score per unit • Final certificate unlocks when all 60 MCQs are solved</div>
+        </div>
+        <span class="results-pill" id="resultsStatusPill">0 / 60 Solved</span>
       </div>
 
       <!-- Grand Result Banner (Revealed automatically once all 60 MCQs are solved) -->
       <div class="grand-banner" id="grandBanner">
         <div class="grand-top">
-          <div class="grand-heading" id="grandScoreTitle">Final UHS Practice Result: 0 / 60 (0%)</div>
+          <div>
+            <div class="grand-kicker">Official Practice Scorecard • All 60 MCQs Completed</div>
+            <div class="grand-heading" id="grandScoreTitle">Final Score: 0 / 60 (0%)</div>
+          </div>
           <span class="grade-badge" id="grandGradeBadge">Distinction</span>
         </div>
         <p class="grand-summary-text" id="grandSummaryText"></p>
       </div>
 
-      <!-- 5-Unit Score Breakdown -->
+      <!-- 5-Unit Live Score Cards -->
       <div class="unit-scores-grid" id="unitScoresGrid"></div>
     </section>
 
     <div class="footer-credit">
-      Prepared by Mudassir Khan • MK Study Hub • Aligned with UHS Curriculum, Lippincott (8th Ed.) &amp; Katzung (14th Ed.)
+      Prepared by Mudassir Khan • MK Study Hub • UHS BSN 3rd Semester Pharmacology • Lippincott (8th Ed.) &amp; Katzung (14th Ed.)
     </div>
   </main>
 
   <!-- Fixed Bottom Thumb Navigation -->
   <footer class="bottom-nav">
     <div class="bottom-inner">
-      <button type="button" class="nav-btn nav-prev" id="prevBtn">← Previous</button>
-      <button type="button" class="nav-btn nav-grid" id="gridBtn">Grid 1–60</button>
-      <button type="button" class="nav-btn nav-next" id="nextBtn">Next Question →</button>
+      <button type="button" class="nav-btn nav-prev" id="prevBtn">← Prev</button>
+      <button type="button" class="nav-btn nav-grid" id="gridBtn">1 / 60</button>
+      <button type="button" class="nav-btn nav-next" id="nextBtn">Next →</button>
     </div>
   </footer>
 
@@ -813,9 +950,9 @@
 
   <script>
     const UNITS = [
-      { id: "1", shortName: "Unit I: Intro", fullName: "Unit I • Introduction to Pharmacology" },
+      { id: "1", shortName: "Unit I: Intro to Pharma", fullName: "Unit I • Introduction to Pharmacology" },
       { id: "2", shortName: "Unit II: Anti-Infectives", fullName: "Unit II • Anti-Infective Pharmacology" },
-      { id: "3", shortName: "Unit III: GI Drugs", fullName: "Unit III • Gastrointestinal Pharmacology" },
+      { id: "3", shortName: "Unit III: GI System", fullName: "Unit III • Gastrointestinal Pharmacology" },
       { id: "4", shortName: "Unit IV: Hematology", fullName: "Unit IV • Hematology Pharmacology" },
       { id: "5", shortName: "Unit V: Anti-Neoplastic", fullName: "Unit V • Anti-Neoplastic Pharmacology" }
     ];
@@ -1197,7 +1334,7 @@
         unit: "2",
         unitTitle: "Unit II • Anti-Infective Pharmacology",
         type: "Core Concept",
-        q: "Which pair of antibacterial classes are both concentration-dependent bactericidal inhibitors of protein synthesis that act at the 30S and 50S ribosomal subunits respectively, though macrolides are typically bacteriostatic?",
+        q: "Which pair of antibacterial classes are both inhibitors of protein synthesis that act at the 30S and 50S ribosomal subunits respectively, where aminoglycosides are bactericidal and macrolides are typically bacteriostatic?",
         opts: [
           "Aminoglycosides (30S) and Macrolides (50S)",
           "Penicillins (30S) and Cephalosporins (50S)",
@@ -1803,6 +1940,8 @@
     const statScore = document.getElementById("statScore");
     const statAccuracy = document.getElementById("statAccuracy");
     const statAttempted = document.getElementById("statAttempted");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressPctText = document.getElementById("progressPctText");
     const progressFill = document.getElementById("progressFill");
     const qUnitBadge = document.getElementById("qUnitBadge");
     const qTypeBadge = document.getElementById("qTypeBadge");
@@ -1830,6 +1969,7 @@
     const resultsJumpBtn = document.getElementById("resultsJumpBtn");
     const resultsPanel = document.getElementById("resultsPanel");
     const resultsHeading = document.getElementById("resultsHeading");
+    const resultsSubheading = document.getElementById("resultsSubheading");
     const resultsStatusPill = document.getElementById("resultsStatusPill");
     const grandBanner = document.getElementById("grandBanner");
     const grandScoreTitle = document.getElementById("grandScoreTitle");
@@ -1841,24 +1981,24 @@
       if (pct >= 85) {
         return {
           label: "A+ Distinction",
-          msg: "Outstanding mastery across UHS BSN Semester 3 Pharmacology! Your clinical reasoning and drug-mechanism recall are exam-ready."
+          msg: "Outstanding command of UHS BSN Semester 3 Pharmacology! Your clinical scenario analysis and mechanism recall are exam-ready."
         };
       }
       if (pct >= 70) {
         return {
           label: "A Strong Pass",
-          msg: "Strong command of high-yield clinical scenarios. Review any missed unit below to push your score above 85%."
+          msg: "Strong clinical reasoning across Units I–V. Review any missed unit cards below to push your final exam score above 85%."
         };
       }
       if (pct >= 50) {
         return {
-          label: "Pass • Needs Revision",
-          msg: "Solid foundation, though several clinical traps and adverse-effect mechanisms need reinforcement before UHS finals."
+          label: "Pass • Review Needed",
+          msg: "Solid baseline knowledge, though several adverse-effect mechanisms and drug interactions need targeted revision before finals."
         };
       }
       return {
-        label: "High-Yield Review Needed",
-        msg: "Focus on your lowest-scoring units using Lippincott (8th Ed.) and Katzung (14th Ed.), then re-attempt for a higher score."
+        label: "High-Yield Revision",
+        msg: "Use the unit breakdown below to revise your lowest-scoring units from Lippincott (8th Ed.) & Katzung (14th Ed.), then re-attempt."
       };
     }
 
@@ -1877,27 +2017,27 @@
       const allSolved = totalSolved === MCQS.length;
       const overallPct = totalSolved > 0 ? Math.round((totalCorrect / MCQS.length) * 100) : 0;
 
-      // Update panel header & grand banner
       if (allSolved) {
         resultsPanel.classList.add("grand-complete");
         resultsHeading.textContent = "Final Complete Exam Result (All 60 MCQs Solved)";
+        resultsSubheading.textContent = "Complete unit-by-unit breakdown and overall UHS practice score";
         resultsStatusPill.textContent = `Completed • ${totalCorrect} / 60 (${overallPct}%)`;
         resultsStatusPill.classList.add("complete");
 
         const grade = getGradeInfo(overallPct);
-        grandScoreTitle.textContent = `Final UHS Practice Result: ${totalCorrect} / 60 (${overallPct}%)`;
+        grandScoreTitle.textContent = `Final Score: ${totalCorrect} / 60 (${overallPct}%)`;
         grandGradeBadge.textContent = grade.label;
         grandSummaryText.textContent = grade.msg;
         grandBanner.classList.add("show");
       } else {
         resultsPanel.classList.remove("grand-complete");
-        resultsHeading.textContent = "Unit-Wise Result Tracker (Live per Unit)";
-        resultsStatusPill.textContent = `In Progress • ${totalSolved} / 60 Solved`;
+        resultsHeading.textContent = "Unit-Wise Performance Scorecard";
+        resultsSubheading.textContent = `Live score per unit • Solve remaining ${MCQS.length - totalSolved} MCQs to unlock final exam result`;
+        resultsStatusPill.textContent = `${totalSolved} / 60 Solved`;
         resultsStatusPill.classList.remove("complete");
         grandBanner.classList.remove("show");
       }
 
-      // Render each unit's live result card
       unitScoresGrid.innerHTML = "";
       UNITS.forEach((u) => {
         const unitItems = MCQS.filter((m) => m.unit === u.id);
@@ -1915,11 +2055,12 @@
         });
 
         const unitDone = unitSolved === unitCount;
-        const unitPctOfTotal = Math.round((unitCorrect / unitCount) * 100);
-        const barWidth = Math.round((unitCorrect / unitCount) * 100);
+        const unitPct = Math.round((unitCorrect / unitCount) * 100);
 
         const card = document.createElement("div");
-        card.className = "unit-score-card" + (activeUnitFilter === u.id ? " active-unit" : "");
+        card.className = "unit-score-card"
+          + (activeUnitFilter === u.id ? " active-unit" : "")
+          + (unitDone ? " unit-finished" : "");
 
         const topRow = document.createElement("div");
         topRow.className = "usc-top";
@@ -1930,25 +2071,35 @@
 
         const statusEl = document.createElement("span");
         statusEl.className = "usc-status" + (unitDone ? " done" : "");
-        statusEl.textContent = unitDone ? "Unit Complete" : `${unitSolved}/${unitCount} Done`;
+        statusEl.textContent = unitDone ? "Unit Complete" : `${unitSolved}/${unitCount} Solved`;
 
         topRow.appendChild(nameEl);
         topRow.appendChild(statusEl);
 
-        const metricEl = document.createElement("div");
+        const metricRow = document.createElement("div");
+        metricRow.className = "usc-row";
+
+        const metricEl = document.createElement("span");
         metricEl.className = "usc-metric";
-        metricEl.textContent = `${unitCorrect} / ${unitCount} (${unitPctOfTotal}%)`;
+        metricEl.textContent = `${unitCorrect} / ${unitCount} (${unitPct}%)`;
+
+        const subEl = document.createElement("span");
+        subEl.className = "usc-sub";
+        subEl.textContent = unitDone ? "100% Attempted" : `${unitCount - unitSolved} left`;
+
+        metricRow.appendChild(metricEl);
+        metricRow.appendChild(subEl);
 
         const barWrap = document.createElement("div");
         barWrap.className = "usc-bar";
 
         const barFill = document.createElement("div");
         barFill.className = "usc-bar-fill";
-        barFill.style.width = `${barWidth}%`;
+        barFill.style.width = `${unitPct}%`;
 
         barWrap.appendChild(barFill);
         card.appendChild(topRow);
-        card.appendChild(metricEl);
+        card.appendChild(metricRow);
         card.appendChild(barWrap);
         unitScoresGrid.appendChild(card);
       });
@@ -1975,7 +2126,11 @@
       statAccuracy.textContent = `${accuracy}%`;
       statAttempted.textContent = `${answeredIds.length} / ${MCQS.length}`;
 
-      const pct = ((currentIndex + 1) / total) * 100;
+      const pct = Math.round(((currentIndex + 1) / total) * 100);
+      progressLabel.textContent = activeUnitFilter === "ALL"
+        ? `Question ${currentIndex + 1} of ${total} (All Units)`
+        : `Unit ${activeUnitFilter} • Question ${currentIndex + 1} of ${total}`;
+      progressPctText.textContent = `${pct}%`;
       progressFill.style.width = `${pct}%`;
 
       renderUnitAndFinalResults();
@@ -2015,7 +2170,7 @@
 
       prevBtn.disabled = currentIndex === 0;
       nextBtn.disabled = currentIndex === filteredQuestions.length - 1;
-      gridBtn.textContent = `Grid (${currentIndex + 1}/${filteredQuestions.length})`;
+      gridBtn.textContent = `Grid ${currentIndex + 1}/${filteredQuestions.length}`;
 
       updateStats();
     }
@@ -2051,7 +2206,7 @@
       }
     });
 
-    // Scroll to Unit & Final Results
+    // Jump to Unit & Final Results
     resultsJumpBtn.addEventListener("click", () => {
       resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
     });
