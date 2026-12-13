@@ -3,774 +3,788 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>POV: Night Before Exam — Viral Reel</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800;900&display=swap');
+  <title>30 VVVIP MCQ Points | MK Study Hub by Mudassir Khan</title>
+  <meta name="description" content="30 Very Very Important Pharmacology MCQ Points across all 5 UHS BSN Semester 3 units based on Lippincott (8th Ed.) &amp; Katzung (14th Ed.) by Mudassir Khan." />
+  <meta name="theme-color" content="#0f766e" />
 
+  <style>
     :root {
-      --bg-1: #090d16;
-      --bg-2: #111827;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --done-bg: #dcfce7;
+      --done-border: #16a34a;
+      --done-text: #14532d;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark {
+      --bg: #060b16;
+      --surface: #0f172a;
+      --surface-alt: #162036;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --primary-soft: #115e59;
       --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.45);
-      --danger: #f43f5e;
-      --gold: #facc15;
-      --green: #10b981;
-      --card-bg: rgba(17, 24, 39, 0.72);
-      --border: rgba(255, 255, 255, 0.14);
+      --accent-soft: #0c4a6e;
+      --gold: #fbbf24;
+      --gold-soft: #451a03;
+      --done-bg: #052e16;
+      --done-border: #22c55e;
+      --done-text: #dcfce7;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.55);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background: #030508;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 55%, #1e40af 100%);
       color: #ffffff;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      padding: 16px 18px 18px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 8px 24px rgba(3, 105, 161, 0.26);
+    }
+
+    .hero-inner {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
       display: flex;
-      justify-content: center;
       align-items: center;
-      min-height: 100dvh;
-      overflow: hidden;
-    }
-
-    /* 9:16 Vertical Reel Container */
-    #reel-frame {
-      position: relative;
-      width: 100vw;
-      height: 100dvh;
-      max-width: 450px;
-      max-height: 850px;
-      background: radial-gradient(circle at 50% 20%, var(--bg-2), var(--bg-1));
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      padding: 22px 20px 28px;
-      transition: background 0.6s ease;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    @media (min-width: 500px) {
-      #reel-frame {
-        height: 92dvh;
-        border-radius: 28px;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.22;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      opacity: 0.92;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .top-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .top-btn.back-pill {
+      background: #ffffff;
+      color: #0f766e;
+      border-color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .hero-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .top-actions {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 8px;
+      }
+      .top-btn {
+        justify-content: center;
       }
     }
 
-    #bg-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Top Story Progress Bars */
-    .story-bars {
-      position: relative;
-      z-index: 10;
+    .stats-strip {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
-      margin-bottom: 14px;
-    }
-
-    .bar-track {
-      height: 4px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: #ffffff;
-      border-radius: 99px;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
-    }
-
-    /* Live Clock & Status HUD */
-    .hud-header {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 14px;
-    }
-
-    .clock-badge {
-      display: flex;
-      align-items: center;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.5px;
-      color: var(--gold);
     }
 
-    .live-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--danger);
-      box-shadow: 0 0 10px var(--danger);
-      animation: pulseDot 1s infinite;
-    }
-
-    .pov-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      padding: 4px 10px;
-      border-radius: 99px;
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-
-    /* Main Center Stage Card */
-    .stage-container {
-      position: relative;
-      z-index: 10;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      margin: 14px 0;
-    }
-
-    .stage-card {
-      width: 100%;
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 28px 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      transform: scale(0.94);
-      opacity: 0;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-    }
-
-    .stage-card.active {
-      transform: scale(1);
-      opacity: 1;
-    }
-
-    .stage-pill {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-      margin-bottom: 14px;
-    }
-
-    .emoji-hero {
-      font-size: 4.3rem;
-      line-height: 1.1;
-      margin-bottom: 14px;
-      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.45));
-      animation: floatEmoji 2.4s ease-in-out infinite;
-    }
-
-    .stage-title {
-      font-size: 1.65rem;
-      font-weight: 900;
-      line-height: 1.18;
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, #ffffff 30%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .stage-quote {
-      font-size: 1.05rem;
-      font-weight: 600;
-      line-height: 1.48;
-      color: #e2e8f0;
-      background: rgba(0, 0, 0, 0.32);
-      border-left: 3px solid var(--accent);
-      padding: 12px 14px;
+    .stat-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 12px;
-      text-align: left;
+      padding: 8px 10px;
+      text-align: center;
     }
 
-    /* Viral CTA Elements on Final Scene */
-    .cta-badges {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
+    .stat-lbl {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.88;
+      font-weight: 700;
     }
 
-    .cta-badges.show {
-      display: flex;
+    .stat-val {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-top: 2px;
     }
 
-    .cta-btn-mock {
-      background: linear-gradient(90deg, #f43f5e, #ec4899, #8b5cf6);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.95rem;
-      padding: 12px 16px;
-      border-radius: 14px;
-      box-shadow: 0 8px 25px rgba(244, 63, 94, 0.45);
-      animation: pulseCta 1.1s infinite alternate;
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
     }
 
-    /* Bottom Live Meters */
-    .meters-panel {
-      position: relative;
-      z-index: 10;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(14px);
+    .controls-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px 16px;
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      flex: 0 0 auto;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .points-list {
       display: flex;
       flex-direction: column;
       gap: 11px;
     }
 
-    .meter-row {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .meter-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: #cbd5e1;
-    }
-
-    .meter-track {
-      height: 9px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 5%;
-      border-radius: 99px;
-      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease;
-    }
-
-    .watermark {
-      position: relative;
-      z-index: 10;
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.55);
-      margin-top: 10px;
-      letter-spacing: 0.6px;
-    }
-
-    /* Setup & Countdown Overlay (Hidden during actual Reel playback) */
-    #setup-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 50;
-      background: rgba(6, 9, 19, 0.94);
-      backdrop-filter: blur(16px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 28px;
-      text-align: center;
-      gap: 16px;
-    }
-
-    #setup-overlay.hidden {
-      display: none;
-    }
-
-    .setup-title {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .setup-desc {
-      font-size: 0.9rem;
-      color: #94a3b8;
-      line-height: 1.5;
-    }
-
-    .handle-input {
-      width: 100%;
-      max-width: 280px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 700;
-      text-align: center;
-      outline: none;
-    }
-
-    .start-btn {
-      width: 100%;
-      max-width: 280px;
-      padding: 15px 20px;
-      border: none;
+    .point-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
       border-radius: 16px;
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      color: #fff;
-      font-size: 1.05rem;
+      padding: 15px 15px 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .point-card.mastered {
+      border-left-color: var(--done-border);
+      background: var(--surface-alt);
+    }
+
+    .point-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .point-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .point-num-badge {
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.73rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+
+    .point-unit-badge {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    body.dark .point-unit-badge {
+      color: #5eead4;
+    }
+
+    .master-btn {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.4);
     }
 
-    #countdown-num {
-      font-size: 5.5rem;
-      font-weight: 900;
-      color: var(--gold);
-      text-shadow: 0 0 35px rgba(250, 204, 21, 0.6);
+    .point-card.mastered .master-btn {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      color: var(--done-text);
+    }
+
+    .point-headline {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .point-detail {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.55;
+      margin-bottom: 7px;
+    }
+
+    .point-trap {
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .point-trap strong {
+      color: var(--accent);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-weight: 700;
       display: none;
     }
 
-    /* Animations */
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    @keyframes floatEmoji {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(3deg); }
-    }
-
-    @keyframes pulseCta {
-      from { transform: scale(0.98); }
-      to { transform: scale(1.03); }
-    }
-
-    .shake {
-      animation: screenShake 0.45s ease-in-out;
-    }
-
-    @keyframes screenShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-7px) rotate(-1deg); }
-      40% { transform: translateX(7px) rotate(1deg); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
+    .footer-credit {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 22px;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
 
-  <div id="reel-frame">
-    <canvas id="bg-canvas"></canvas>
-
-    <!-- Setup Screen for Clean Screen Recording -->
-    <div id="setup-overlay">
-      <div id="setup-controls">
-        <div class="setup-title">🎬 Reel Recording Studio</div>
-        <p class="setup-desc" style="margin: 10px 0 16px;">
-          1. Start your phone's <b>Screen Recorder</b>.<br>
-          2. Tap Start below (3s countdown lets you crop cleanly).<br>
-          3. Built-in SFX play automatically!
-        </p>
-        <input type="text" id="handle-input" class="handle-input" value="@mk.studyhub" placeholder="Your Instagram @handle" />
-        <br><br>
-        <button class="start-btn" onclick="beginCountdown()">▶ Start 3-2-1 & Auto-Play</button>
-      </div>
-      <div id="countdown-num">3</div>
-    </div>
-
-    <!-- Top Progress Bars & Clock HUD -->
-    <div>
-      <div class="story-bars">
-        <div class="bar-track"><div class="bar-fill" id="bar-0"></div></div>
-        <div class="bar-track"><div class="bar-fill" id="bar-1"></div></div>
-        <div class="bar-track"><div class="bar-fill" id="bar-2"></div></div>
-        <div class="bar-track"><div class="bar-fill" id="bar-3"></div></div>
-        <div class="bar-track"><div class="bar-fill" id="bar-4"></div></div>
-        <div class="bar-track"><div class="bar-fill" id="bar-5"></div></div>
-      </div>
-
-      <div class="hud-header">
-        <div class="clock-badge">
-          <span class="live-dot"></span>
-          <span id="hud-clock">10:00 PM</span>
-        </div>
-        <div class="pov-tag">EXAM NIGHT POV</div>
-      </div>
-    </div>
-
-    <!-- Main Animated Scene Card -->
-    <div class="stage-container">
-      <div class="stage-card" id="stage-card">
-        <div class="stage-pill" id="stage-pill">STAGE 1 OF 5</div>
-        <div class="emoji-hero" id="stage-emoji">😎☕</div>
-        <h1 class="stage-title" id="stage-title">FULL OVERCONFIDENCE</h1>
-        <p class="stage-quote" id="stage-quote">"Easy scene hai! Bas 2 ghantay mein poora syllabus khatam kar lunga."</p>
-
-        <div class="cta-badges" id="cta-badges">
-          <div class="cta-btn-mock">👇 Comment Stage 1–5 & Share with your Study Partner!</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom Live Meters & Handle -->
-    <div>
-      <div class="meters-panel">
-        <div class="meter-row">
-          <div class="meter-label">
-            <span>📚 Syllabus Covered</span>
-            <span id="syllabus-val">5%</span>
-          </div>
-          <div class="meter-track">
-            <div class="meter-fill" id="syllabus-bar" style="width: 5%; background: #38bdf8;"></div>
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="brand-wrap">
+          <div class="brand-logo">30X</div>
+          <div>
+            <div class="brand-title">30 VVVIP Pharmacology MCQ Points</div>
+            <div class="brand-sub">All 5 Units • UHS BSN Sem 3 • Lippincott (8th Ed.) &amp; Katzung (14th Ed.)</div>
           </div>
         </div>
-
-        <div class="meter-row">
-          <div class="meter-label">
-            <span>🧠 Panic & Stress Level</span>
-            <span id="stress-val">10%</span>
-          </div>
-          <div class="meter-track">
-            <div class="meter-fill" id="stress-bar" style="width: 10%; background: #10b981;"></div>
-          </div>
+        <div class="top-actions">
+          <a href="index.html" class="top-btn back-pill">← Back to 60 MCQs</a>
+          <button type="button" class="top-btn" id="themeToggleBtn">Dark</button>
         </div>
       </div>
 
-      <div class="watermark" id="watermark-text">@mk.studyhub • Follow for Daily Student Reels +</div>
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-lbl">VVVIP Points</div>
+          <div class="stat-val" id="totalPointsStat">30 / 30</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Revised</div>
+          <div class="stat-val" id="revisedStat">0 / 30</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Showing</div>
+          <div class="stat-val" id="showingStat">30</div>
+        </div>
+      </div>
     </div>
-  </div>
+  </header>
+
+  <main class="container">
+    <section class="controls-card">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search drug, antidote, toxicity, enzyme, or chapter (e.g., warfarin, G6PD, omeprazole, mesna)..." />
+      <div class="filter-tabs" id="filterTabs">
+        <button type="button" class="filter-pill active" data-unit="ALL">All 30 Points</button>
+        <button type="button" class="filter-pill" data-unit="1">Unit I: Intro (1–6)</button>
+        <button type="button" class="filter-pill" data-unit="2">Unit II: Anti-Infectives (7–12)</button>
+        <button type="button" class="filter-pill" data-unit="3">Unit III: GI Drugs (13–18)</button>
+        <button type="button" class="filter-pill" data-unit="4">Unit IV: Hematology (19–24)</button>
+        <button type="button" class="filter-pill" data-unit="5">Unit V: Anti-Neoplastic (25–30)</button>
+      </div>
+    </section>
+
+    <div class="points-list" id="pointsList"></div>
+    <div class="empty-state" id="emptyState">No VVVIP points match your search or chapter filter.</div>
+
+    <div class="footer-credit">
+      Prepared by Mudassir Khan • MK Study Hub • UHS BSN 3rd Semester Pharmacology • Lippincott (8th Ed.) &amp; Katzung (14th Ed.)
+    </div>
+  </main>
 
   <script>
-    const scenes = [
+    const VVVIP_POINTS = [
+      // ==================== UNIT I: INTRODUCTION TO PHARMACOLOGY (1-6) ====================
       {
-        duration: 3800,
-        clock: "10:00 PM",
-        pill: "STAGE 1 • OVERCONFIDENCE",
-        emoji: "😎☕",
-        title: "100% CHILL MODE",
-        quote: "\"Easy scene hai! Bas 2 ghantay baithunga aur poora syllabus khatam.\"",
-        syllabus: 5,
-        stress: 10,
-        stressColor: "#10b981",
-        bg: "radial-gradient(circle at 50% 20%, #0f2942, #090d16)",
-        accent: "#38bdf8",
-        shake: false,
-        sfx: "pop"
+        num: 1,
+        unit: "1",
+        unitLabel: "Unit I • Intro to Pharmacology",
+        title: "Zero-Order (Capacity-Limited) Elimination Kinetics",
+        detail: "A constant amount of drug is eliminated per unit time regardless of concentration, and half-life is not constant. Classic exam drugs: Phenytoin, Ethanol, and Aspirin (at high doses).",
+        trap: "Small dose increases of phenytoin can cause sharp plasma spikes and nystagmus/ataxia."
       },
       {
-        duration: 3800,
-        clock: "12:15 AM",
-        pill: "STAGE 2 • THE TRAP",
-        emoji: "📱💀",
-        title: "'5 MIN' REELS BREAK",
-        quote: "Opened Instagram for 5 minutes... blinked once and 2 hours vanished.",
-        syllabus: 8,
-        stress: 35,
-        stressColor: "#facc15",
-        bg: "radial-gradient(circle at 50% 20%, #2e1065, #090d16)",
-        accent: "#c084fc",
-        shake: false,
-        sfx: "whoosh"
+        num: 2,
+        unit: "1",
+        unitLabel: "Unit I • Intro to Pharmacology",
+        title: "Ion Trapping & Urine Alkalinization for Weak Acids",
+        detail: "Weak acids (e.g., aspirin/salicylates, phenobarbital, methotrexate) become ionized in alkaline urine and cannot cross lipid tubular membranes back into blood, accelerating excretion.",
+        trap: "Sodium bicarbonate alkalinizes urine to trap weak acids—not weak bases."
       },
       {
-        duration: 4000,
-        clock: "02:00 AM",
-        pill: "STAGE 3 • SYSTEM CRASH",
-        emoji: "☕⚡😱",
-        title: "MAXIMUM PANIC",
-        quote: "\"Ye chapter kab parhaya gaya?! Wait—is this even our subject?!\"",
-        syllabus: 14,
-        stress: 88,
-        stressColor: "#f43f5e",
-        bg: "radial-gradient(circle at 50% 20%, #4c0519, #090d16)",
-        accent: "#fb7185",
-        shake: true,
-        sfx: "alarm"
+        num: 3,
+        unit: "1",
+        unitLabel: "Unit I • Intro to Pharmacology",
+        title: "CYP450 Enzyme Inducers vs. Inhibitors",
+        detail: "Enzyme induction (e.g., rifampin, phenytoin, carbamazepine, St. John's wort) lowers substrate levels/INR over days to weeks; enzyme inhibition (e.g., ketoconazole, erythromycin, ciprofloxacin, grapefruit) raises toxicity rapidly.",
+        trap: "Adding rifampin to warfarin drops INR and increases clotting risk."
       },
       {
-        duration: 3800,
-        clock: "03:45 AM",
-        pill: "STAGE 4 • BARGAINING",
-        emoji: "📖✂️😭",
-        title: "SELECTIVE STUDY",
-        quote: "Skips 80% of the book: \"Bas past papers aur important topics kar leta hoon.\"",
-        syllabus: 21,
-        stress: 98,
-        stressColor: "#ef4444",
-        bg: "radial-gradient(circle at 50% 20%, #451a03, #090d16)",
-        accent: "#fb923c",
-        shake: true,
-        sfx: "drop"
+        num: 4,
+        unit: "1",
+        unitLabel: "Unit I • Intro to Pharmacology",
+        title: "Phase II Glucuronidation Safe in Liver Cirrhosis ('LOT' Drugs)",
+        detail: "Lorazepam, Oxazepam, and Temazepam undergo direct Phase II glucuronidation without relying on Phase I CYP450 oxidation, making them preferred benzodiazepines in hepatic impairment.",
+        trap: "Diazepam and chlordiazepoxide undergo extensive hepatic oxidation and can accumulate in cirrhosis."
       },
       {
-        duration: 3800,
-        clock: "05:30 AM",
-        pill: "STAGE 5 • ENLIGHTENMENT",
-        emoji: "🧘‍♂️🔥",
-        title: "LEGENDARY ACCEPTANCE",
-        quote: "\"Jo hoga dekha jayega. Ab sirf dua aur common sense kaam aayegi.\"",
-        syllabus: 24,
-        stress: 0,
-        stressColor: "#38bdf8",
-        bg: "radial-gradient(circle at 50% 20%, #064e3b, #090d16)",
-        accent: "#34d399",
-        shake: false,
-        sfx: "chime"
+        num: 5,
+        unit: "1",
+        unitLabel: "Unit I • Intro to Pharmacology",
+        title: "First-Pass Hepatic Metabolism & Sublingual Bypass",
+        detail: "Drugs with high hepatic extraction (e.g., sublingual nitroglycerin) avoid portal liver clearance when absorbed sublingually, giving rapid onset.",
+        trap: "Potency = dose needed for a given effect (lower EC50); Efficacy = maximal achievable response."
       },
       {
-        duration: 4800,
-        clock: "EXAM DAY",
-        pill: "TAG YOUR EXAM PARTNER",
-        emoji: "👇🔥",
-        title: "WHICH STAGE ARE YOU?",
-        quote: "Be honest—are you Stage 1 or already at Stage 5 right now?",
-        syllabus: 24,
-        stress: 100,
-        stressColor: "#ec4899",
-        bg: "radial-gradient(circle at 50% 20%, #3b0764, #090d16)",
-        accent: "#f472b6",
-        shake: false,
-        sfx: "finale",
-        isFinal: true
+        num: 6,
+        unit: "1",
+        unitLabel: "Unit I • Intro to Pharmacology",
+        title: "Narrow Therapeutic Index (NTI) & Half-Life Rule",
+        detail: "After n half-lives of a single dose, remaining drug is (1/2)^n (4 half-lives = 6.25% remaining). Narrow TI drugs (digoxin, warfarin, lithium, phenytoin) need close monitoring.",
+        trap: "Steady state is reached after ~4–5 half-lives of regular dosing."
+      },
+
+      // ==================== UNIT II: ANTI-INFECTIVES (7-12) ====================
+      {
+        num: 7,
+        unit: "2",
+        unitLabel: "Unit II • Anti-Infectives",
+        title: "Vancomycin 'Red Man Syndrome' vs. C. difficile Colitis",
+        detail: "Rapid IV vancomycin causes direct non-IgE histamine release (flushing, pruritus); slow infusion over 60–90 min prevents it. Oral vancomycin treats C. difficile colitis locally.",
+        trap: "Slowing the IV infusion rate resolves/prevents Red Man flushing—it is not a contraindication to future vancomycin."
+      },
+      {
+        num: 8,
+        unit: "2",
+        unitLabel: "Unit II • Anti-Infectives",
+        title: "Isoniazid (INH) Neuropathy & Pyridoxine (Vitamin B6)",
+        detail: "Isoniazid depletes Vitamin B6 and causes peripheral neuropathy; co-administering pyridoxine prevents it. Rifampin turns body fluids red-orange and induces CYP450.",
+        trap: "Ethambutol = optic neuritis (red-green color loss); Pyrazinamide = hepatotoxicity & hyperuricemia."
+      },
+      {
+        num: 9,
+        unit: "2",
+        unitLabel: "Unit II • Anti-Infectives",
+        title: "Fluoroquinolone Tendon Rupture & Doxycycline Chelation",
+        detail: "Fluoroquinolones (ciprofloxacin, levofloxacin) can cause Achilles tendinitis/rupture. Tetracyclines/doxycycline chelate with Ca2+, Mg2+, Al3+, and Fe2+, reducing absorption.",
+        trap: "Separate doxycycline or ciprofloxacin from antacids, dairy, and iron supplements."
+      },
+      {
+        num: 10,
+        unit: "2",
+        unitLabel: "Unit II • Anti-Infectives",
+        title: "Chloramphenicol 'Gray Baby Syndrome' in Neonates",
+        detail: "Neonates have immature hepatic glucuronidation and reduced renal clearance, risking chloramphenicol accumulation, cyanosis, hypotension, and cardiovascular collapse.",
+        trap: "Always connect neonate/infant cyanosis + poor perfusion after chloramphenicol to Gray Baby Syndrome."
+      },
+      {
+        num: 11,
+        unit: "2",
+        unitLabel: "Unit II • Anti-Infectives",
+        title: "Amphotericin B Ergosterol Binding & Primaquine G6PD Hemolysis",
+        detail: "Amphotericin B binds fungal ergosterol to form pores and causes nephrotoxicity/hypokalemia/hypomagnesemia. Primaquine clears liver hypnozoites of P. vivax/ovale but triggers hemolysis in G6PD deficiency.",
+        trap: "Screen for G6PD deficiency before giving primaquine."
+      },
+      {
+        num: 12,
+        unit: "2",
+        unitLabel: "Unit II • Anti-Infectives",
+        title: "Metronidazole Disulfiram-Like Reaction & Acyclovir Hydration",
+        detail: "Metronidazole + alcohol inhibits aldehyde dehydrogenase causing acetaldehyde buildup (flushing, vomiting). High-dose IV acyclovir requires hydration/slow infusion to prevent crystal nephropathy.",
+        trap: "Macrolides bind the 50S ribosomal subunit; Aminoglycosides bind the 30S subunit."
+      },
+
+      // ==================== UNIT III: GASTROINTESTINAL DRUGS (13-18) ====================
+      {
+        num: 13,
+        unit: "3",
+        unitLabel: "Unit III • GI Pharmacology",
+        title: "Proton Pump Inhibitors (PPIs) Timing & Long-Term Risks",
+        detail: "PPIs (omeprazole, pantoprazole) irreversibly inhibit parietal cell H+/K+-ATPase and work best 30–60 minutes before the first meal when acid pumps are active.",
+        trap: "Chronic PPI use is linked to hypomagnesemia, C. difficile infection, and fracture risk."
+      },
+      {
+        num: 14,
+        unit: "3",
+        unitLabel: "Unit III • GI Pharmacology",
+        title: "Misoprostol Uterine Contractions in Pregnancy",
+        detail: "Misoprostol (prostaglandin E1 analog) protects gastric mucosa by increasing mucus/bicarbonate, but stimulates uterine contractions and is strictly contraindicated in pregnancy.",
+        trap: "Always verify pregnancy status before dispensing misoprostol."
+      },
+      {
+        num: 15,
+        unit: "3",
+        unitLabel: "Unit III • GI Pharmacology",
+        title: "Sucralfate Ulcer Coating & Drug Absorption Binding",
+        detail: "Sucralfate forms a protective barrier in acidic environments over ulcers, but can bind co-administered drugs (e.g., fluoroquinolones, digoxin, phenytoin) and reduce their absorption.",
+        trap: "Space sucralfate apart (typically at least 2 hours) from interacting oral drugs."
+      },
+      {
+        num: 16,
+        unit: "3",
+        unitLabel: "Unit III • GI Pharmacology",
+        title: "Metoclopramide Dopamine D2 Blockade & Extrapyramidal Symptoms",
+        detail: "Metoclopramide increases upper GI motility and blocks central D2 receptors, causing acute dystonia (torticollis, oculogyric crisis), akathisia, or tardive dyskinesia.",
+        trap: "Acute dystonia from D2 blockade responds to anticholinergics (e.g., benztropine) or diphenhydramine."
+      },
+      {
+        num: 17,
+        unit: "3",
+        unitLabel: "Unit III • GI Pharmacology",
+        title: "Ondansetron (5-HT3) vs. Aprepitant (NK1) Antiemetics",
+        detail: "Ondansetron blocks 5-HT3 receptors in the GI tract and CTZ; Aprepitant blocks NK1 substance P receptors centrally and is especially useful for delayed chemotherapy-induced nausea/vomiting.",
+        trap: "Double-check weight-based and concentration math (Volume = Dose ÷ Concentration)."
+      },
+      {
+        num: 18,
+        unit: "3",
+        unitLabel: "Unit III • GI Pharmacology",
+        title: "Lactulose in Hepatic Encephalopathy & Loperamide Caution",
+        detail: "Lactulose acidifies colonic contents, trapping ammonia (NH3) as non-absorbable ammonium (NH4+) and promoting excretion. Avoid antimotility agents like loperamide in febrile bloody diarrhea/dysentery.",
+        trap: "Magnesium-containing laxatives/antacids can cause hypermagnesemia in severe renal failure."
+      },
+
+      // ==================== UNIT IV: HEMATOLOGY DRUGS (19-24) ====================
+      {
+        num: 19,
+        unit: "4",
+        unitLabel: "Unit IV • Hematology",
+        title: "Warfarin Protein C Depletion & Skin Necrosis",
+        detail: "Warfarin inhibits hepatic synthesis of vitamin K-dependent factors (II, VII, IX, X) and Proteins C & S. Early depletion of short-half-life Protein C can cause transient hypercoagulability and skin necrosis.",
+        trap: "INR monitors warfarin; aPTT monitors unfractionated heparin."
+      },
+      {
+        num: 20,
+        unit: "4",
+        unitLabel: "Unit IV • Hematology",
+        title: "Idarucizumab Reversal of Dabigatran",
+        detail: "Idarucizumab is a specific monoclonal antibody fragment that rapidly binds and reverses the direct thrombin inhibitor dabigatran in life-threatening bleeding or urgent surgery.",
+        trap: "Know the specific reversal/antidote pairs across anticoagulants and thrombolytics."
+      },
+      {
+        num: 21,
+        unit: "4",
+        unitLabel: "Unit IV • Hematology",
+        title: "Clopidogrel CYP2C19 Activation & GP IIb/IIIa Inhibitors",
+        detail: "Clopidogrel is a prodrug requiring CYP2C19 activation to block platelet P2Y12 receptors; poor CYP2C19 metabolizers have reduced antiplatelet response. Abciximab/eptifibatide block GP IIb/IIIa fibrinogen cross-linking.",
+        trap: "Poor CYP2C19 metabolism increases risk of stent thrombosis in clopidogrel-treated patients."
+      },
+      {
+        num: 22,
+        unit: "4",
+        unitLabel: "Unit IV • Hematology",
+        title: "Alteplase (tPA) Fibrinolysis & Heparin in Renal Failure",
+        detail: "Alteplase converts fibrin-bound plasminogen to plasmin to dissolve thrombi (rule out intracranial hemorrhage first). Unfractionated heparin is favored over enoxaparin in severe renal failure due to non-renal clearance.",
+        trap: "Check IV infusion pump math carefully: Rate (mL/hr) = Units/hr ÷ (Total Units ÷ Total mL)."
+      },
+      {
+        num: 23,
+        unit: "4",
+        unitLabel: "Unit IV • Hematology",
+        title: "Epoetin Alfa Hypertension & Filgrastim (G-CSF) Neutrophils",
+        detail: "Epoetin alfa stimulates RBC production and can elevate blood pressure and thrombosis risk; Filgrastim (G-CSF) stimulates neutrophil recovery after myelosuppressive chemotherapy.",
+        trap: "Rapid hemoglobin rise with ESAs increases hypertension and thrombotic risk."
+      },
+      {
+        num: 24,
+        unit: "4",
+        unitLabel: "Unit IV • Hematology",
+        title: "Iron Absorption with Vitamin C & Folic Acid vs. Vitamin B12",
+        detail: "Vitamin C (ascorbic acid) enhances oral iron absorption while tea, calcium, and antacids reduce it. Never give folic acid alone to treat megaloblastic anemia before ruling out Vitamin B12 deficiency.",
+        trap: "Folic acid corrects B12 megaloblastic anemia hematologically while neurologic spinal cord damage progresses."
+      },
+
+      // ==================== UNIT V: ANTI-NEOPLASTIC DRUGS (25-30) ====================
+      {
+        num: 25,
+        unit: "5",
+        unitLabel: "Unit V • Anti-Neoplastic",
+        title: "Vincristine (M-Phase Neuropathy) vs. Paclitaxel (Microtubule Stabilization)",
+        detail: "Vincristine inhibits microtubule polymerization in M phase and causes peripheral neuropathy/constipation with minimal myelosuppression; paclitaxel hyperstabilizes microtubules and causes neuropathy + myelosuppression.",
+        trap: "Vincristine = prevents polymerization; Paclitaxel = prevents depolymerization (stabilizes)."
+      },
+      {
+        num: 26,
+        unit: "5",
+        unitLabel: "Unit V • Anti-Neoplastic",
+        title: "Methotrexate & Leucovorin (Folinic Acid) Rescue",
+        detail: "Methotrexate inhibits dihydrofolate reductase (DHFR), blocking DNA synthesis. Leucovorin bypasses DHFR to rescue normal host cells after high-dose methotrexate.",
+        trap: "Leucovorin rescues normal cells from methotrexate—it is not given for 5-FU toxicity."
+      },
+      {
+        num: 27,
+        unit: "5",
+        unitLabel: "Unit V • Anti-Neoplastic",
+        title: "Cyclophosphamide / Ifosfamide Acrolein & Mesna Protection",
+        detail: "Cyclophosphamide and ifosfamide produce acrolein, which causes hemorrhagic cystitis. Mesna binds acrolein in the bladder alongside hydration to prevent urothelial injury.",
+        trap: "Alkylating agents cross-link DNA covalently and act across cell cycle phases."
+      },
+      {
+        num: 28,
+        unit: "5",
+        unitLabel: "Unit V • Anti-Neoplastic",
+        title: "Tamoxifen Tissue-Selective ER Action & Imatinib (BCR-ABL)",
+        detail: "Tamoxifen acts as an estrogen antagonist in breast tissue and a partial agonist in the endometrium (endometrial cancer risk). Imatinib targets constitutively active BCR-ABL tyrosine kinase in CML.",
+        trap: "Monitor postmenopausal bleeding in patients taking tamoxifen."
+      },
+      {
+        num: 29,
+        unit: "5",
+        unitLabel: "Unit V • Anti-Neoplastic",
+        title: "5-Fluorouracil (Thymidylate Synthase) & Trastuzumab (HER2)",
+        detail: "5-FU inhibits thymidylate synthase (causing mucositis, diarrhea, hand-foot syndrome). Trastuzumab targets HER2 receptors and carries cardiotoxicity risk—especially with anthracyclines like doxorubicin.",
+        trap: "Always watch cardiac function when trastuzumab and doxorubicin are used together."
+      },
+      {
+        num: 30,
+        unit: "5",
+        unitLabel: "Unit V • Anti-Neoplastic",
+        title: "Doxorubicin Extravasation Priority & Dexrazoxane Cardioprotection",
+        detail: "Doxorubicin is a vesicant causing severe tissue necrosis on extravasation—stop infusion immediately, aspirate residual drug per protocol, and apply cold/antidote measures. Dexrazoxane chelates iron to reduce cardiotoxicity.",
+        trap: "BSA dosing formula: Total Dose = Dose/m² × BSA (m²)."
       }
     ];
 
-    /* Lightweight Web Audio API Synthesizer for Zero-Dependency Reel SFX */
-    let audioCtx = null;
+    const STORAGE_KEY = "mk_pharma_30_vvvip_revised_v1";
+    let revisedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let activeUnit = "ALL";
+    let searchQuery = "";
 
-    function playSFX(type) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
+    const pointsList = document.getElementById("pointsList");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const filterTabs = document.getElementById("filterTabs");
+    const revisedStat = document.getElementById("revisedStat");
+    const showingStat = document.getElementById("showingStat");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
 
-      if (type === "tick") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, now);
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-        osc.start(now);
-        osc.stop(now + 0.08);
-      } else if (type === "pop") {
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(320, now);
-        osc.frequency.exponentialRampToValueAtTime(640, now + 0.16);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-        osc.start(now);
-        osc.stop(now + 0.18);
-      } else if (type === "whoosh") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(180, now + 0.25);
-        gain.gain.setValueAtTime(0.16, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-        osc.start(now);
-        osc.stop(now + 0.26);
-      } else if (type === "alarm") {
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(220, now);
-        osc.frequency.setValueAtTime(310, now + 0.12);
-        osc.frequency.setValueAtTime(220, now + 0.24);
-        gain.gain.setValueAtTime(0.15, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-        osc.start(now);
-        osc.stop(now + 0.38);
-      } else if (type === "drop") {
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(260, now);
-        osc.frequency.exponentialRampToValueAtTime(65, now + 0.45);
-        gain.gain.setValueAtTime(0.22, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
-        osc.start(now);
-        osc.stop(now + 0.46);
-      } else if (type === "chime" || type === "finale") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(523.25, now);
-        osc.frequency.setValueAtTime(659.25, now + 0.12);
-        osc.frequency.setValueAtTime(783.99, now + 0.24);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-        osc.start(now);
-        osc.stop(now + 0.55);
+    function saveRevised() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(revisedIds));
+    }
+
+    function toggleRevised(num) {
+      if (revisedIds.includes(num)) {
+        revisedIds = revisedIds.filter((id) => id !== num);
+      } else {
+        revisedIds.push(num);
       }
+      saveRevised();
+      renderPoints();
     }
 
-    function beginCountdown() {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const handle = document.getElementById("handle-input").value.trim() || "@mk.studyhub";
-      document.getElementById("watermark-text").textContent = `${handle} • Follow for Daily Student Reels +`;
+    function renderPoints() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = VVVIP_POINTS.filter((pt) => {
+        const unitMatch = activeUnit === "ALL" || pt.unit === activeUnit;
+        const textMatch = !q
+          || pt.title.toLowerCase().includes(q)
+          || pt.detail.toLowerCase().includes(q)
+          || pt.trap.toLowerCase().includes(q)
+          || pt.unitLabel.toLowerCase().includes(q);
+        return unitMatch && textMatch;
+      });
 
-      document.getElementById("setup-controls").style.display = "none";
-      const cdEl = document.getElementById("countdown-num");
-      cdEl.style.display = "block";
+      revisedStat.textContent = `${revisedIds.length} / 30`;
+      showingStat.textContent = `${filtered.length}`;
 
-      let count = 3;
-      cdEl.textContent = count;
-      playSFX("tick");
-
-      const timer = setInterval(() => {
-        count--;
-        if (count > 0) {
-          cdEl.textContent = count;
-          playSFX("tick");
-        } else {
-          clearInterval(timer);
-          document.getElementById("setup-overlay").classList.add("hidden");
-          runReel();
-        }
-      }, 900);
-    }
-
-    function runReel() {
-      let index = 0;
-
-      function showScene(i) {
-        if (i >= scenes.length) {
-          // Hold clean final frame for 2.5s before showing replay option
-          setTimeout(() => {
-            document.getElementById("setup-overlay").classList.remove("hidden");
-            document.getElementById("setup-controls").style.display = "block";
-            document.getElementById("countdown-num").style.display = "none";
-            resetBars();
-          }, 2200);
-          return;
-        }
-
-        const s = scenes[i];
-        const frame = document.getElementById("reel-frame");
-        const card = document.getElementById("stage-card");
-
-        // Animate card transition
-        card.classList.remove("active");
-        frame.classList.remove("shake");
-
-        setTimeout(() => {
-          frame.style.background = s.bg;
-          document.documentElement.style.setProperty("--accent", s.accent);
-          document.getElementById("hud-clock").textContent = s.clock;
-          document.getElementById("stage-pill").textContent = s.pill;
-          document.getElementById("stage-emoji").textContent = s.emoji;
-          document.getElementById("stage-title").textContent = s.title;
-          document.getElementById("stage-quote").textContent = s.quote;
-
-          // Update meters
-          document.getElementById("syllabus-val").textContent = s.syllabus + "%";
-          document.getElementById("syllabus-bar").style.width = s.syllabus + "%";
-
-          document.getElementById("stress-val").textContent = s.isFinal ? "MAXED OUT" : s.stress + "%";
-          document.getElementById("stress-bar").style.width = s.stress + "%";
-          document.getElementById("stress-bar").style.background = s.stressColor;
-
-          // Final CTA toggle
-          const cta = document.getElementById("cta-badges");
-          if (s.isFinal) cta.classList.add("show");
-          else cta.classList.remove("show");
-
-          card.classList.add("active");
-          if (s.shake) frame.classList.add("shake");
-          playSFX(s.sfx);
-        }, 90);
-
-        // Animate top progress bar
-        const bar = document.getElementById(`bar-${i}`);
-        bar.style.transition = `width ${s.duration}ms linear`;
-        requestAnimationFrame(() => {
-          bar.style.width = "100%";
-        });
-
-        setTimeout(() => {
-          showScene(i + 1);
-        }, s.duration);
+      pointsList.innerHTML = "";
+      if (filtered.length === 0) {
+        emptyState.style.display = "block";
+        return;
       }
+      emptyState.style.display = "none";
 
-      showScene(index);
-    }
+      filtered.forEach((pt) => {
+        const isDone = revisedIds.includes(pt.num);
+        const card = document.createElement("article");
+        card.className = "point-card" + (isDone ? " mastered" : "");
 
-    function resetBars() {
-      for (let i = 0; i < 6; i++) {
-        const b = document.getElementById(`bar-${i}`);
-        b.style.transition = "none";
-        b.style.width = "0%";
-      }
-    }
+        card.innerHTML = `
+          <div class="point-top">
+            <div class="point-badges">
+              <span class="point-num-badge">VVVIP Point #${pt.num}</span>
+              <span class="point-unit-badge">${pt.unitLabel}</span>
+            </div>
+            <button type="button" class="master-btn" data-num="${pt.num}">
+              ${isDone ? "✓ Revised" : "Mark Revised"}
+            </button>
+          </div>
+          <div class="point-headline">${pt.num}. ${pt.title}</div>
+          <p class="point-detail">${pt.detail}</p>
+          <div class="point-trap"><strong>MCQ Trap / Exam Tip:</strong> ${pt.trap}</div>
+        `;
 
-    /* Ambient Floating Particles Canvas */
-    const canvas = document.getElementById("bg-canvas");
-    const ctx = canvas.getContext("2d");
-    let particles = [];
-
-    function resizeCanvas() {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    for (let i = 0; i < 28; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 2.5 + 0.8,
-        dx: (Math.random() - 0.5) * 0.4,
-        dy: -Math.random() * 0.6 - 0.2,
-        alpha: Math.random() * 0.5 + 0.15
+        card.querySelector(".master-btn").addEventListener("click", () => toggleRevised(pt.num));
+        pointsList.appendChild(card);
       });
     }
 
-    function animateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach((p) => {
-        p.x += p.dx;
-        p.y += p.dy;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderPoints();
+    });
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
-        ctx.fill();
-      });
-      requestAnimationFrame(animateParticles);
-    }
-    animateParticles();
+    filterTabs.addEventListener("click", (e) => {
+      const pill = e.target.closest(".filter-pill");
+      if (!pill) return;
+      filterTabs.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeUnit = pill.getAttribute("data-unit");
+      renderPoints();
+    });
+
+    themeToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggleBtn.textContent = document.body.classList.contains("dark") ? "Light" : "Dark";
+    });
+
+    renderPoints();
   </script>
 </body>
 </html>
