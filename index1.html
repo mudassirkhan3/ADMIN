@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NLCON Admin CMS | New Life Institute of Nursing, Multan</title>
-  <meta name="description" content="Official College Management System for New Life Institute of Nursing, Multan — Student Records, Faculty Directory, Fee Deposits, Online Leave Portal & Document Vault." />
+  <meta name="description" content="College Management System for New Life Institute of Nursing, Multan — Student Records (Semester & Annual), Faculty Directory, Fee Deposits, Separate Leave Portals & Document Vault." />
   <meta name="theme-color" content="#0f766e" />
   <style>
     :root {
@@ -45,11 +45,11 @@
       flex-direction: column;
     }
 
-    /* Top Institution Bar */
+    /* Top Institution Header */
     .topbar {
       background: linear-gradient(135deg, #0f766e 0%, #0369a1 58%, #1e3a8a 100%);
       color: #ffffff;
-      padding: 14px 20px;
+      padding: 14px 18px;
       box-shadow: 0 6px 20px rgba(3, 105, 161, 0.22);
       position: sticky;
       top: 0;
@@ -57,7 +57,7 @@
     }
 
     .topbar-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -82,18 +82,18 @@
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 1rem;
+      font-size: 0.98rem;
       letter-spacing: 0.5px;
     }
 
     .brand-title {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 800;
       letter-spacing: -0.2px;
     }
 
     .brand-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       opacity: 0.92;
       font-weight: 600;
     }
@@ -101,7 +101,7 @@
     .mode-switch {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -109,9 +109,9 @@
       border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      padding: 8px 13px;
+      padding: 8px 12px;
       border-radius: 10px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -128,14 +128,14 @@
     }
 
     .main-wrap {
-      max-width: 1220px;
+      max-width: 1240px;
       width: 100%;
       margin: 0 auto;
       padding: 18px 16px 40px;
       flex: 1;
     }
 
-    /* Demo / Sync Alert Strip */
+    /* Status Strip */
     .status-strip {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -149,16 +149,21 @@
       justify-content: space-between;
       gap: 10px;
       box-shadow: var(--shadow-sm);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
     .status-pill {
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       background: var(--primary-soft);
       color: var(--primary-dark);
+    }
+
+    .status-pill.locked {
+      background: var(--danger-bg);
+      color: var(--danger-text);
     }
 
     /* KPI Grid */
@@ -178,7 +183,7 @@
     }
 
     .kpi-label {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -186,7 +191,7 @@
     }
 
     .kpi-val {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 900;
       color: var(--primary);
       margin-top: 4px;
@@ -199,7 +204,7 @@
       font-weight: 600;
     }
 
-    /* Global One-Click Search & Action Bar */
+    /* Global Search & Direct Action Bar */
     .command-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -220,7 +225,7 @@
       border-radius: 11px;
       border: 1.5px solid var(--border);
       background: var(--surface-alt);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       outline: none;
     }
@@ -239,12 +244,12 @@
       border: none;
       border-radius: 10px;
       padding: 10px 14px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .btn-primary {
@@ -259,9 +264,9 @@
     }
 
     .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.75rem;
-      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.73rem;
+      border-radius: 7px;
     }
 
     .btn-approve {
@@ -272,6 +277,12 @@
     .btn-reject {
       background: var(--danger-bg);
       color: var(--danger-text);
+    }
+
+    .direct-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
     }
 
     /* Navigation Tabs */
@@ -289,7 +300,7 @@
       color: var(--text);
       padding: 9px 15px;
       border-radius: 11px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -302,7 +313,7 @@
       border-color: var(--primary);
     }
 
-    /* Data Card & Responsive Table */
+    /* Panel & Table */
     .panel-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -324,7 +335,7 @@
     }
 
     .panel-title {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 800;
     }
 
@@ -336,23 +347,23 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     th {
       text-align: left;
-      padding: 11px 10px;
+      padding: 10px 9px;
       background: var(--surface-alt);
       color: var(--text-muted);
       font-weight: 800;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       border-bottom: 1.5px solid var(--border);
       white-space: nowrap;
     }
 
     td {
-      padding: 11px 10px;
+      padding: 10px 9px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
@@ -365,7 +376,7 @@
       display: inline-block;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
     }
 
@@ -384,6 +395,11 @@
       color: var(--danger-text);
     }
 
+    .badge-system {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
     .doc-link {
       color: var(--accent);
       font-weight: 800;
@@ -394,7 +410,15 @@
       text-decoration: underline;
     }
 
-    /* Self-Service Portal Grid */
+    /* Separate Self-Service Portal Layout */
+    .portal-banner {
+      background: linear-gradient(135deg, #f0fdfa, #e0f2fe);
+      border: 1px solid #bae6fd;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
     .portal-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -421,7 +445,7 @@
     }
 
     .field label {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--text);
     }
@@ -431,13 +455,24 @@
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: var(--surface-alt);
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-family: inherit;
       outline: none;
     }
 
     .field input:focus, .field select:focus, .field textarea:focus {
       border-color: var(--primary);
+    }
+
+    .pin-error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: none;
     }
 
     /* Modals */
@@ -521,46 +556,50 @@
         <div class="brand-badge">NLCON</div>
         <div>
           <div class="brand-title">New Life Institute of Nursing, Multan</div>
-          <div class="brand-sub">Unified College Management System (CMS) • One-Click Records, Fees, Leaves &amp; Document Vault</div>
+          <div class="brand-sub">College Admin Management System (CMS) • Semester &amp; Annual Students, Faculty, Fees, Leaves &amp; Drive Vault</div>
         </div>
       </div>
 
+      <!-- 3 Separate Navigation Modes -->
       <div class="mode-switch">
         <button type="button" class="top-btn active-mode" id="btnAdminMode">🔒 Admin Dashboard</button>
-        <button type="button" class="top-btn" id="btnPortalMode">📝 Student &amp; Faculty Portal</button>
-        <button type="button" class="top-btn" id="btnApiConfig">⚙ API Config</button>
+        <button type="button" class="top-btn" id="btnStudentPortalMode">🎓 Student Leave &amp; Docs</button>
+        <button type="button" class="top-btn" id="btnFacultyPortalMode">👩‍⚕️ Faculty Leave &amp; Docs</button>
+        <button type="button" class="top-btn" id="btnApiConfig">⚙ Sheet API</button>
       </div>
     </div>
   </header>
 
   <main class="main-wrap">
-    <!-- Connection Status Bar -->
+    <!-- Connection & Security Status Bar -->
     <div class="status-strip">
       <div>
-        <strong>System Status:</strong> <span id="syncStatusText">Ready (Demo Preview Mode — Connect Google Apps Script URL in API Config for live cloud sync)</span>
+        <strong>Security &amp; Sync:</strong> <span id="syncStatusText">Dashboard Locked — Enter valid Admin PIN to unlock &amp; sync with Google Sheets.</span>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
-        <span class="status-pill" id="connectionBadge">Local Demo Active</span>
-        <button type="button" class="btn btn-secondary btn-sm" id="btnRefreshData">↻ Sync Now</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">🖨 Print View</button>
+        <span class="status-pill locked" id="connectionBadge">Locked (No Sheet Sync)</span>
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="btnRefreshData">↻ Sync Sheet</button>
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="btnLockAdmin">🔒 Lock</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">🖨 Print</button>
       </div>
     </div>
 
     <!-- ==================== VIEW 1: ADMIN MASTER DASHBOARD ==================== -->
     <section id="adminSection">
-      <!-- PIN Gate Box (shown until Admin enters PIN) -->
+      <!-- Strict PIN Gate Box -->
       <div class="panel-card" id="adminLoginCard" style="max-width:440px; margin: 24px auto; text-align:center;">
-        <div style="font-size:2rem; margin-bottom:6px;">🛡️</div>
-        <h2 style="font-size:1.2rem; font-weight:900; margin-bottom:4px;">College Admin Verification</h2>
-        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;">
-          Enter authorized Admin PIN to unlock Student Records, Faculty Directory, Fee Status &amp; Leave Approvals. (Default PIN: <strong>2026</strong>)
+        <div style="font-size:2.1rem; margin-bottom:6px;">🔐</div>
+        <h2 style="font-size:1.2rem; font-weight:900; margin-bottom:4px;">Restricted Admin Access</h2>
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">
+          Sheet sync is strictly blocked until the correct Admin PIN is verified. (Demo PIN: <strong>2026</strong>)
         </p>
+        <div class="pin-error" id="pinErrorBox">Incorrect Admin PIN! Dashboard remains locked and Google Sheet sync is blocked.</div>
         <div class="field" style="text-align:left;">
-          <label for="adminPinInput">Admin Security PIN</label>
-          <input type="password" id="adminPinInput" placeholder="Enter PIN (e.g. 2026)" />
+          <label for="adminPinInput">Enter Admin Security PIN</label>
+          <input type="password" id="adminPinInput" placeholder="••••" autocomplete="off" />
         </div>
         <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;" id="btnUnlockAdmin">
-          Unlock Admin Dashboard →
+          Verify PIN &amp; Sync Dashboard →
         </button>
       </div>
 
@@ -571,7 +610,7 @@
           <div class="kpi-card">
             <div class="kpi-label">Total Students</div>
             <div class="kpi-val" id="kpiStudents">0</div>
-            <div class="kpi-foot">BSN Cohorts Enrolled</div>
+            <div class="kpi-foot" id="kpiSystemSplit">Semester &amp; Annual Cohorts</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">Total Faculty</div>
@@ -586,13 +625,13 @@
           <div class="kpi-card">
             <div class="kpi-label">Pending Leaves</div>
             <div class="kpi-val" id="kpiPendingLeaves">0</div>
-            <div class="kpi-foot">Awaiting Admin Action</div>
+            <div class="kpi-foot">Saved in Leave_Applications</div>
           </div>
         </div>
 
-        <!-- One-Click Search & Quick Add Bar -->
+        <!-- One-Click Search & Direct Add Bar -->
         <div class="command-bar">
-          <input type="text" class="search-input" id="globalSearchInput" placeholder="🔍 One-Click Search: Type Student Name, Roll No, Faculty Name, CNIC, or Semester..." />
+          <input type="text" class="search-input" id="globalSearchInput" placeholder="🔍 One-Click Search: Name, Roll No, Semester, Annual Year, Faculty, or CNIC..." />
           <div class="action-group">
             <button type="button" class="btn btn-primary" onclick="openModal('studentModal')">+ Add Student</button>
             <button type="button" class="btn btn-primary" onclick="openModal('facultyModal')">+ Add Faculty</button>
@@ -605,14 +644,14 @@
           <button type="button" class="tab-btn active" data-tab="studentsTab">🎓 Student Records</button>
           <button type="button" class="tab-btn" data-tab="facultyTab">👩‍⚕️ Faculty Directory</button>
           <button type="button" class="tab-btn" data-tab="feesTab">💳 Fee Deposits &amp; Status</button>
-          <button type="button" class="tab-btn" data-tab="leavesTab">📅 Online Leave Requests</button>
+          <button type="button" class="tab-btn" data-tab="leavesTab">📅 Leave Forms &amp; Folder</button>
           <button type="button" class="tab-btn" data-tab="docsTab">📂 Online Document Vault</button>
         </div>
 
-        <!-- TAB 1: STUDENT RECORDS -->
+        <!-- TAB 1: STUDENT RECORDS (WITH DIRECT ACTIONS) -->
         <div class="panel-card tab-pane" id="studentsTab">
           <div class="panel-head">
-            <div class="panel-title">Student Master Records (One-Click Profile &amp; Fee Status)</div>
+            <div class="panel-title">Student Master Records (Semester &amp; Annual Year)</div>
             <span class="status-pill" id="studentCountBadge">0 Records</span>
           </div>
           <div class="table-wrap">
@@ -621,12 +660,10 @@
                 <tr>
                   <th>Roll No</th>
                   <th>Student Name</th>
-                  <th>Father Name</th>
-                  <th>BSN Semester</th>
+                  <th>Program System &amp; Class/Year</th>
                   <th>CNIC / Phone</th>
                   <th>Fee Status</th>
-                  <th>Documents</th>
-                  <th>One-Click Action</th>
+                  <th>Direct Dashboard Actions</th>
                 </tr>
               </thead>
               <tbody id="studentsTableBody"></tbody>
@@ -634,10 +671,10 @@
           </div>
         </div>
 
-        <!-- TAB 2: FACULTY DIRECTORY -->
+        <!-- TAB 2: FACULTY DIRECTORY (WITH DIRECT ACTIONS) -->
         <div class="panel-card tab-pane hidden" id="facultyTab">
           <div class="panel-head">
-            <div class="panel-title">Faculty Master Records (Separate Staff Directory)</div>
+            <div class="panel-title">Faculty Master Directory</div>
             <span class="status-pill" id="facultyCountBadge">0 Faculty</span>
           </div>
           <div class="table-wrap">
@@ -646,12 +683,10 @@
                 <tr>
                   <th>Emp ID</th>
                   <th>Faculty Name</th>
-                  <th>Designation</th>
-                  <th>Qualification</th>
+                  <th>Designation &amp; Qualification</th>
                   <th>Assigned Course</th>
-                  <th>Contact / CNIC</th>
-                  <th>Status</th>
-                  <th>Documents</th>
+                  <th>Phone / CNIC</th>
+                  <th>Direct Dashboard Actions</th>
                 </tr>
               </thead>
               <tbody id="facultyTableBody"></tbody>
@@ -659,10 +694,10 @@
           </div>
         </div>
 
-        <!-- TAB 3: FEE DEPOSITS & STATUS -->
+        <!-- TAB 3: FEE DEPOSITS & STATUS (WITH DIRECT ACTIONS) -->
         <div class="panel-card tab-pane hidden" id="feesTab">
           <div class="panel-head">
-            <div class="panel-title">Student Fee Deposits, Challans &amp; Live Payment Status</div>
+            <div class="panel-title">Fee Deposits, Challans &amp; Live Payment Status</div>
             <button type="button" class="btn btn-primary btn-sm" onclick="openModal('feeModal')">+ New Fee Entry</button>
           </div>
           <div class="table-wrap">
@@ -670,14 +705,13 @@
               <thead>
                 <tr>
                   <th>Challan #</th>
-                  <th>Roll No</th>
-                  <th>Student Name</th>
-                  <th>Semester</th>
-                  <th>Total Fee</th>
+                  <th>Roll No &amp; Student</th>
+                  <th>Semester / Year</th>
+                  <th>Total</th>
                   <th>Paid</th>
                   <th>Balance</th>
                   <th>Status</th>
-                  <th>Quick Update</th>
+                  <th>Direct Action</th>
                 </tr>
               </thead>
               <tbody id="feesTableBody"></tbody>
@@ -685,24 +719,23 @@
           </div>
         </div>
 
-        <!-- TAB 4: LEAVE REQUESTS -->
+        <!-- TAB 4: LEAVE REQUESTS & SEPARATE LEAVE FOLDER -->
         <div class="panel-card tab-pane hidden" id="leavesTab">
           <div class="panel-head">
-            <div class="panel-title">Student &amp; Faculty Online Leave Applications</div>
-            <span class="status-pill">1-Click Approval</span>
+            <div class="panel-title">Leave Applications (Students &amp; Faculty • Separate Drive Folder: <code>Leave_Applications</code>)</div>
+            <span class="status-pill">Direct 1-Click Approval</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Leave ID</th>
-                  <th>Role</th>
-                  <th>ID &amp; Name</th>
-                  <th>Sem / Dept</th>
+                  <th>Role &amp; Applicant</th>
+                  <th>Class / Dept</th>
                   <th>Type &amp; Dates</th>
-                  <th>Reason</th>
+                  <th>Reason &amp; Attached Form</th>
                   <th>Status</th>
-                  <th>Decision</th>
+                  <th>Direct Decision</th>
                 </tr>
               </thead>
               <tbody id="leavesTableBody"></tbody>
@@ -713,20 +746,19 @@
         <!-- TAB 5: ONLINE DOCUMENT VAULT -->
         <div class="panel-card tab-pane hidden" id="docsTab">
           <div class="panel-head">
-            <div class="panel-title">Online Document Vault (Google Drive Linked Files)</div>
-            <span class="status-pill">Students &amp; Faculty</span>
+            <div class="panel-title">Online Document Vault (Separate Folders: <code>Student_Documents</code> &amp; <code>Faculty_Documents</code>)</div>
+            <span class="status-pill">1-Click Drive Links</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Doc ID</th>
-                  <th>Uploaded On</th>
-                  <th>Category</th>
-                  <th>ID &amp; Owner Name</th>
+                  <th>Uploaded</th>
+                  <th>Folder Category</th>
+                  <th>Owner ID &amp; Name</th>
                   <th>Document Title</th>
-                  <th>File</th>
-                  <th>One-Click View</th>
+                  <th>Direct Action</th>
                 </tr>
               </thead>
               <tbody id="docsTableBody"></tbody>
@@ -736,116 +768,225 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: STUDENT & FACULTY SELF-SERVICE PORTAL ==================== -->
-    <section id="portalSection" class="hidden">
+    <!-- ==================== VIEW 2: SEPARATE STUDENT PORTAL ==================== -->
+    <section id="studentPortalSection" class="hidden">
+      <div class="portal-banner">
+        <h2 style="font-size:1.1rem; font-weight:900; color:var(--primary-dark);">🎓 Student Self-Service Portal (Semester &amp; Annual Classes)</h2>
+        <p style="font-size:0.83rem; color:var(--text-muted);">Submit your leave application (saved directly in the <strong>Leave_Applications</strong> folder) or upload your CNIC, Result Cards &amp; Fee Challans to <strong>Student_Documents</strong>.</p>
+      </div>
+
       <div class="portal-grid">
-        <!-- Online Leave Application Form -->
+        <!-- Student Leave Form -->
         <div class="panel-card">
           <div class="panel-head">
-            <div class="panel-title">📅 Online Leave Application Form</div>
-            <span class="status-pill">Students &amp; Faculty</span>
+            <div class="panel-title">📅 Student Online Leave Form</div>
+            <span class="status-pill">Saves to Leave_Applications</span>
           </div>
-          <form id="publicLeaveForm">
+          <form id="studentLeaveForm">
             <div class="form-grid">
               <div class="field">
-                <label>Applicant Role *</label>
-                <select id="lvRole" required>
-                  <option value="Student">Student (BSN)</option>
-                  <option value="Faculty">Faculty Member</option>
+                <label>Student Roll No *</label>
+                <input type="text" id="stLvId" placeholder="e.g., BSN-05-102" required />
+              </div>
+              <div class="field">
+                <label>Student Full Name *</label>
+                <input type="text" id="stLvName" placeholder="Enter your full name" required />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>Semester or Annual Year *</label>
+                <select id="stLvClass" required>
+                  <optgroup label="BSN Semester System">
+                    <option value="BSN 1st Semester">BSN 1st Semester</option>
+                    <option value="BSN 2nd Semester">BSN 2nd Semester</option>
+                    <option value="BSN 3rd Semester">BSN 3rd Semester</option>
+                    <option value="BSN 4th Semester">BSN 4th Semester</option>
+                    <option value="BSN 5th Semester" selected>BSN 5th Semester</option>
+                    <option value="BSN 6th Semester">BSN 6th Semester</option>
+                    <option value="BSN 7th Semester">BSN 7th Semester</option>
+                    <option value="BSN 8th Semester">BSN 8th Semester</option>
+                  </optgroup>
+                  <optgroup label="Annual Year System">
+                    <option value="1st Year (Annual)">1st Year (Annual)</option>
+                    <option value="2nd Year (Annual)">2nd Year (Annual)</option>
+                    <option value="3rd Year (Annual)">3rd Year (Annual)</option>
+                    <option value="4th Year (Annual)">4th Year (Annual)</option>
+                  </optgroup>
                 </select>
               </div>
-              <div class="field">
-                <label>Roll No / Employee ID *</label>
-                <input type="text" id="lvPersonId" placeholder="e.g., BSN-05-102" required />
-              </div>
-            </div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label>Full Name *</label>
-                <input type="text" id="lvFullName" placeholder="Enter full name" required />
-              </div>
-              <div class="field">
-                <label>Semester / Department *</label>
-                <input type="text" id="lvDept" placeholder="e.g., BSN 5th Semester" required />
-              </div>
-            </div>
-
-            <div class="form-grid">
               <div class="field">
                 <label>Leave Type *</label>
-                <select id="lvType">
+                <select id="stLvType">
                   <option value="Medical Leave">Medical Leave</option>
                   <option value="Urgent Piece of Work">Urgent Piece of Work</option>
-                  <option value="Clinical / Exam Duty">Clinical / Exam Duty</option>
-                  <option value="Casual Leave">Casual Leave</option>
+                  <option value="Family Emergency">Family Emergency</option>
+                  <option value="Exam / Clinical Leave">Exam / Clinical Leave</option>
                 </select>
               </div>
-              <div class="field">
-                <label>From Date → To Date *</label>
-                <div style="display:flex; gap:6px;">
-                  <input type="date" id="lvFrom" required style="width:50%;" />
-                  <input type="date" id="lvTo" required style="width:50%;" />
-                </div>
-              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field"><label>From Date *</label><input type="date" id="stLvFrom" required /></div>
+              <div class="field"><label>To Date *</label><input type="date" id="stLvTo" required /></div>
             </div>
 
             <div class="field">
               <label>Reason for Leave *</label>
-              <textarea id="lvReason" rows="3" placeholder="Briefly explain reason for leave..." required></textarea>
+              <textarea id="stLvReason" rows="2" placeholder="Write brief reason..." required></textarea>
+            </div>
+
+            <div class="field">
+              <label>Attach Medical Slip / Signed Application (Optional, PDF/Image)</label>
+              <input type="file" id="stLvFile" accept=".pdf,image/*" />
             </div>
 
             <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">
-              Submit Online Leave Form →
+              Submit Student Leave Form →
             </button>
           </form>
         </div>
 
-        <!-- Online Document Upload Vault -->
+        <!-- Student Document Upload -->
         <div class="panel-card">
           <div class="panel-head">
-            <div class="panel-title">📂 Online Document Upload (CNIC, Degrees, Fee Slips)</div>
-            <span class="status-pill">Auto-Saved to Drive</span>
+            <div class="panel-title">📂 Student Document Upload</div>
+            <span class="status-pill">Saves to Student_Documents</span>
           </div>
-          <form id="publicDocForm">
+          <form id="studentDocForm">
             <div class="form-grid">
               <div class="field">
-                <label>Role *</label>
-                <select id="docRole" required>
-                  <option value="Student">Student</option>
-                  <option value="Faculty">Faculty</option>
-                </select>
+                <label>Student Roll No *</label>
+                <input type="text" id="stDocId" placeholder="e.g., BSN-05-102" required />
               </div>
               <div class="field">
-                <label>Roll No / Employee ID *</label>
-                <input type="text" id="docPersonId" placeholder="e.g., BSN-05-102" required />
-              </div>
-            </div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label>Full Name *</label>
-                <input type="text" id="docFullName" placeholder="Enter full name" required />
-              </div>
-              <div class="field">
-                <label>Document Type *</label>
-                <select id="docTitle" required>
-                  <option value="Paid Fee Deposit Challan">Paid Fee Deposit Challan</option>
-                  <option value="CNIC / B-Form Copy">CNIC / B-Form Copy</option>
-                  <option value="Matric / FSc Result Card">Matric / FSc Result Card</option>
-                  <option value="PNC Registration Card">PNC Registration Card</option>
-                  <option value="Faculty Degree / CV">Faculty Degree / CV</option>
-                </select>
+                <label>Student Full Name *</label>
+                <input type="text" id="stDocName" placeholder="Enter full name" required />
               </div>
             </div>
 
             <div class="field">
-              <label>Select PDF or Image File (Max 5 MB) *</label>
-              <input type="file" id="docFileInput" accept=".pdf,image/*" required />
+              <label>Document Type *</label>
+              <select id="stDocTitle" required>
+                <option value="Paid Fee Deposit Challan">Paid Fee Deposit Challan</option>
+                <option value="CNIC / B-Form Copy">CNIC / B-Form Copy</option>
+                <option value="Matric / FSc Result Card">Matric / FSc Result Card</option>
+                <option value="UHS Registration / Admit Card">UHS Registration / Admit Card</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Select PDF or Photo (Max 5 MB) *</label>
+              <input type="file" id="stDocFile" accept=".pdf,image/*" required />
             </div>
 
             <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">
-              Upload Document to College Vault →
+              Upload Student Document →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SEPARATE FACULTY PORTAL ==================== -->
+    <section id="facultyPortalSection" class="hidden">
+      <div class="portal-banner" style="background: linear-gradient(135deg, #eff6ff, #f0fdf4); border-color: #bfdbfe;">
+        <h2 style="font-size:1.1rem; font-weight:900; color:#1e3a8a;">👩‍⚕️ Faculty Self-Service Portal</h2>
+        <p style="font-size:0.83rem; color:var(--text-muted);">Dedicated portal for Nursing Faculty to submit leave requests (saved in <strong>Leave_Applications</strong>) or upload PNC cards, degrees &amp; official files to <strong>Faculty_Documents</strong>.</p>
+      </div>
+
+      <div class="portal-grid">
+        <!-- Faculty Leave Form -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <div class="panel-title">📅 Faculty Online Leave Application</div>
+            <span class="status-pill">Saves to Leave_Applications</span>
+          </div>
+          <form id="facultyLeaveForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Employee ID *</label>
+                <input type="text" id="fcLvId" placeholder="e.g., FAC-101" required />
+              </div>
+              <div class="field">
+                <label>Faculty Full Name *</label>
+                <input type="text" id="fcLvName" placeholder="e.g., Mam Misbaha" required />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>Department / Designation *</label>
+                <input type="text" id="fcLvDept" placeholder="e.g., Senior Nursing Lecturer" required />
+              </div>
+              <div class="field">
+                <label>Leave Type *</label>
+                <select id="fcLvType">
+                  <option value="Casual Leave">Casual Leave</option>
+                  <option value="Medical Leave">Medical Leave</option>
+                  <option value="UHS Exam / External Viva Duty">UHS Exam / External Viva Duty</option>
+                  <option value="Earned / Annual Leave">Earned / Annual Leave</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field"><label>From Date *</label><input type="date" id="fcLvFrom" required /></div>
+              <div class="field"><label>To Date *</label><input type="date" id="fcLvTo" required /></div>
+            </div>
+
+            <div class="field">
+              <label>Reason &amp; Class Handover Note *</label>
+              <textarea id="fcLvReason" rows="2" placeholder="Specify reason or substitute faculty..." required></textarea>
+            </div>
+
+            <div class="field">
+              <label>Attach Supporting Document (Optional, PDF/Image)</label>
+              <input type="file" id="fcLvFile" accept=".pdf,image/*" />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">
+              Submit Faculty Leave Form →
+            </button>
+          </form>
+        </div>
+
+        <!-- Faculty Document Upload -->
+        <div class="panel-card">
+          <div class="panel-head">
+            <div class="panel-title">📂 Faculty Document Upload</div>
+            <span class="status-pill">Saves to Faculty_Documents</span>
+          </div>
+          <form id="facultyDocForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Employee ID *</label>
+                <input type="text" id="fcDocId" placeholder="e.g., FAC-101" required />
+              </div>
+              <div class="field">
+                <label>Faculty Full Name *</label>
+                <input type="text" id="fcDocName" placeholder="Enter full name" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Document Type *</label>
+              <select id="fcDocTitle" required>
+                <option value="Valid PNC Registration Card">Valid PNC Registration Card</option>
+                <option value="BSN / MSN Degree & Transcript">BSN / MSN Degree &amp; Transcript</option>
+                <option value="CNIC & Appointment Letter">CNIC &amp; Appointment Letter</option>
+                <option value="Updated Academic CV">Updated Academic CV</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Select PDF or Photo (Max 5 MB) *</label>
+              <input type="file" id="fcDocFile" accept=".pdf,image/*" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">
+              Upload Faculty Document →
             </button>
           </form>
         </div>
@@ -853,7 +994,7 @@
     </section>
   </main>
 
-  <!-- ADD STUDENT MODAL -->
+  <!-- ADD STUDENT MODAL (SUPPORTS SEMESTER & ANNUAL YEAR) -->
   <div class="modal-backdrop" id="studentModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -863,13 +1004,22 @@
       <form id="addStudentForm">
         <div class="form-grid">
           <div class="field"><label>Roll No *</label><input type="text" id="stRoll" placeholder="BSN-05-108" required /></div>
-          <div class="field"><label>BSN Semester *</label>
-            <select id="stSem">
+          <div class="field"><label>Program System *</label>
+            <select id="stSystem" onchange="toggleStudentClassOptions()">
+              <option value="Semester System">Semester System (BSN)</option>
+              <option value="Annual System">Annual Year System</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>Semester / Annual Year *</label>
+            <select id="stClassYear">
               <option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option>
               <option>4th Semester</option><option selected>5th Semester</option><option>6th Semester</option>
               <option>7th Semester</option><option>8th Semester</option>
             </select>
           </div>
+          <div class="field"><label>UHS / Board Reg No</label><input type="text" id="stUhs" placeholder="UHS-2026-XXXX" /></div>
         </div>
         <div class="form-grid">
           <div class="field"><label>Student Full Name *</label><input type="text" id="stName" required /></div>
@@ -879,10 +1029,7 @@
           <div class="field"><label>CNIC *</label><input type="text" id="stCnic" placeholder="36302-XXXXXXX-X" required /></div>
           <div class="field"><label>Phone Number *</label><input type="text" id="stPhone" placeholder="03XX-XXXXXXX" required /></div>
         </div>
-        <div class="form-grid">
-          <div class="field"><label>UHS Registration No</label><input type="text" id="stUhs" placeholder="UHS-2024-XXXX" /></div>
-          <div class="field"><label>Google Drive Folder Link</label><input type="url" id="stDoc" placeholder="https://drive.google.com/..." /></div>
-        </div>
+        <div class="field"><label>Google Drive Folder Link (Optional)</label><input type="url" id="stDoc" placeholder="https://drive.google.com/..." /></div>
         <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">Save Student Record</button>
       </form>
     </div>
@@ -902,13 +1049,13 @@
         </div>
         <div class="form-grid">
           <div class="field"><label>Designation *</label><input type="text" id="fcDesig" placeholder="Senior Nursing Lecturer" required /></div>
-          <div class="field"><label>Qualification *</label><input type="text" id="fcQual" placeholder="MSN / BSN (Gold Medalist)" required /></div>
+          <div class="field"><label>Qualification *</label><input type="text" id="fcQual" placeholder="MSN / BSN" required /></div>
         </div>
         <div class="form-grid">
-          <div class="field"><label>Assigned Course / Subject *</label><input type="text" id="fcSubj" placeholder="Pharmacology / Research Skills" required /></div>
-          <div class="field"><label>Phone / CNIC *</label><input type="text" id="fcPhone" placeholder="03XX-XXXXXXX" required /></div>
+          <div class="field"><label>Assigned Course *</label><input type="text" id="fcSubj" placeholder="Pharmacology / Research" required /></div>
+          <div class="field"><label>Phone Number *</label><input type="text" id="fcPhone" placeholder="03XX-XXXXXXX" required /></div>
         </div>
-        <div class="field"><label>Faculty Documents Drive Link</label><input type="url" id="fcDoc" placeholder="https://drive.google.com/..." /></div>
+        <div class="field"><label>Faculty Documents Drive Link (Optional)</label><input type="url" id="fcDoc" placeholder="https://drive.google.com/..." /></div>
         <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">Save Faculty Record</button>
       </form>
     </div>
@@ -923,19 +1070,19 @@
       </div>
       <form id="addFeeForm">
         <div class="form-grid">
-          <div class="field"><label>Challan No *</label><input type="text" id="feChallan" placeholder="CH-20261" required /></div>
+          <div class="field"><label>Challan No *</label><input type="text" id="feChallan" placeholder="CH-20265" required /></div>
           <div class="field"><label>Student Roll No *</label><input type="text" id="feRoll" placeholder="BSN-05-101" required /></div>
         </div>
         <div class="form-grid">
           <div class="field"><label>Student Name *</label><input type="text" id="feName" required /></div>
-          <div class="field"><label>Semester *</label><input type="text" id="feSem" value="5th Semester" required /></div>
+          <div class="field"><label>Semester / Annual Year *</label><input type="text" id="feSem" placeholder="5th Semester or 2nd Year" required /></div>
         </div>
         <div class="form-grid">
-          <div class="field"><label>Total Semester Fee (Rs.) *</label><input type="number" id="feTotal" value="85000" required /></div>
-          <div class="field"><label>Amount Deposited (Rs.) *</label><input type="number" id="fePaid" value="85000" required /></div>
+          <div class="field"><label>Total Fee (Rs.) *</label><input type="number" id="feTotal" value="85000" required /></div>
+          <div class="field"><label>Amount Paid (Rs.) *</label><input type="number" id="fePaid" value="85000" required /></div>
         </div>
         <div class="field"><label>Due Date</label><input type="date" id="feDue" /></div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">Save Fee Challan Status</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;">Save Fee Challan</button>
       </form>
     </div>
   </div>
@@ -944,7 +1091,7 @@
   <div class="modal-backdrop" id="profileModal">
     <div class="modal-card">
       <div class="modal-head">
-        <span>⚡ One-Click Complete Student Summary</span>
+        <span>⚡ One-Click Complete Record Summary</span>
         <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('profileModal')">✕</button>
       </div>
       <div id="profileModalBody" style="font-size:0.9rem; line-height:1.6;"></div>
@@ -955,7 +1102,7 @@
   <div class="modal-backdrop" id="apiConfigModal">
     <div class="modal-card">
       <div class="modal-head">
-        <span>⚙ Connect Google Apps Script Backend</span>
+        <span>⚙ Connect Google Sheets &amp; Drive API</span>
         <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('apiConfigModal')">✕</button>
       </div>
       <div class="field">
@@ -963,10 +1110,10 @@
         <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
       <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">
-        Once pasted and saved, all new Students, Faculty, Fee Deposits, Online Leaves, and Drive Document uploads sync live to your Google Sheet &amp; Google Drive.
+        Sheet syncing will ONLY occur after the correct Admin PIN is entered. Student &amp; Faculty portals submit directly to your Google Sheet &amp; separate Drive folders.
       </p>
       <button type="button" class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;" id="btnSaveApiUrl">
-        Save &amp; Connect Live Cloud
+        Save Sheet API URL
       </button>
     </div>
   </div>
@@ -977,104 +1124,183 @@
   </footer>
 
   <script>
-    // Paste your deployed Google Apps Script Web App URL below (or configure via the top-right API Config button):
     let SCRIPT_URL = localStorage.getItem("nlcon_cms_script_url") || "";
-    let activeAdminPin = "";
+    let verifiedAdminPin = ""; // Remains empty until correct PIN is verified; blocks all sheet reads/writes when empty
 
-    // Sample Pre-Loaded Demo Records (Automatically replaced by live Google Sheet data once SCRIPT_URL is connected)
-    let state = {
+    // Pre-loaded Demo Records (Displayed after valid PIN unlock when testing before live Sheet connection)
+    const DEMO_DATA = {
       students: [
-        { RollNo: "BSN-05-101", FullName: "Mudassir Hussain Khan", FatherName: "Hussain Khan", Semester: "5th Semester", CNIC: "36302-4589123-1", Phone: "0300-7123456", UHSRegNo: "UHS-2024-8812", Status: "Active", DocLink: "https://drive.google.com" },
-        { RollNo: "BSN-05-102", FullName: "Zain Luqman", FatherName: "Muhammad Luqman", Semester: "5th Semester", CNIC: "36302-7741258-3", Phone: "0301-6543210", UHSRegNo: "UHS-2024-8813", Status: "Active", DocLink: "https://drive.google.com" },
-        { RollNo: "BSN-05-103", FullName: "Aroosa Gull", FatherName: "Tariq Mahmood", Semester: "5th Semester", CNIC: "36302-9981234-8", Phone: "0302-8877665", UHSRegNo: "UHS-2024-8814", Status: "Active", DocLink: "https://drive.google.com" },
-        { RollNo: "BSN-05-104", FullName: "Meerab Gill", FatherName: "Samuel Gill", Semester: "5th Semester", CNIC: "36302-3321987-4", Phone: "0304-5544332", UHSRegNo: "UHS-2024-8815", Status: "Active", DocLink: "https://drive.google.com" }
+        { RollNo: "BSN-05-101", FullName: "Mudassir Hussain Khan", FatherName: "Hussain Khan", StudySystem: "Semester System", ClassYear: "5th Semester", CNIC: "36302-4589123-1", Phone: "0300-7123456", UHSRegNo: "UHS-2024-8812", Status: "Active", DocLink: "https://drive.google.com" },
+        { RollNo: "BSN-05-102", FullName: "Zain Luqman", FatherName: "Muhammad Luqman", StudySystem: "Semester System", ClassYear: "5th Semester", CNIC: "36302-7741258-3", Phone: "0301-6543210", UHSRegNo: "UHS-2024-8813", Status: "Active", DocLink: "https://drive.google.com" },
+        { RollNo: "ANN-02-201", FullName: "Ayesha Siddiqua", FatherName: "Tariq Mehmood", StudySystem: "Annual System", ClassYear: "2nd Year (Annual)", CNIC: "36302-9981234-8", Phone: "0302-8877665", UHSRegNo: "NEB-2025-4410", Status: "Active", DocLink: "https://drive.google.com" },
+        { RollNo: "ANN-01-114", FullName: "Bilal Raza", FatherName: "Raza Hussain", StudySystem: "Annual System", ClassYear: "1st Year (Annual)", CNIC: "36302-3321987-4", Phone: "0304-5544332", UHSRegNo: "NEB-2026-1190", Status: "Active", DocLink: "https://drive.google.com" }
       ],
       faculty: [
-        { EmpID: "FAC-101", FullName: "Mam Misbaha", Designation: "Senior Nursing Lecturer", Qualification: "MSN / BSN", AssignedSubject: "Pharmacology & Adult Health Nursing", CNIC: "36302-1122334-2", Phone: "0300-8899001", Status: "Active", DocLink: "https://drive.google.com" },
-        { EmpID: "FAC-102", FullName: "Sir Kamran Ahmed", Designation: "Assistant Professor", Qualification: "MSN (Epidemiology)", AssignedSubject: "Nursing Research Skills (PERLs)", CNIC: "36302-5566778-9", Phone: "0301-7766554", Status: "Active", DocLink: "https://drive.google.com" }
+        { EmpID: "FAC-101", FullName: "Mam Misbaha", Designation: "Senior Nursing Lecturer", Qualification: "MSN / BSN", AssignedSubject: "Pharmacology & Adult Health", CNIC: "36302-1122334-2", Phone: "0300-8899001", Status: "Active", DocLink: "https://drive.google.com" },
+        { EmpID: "FAC-102", FullName: "Sir Kamran Ahmed", Designation: "Assistant Professor", Qualification: "MSN (Epidemiology)", AssignedSubject: "Research Skills (PERLs)", CNIC: "36302-5566778-9", Phone: "0301-7766554", Status: "Active", DocLink: "https://drive.google.com" }
       ],
       fees: [
-        { ChallanNo: "CH-20261", RollNo: "BSN-05-101", StudentName: "Mudassir Hussain Khan", Semester: "5th Semester", TotalFee: 85000, PaidFee: 85000, Balance: 0, Status: "Paid", DueDate: "2026-12-10" },
-        { ChallanNo: "CH-20262", RollNo: "BSN-05-102", StudentName: "Zain Luqman", Semester: "5th Semester", TotalFee: 85000, PaidFee: 50000, Balance: 35000, Status: "Partial", DueDate: "2026-12-20" },
-        { ChallanNo: "CH-20263", RollNo: "BSN-05-103", StudentName: "Aroosa Gull", Semester: "5th Semester", TotalFee: 85000, PaidFee: 85000, Balance: 0, Status: "Paid", DueDate: "2026-12-10" },
-        { ChallanNo: "CH-20264", RollNo: "BSN-05-104", StudentName: "Meerab Gill", Semester: "5th Semester", TotalFee: 85000, PaidFee: 0, Balance: 85000, Status: "Pending", DueDate: "2026-12-22" }
+        { ChallanNo: "CH-20261", RollNo: "BSN-05-101", StudentName: "Mudassir Hussain Khan", ClassYear: "5th Semester", TotalFee: 85000, PaidFee: 85000, Balance: 0, Status: "Paid", DueDate: "2026-12-10" },
+        { ChallanNo: "CH-20262", RollNo: "BSN-05-102", StudentName: "Zain Luqman", ClassYear: "5th Semester", TotalFee: 85000, PaidFee: 50000, Balance: 35000, Status: "Partial", DueDate: "2026-12-20" },
+        { ChallanNo: "CH-20263", RollNo: "ANN-02-201", StudentName: "Ayesha Siddiqua", ClassYear: "2nd Year (Annual)", TotalFee: 65000, PaidFee: 65000, Balance: 0, Status: "Paid", DueDate: "2026-12-10" },
+        { ChallanNo: "CH-20264", RollNo: "ANN-01-114", StudentName: "Bilal Raza", ClassYear: "1st Year (Annual)", TotalFee: 65000, PaidFee: 0, Balance: 65000, Status: "Pending", DueDate: "2026-12-25" }
       ],
       leaves: [
-        { LeaveID: "LV-4102", Role: "Student", PersonID: "BSN-05-102", FullName: "Zain Luqman", DeptOrSem: "5th Semester", LeaveType: "Medical Leave", FromDate: "2026-12-15", ToDate: "2026-12-16", Reason: "High fever and viral flu recovery", Status: "Pending" },
-        { LeaveID: "LV-4103", Role: "Faculty", PersonID: "FAC-101", FullName: "Mam Misbaha", DeptOrSem: "Nursing Faculty", LeaveType: "Exam Duty", FromDate: "2026-12-18", ToDate: "2026-12-18", Reason: "UHS External Viva Duty", Status: "Approved" }
+        { LeaveID: "LV-4102", Role: "Student", PersonID: "BSN-05-102", FullName: "Zain Luqman", ProgramClass: "BSN 5th Semester", LeaveType: "Medical Leave", FromDate: "2026-12-15", ToDate: "2026-12-16", Reason: "Viral fever recovery", AttachmentURL: "https://drive.google.com", Status: "Pending" },
+        { LeaveID: "LV-4103", Role: "Faculty", PersonID: "FAC-101", FullName: "Mam Misbaha", ProgramClass: "Senior Nursing Lecturer", LeaveType: "UHS Exam Duty", FromDate: "2026-12-18", ToDate: "2026-12-18", Reason: "External Viva Duty", AttachmentURL: "", Status: "Approved" }
       ],
       documents: [
         { DocID: "DOC-901", UploadedAt: "14-Dec-2026", Role: "Student", PersonID: "BSN-05-101", FullName: "Mudassir Hussain Khan", DocTitle: "Paid Fee Deposit Challan", FileName: "Challan_Sem5.pdf", DriveURL: "https://drive.google.com" },
-        { DocID: "DOC-902", UploadedAt: "14-Dec-2026", Role: "Faculty", PersonID: "FAC-101", FullName: "Mam Misbaha", DocTitle: "PNC Registration Card", FileName: "PNC_Card_Verified.pdf", DriveURL: "https://drive.google.com" }
+        { DocID: "DOC-902", UploadedAt: "14-Dec-2026", Role: "Faculty", PersonID: "FAC-101", FullName: "Mam Misbaha", DocTitle: "Valid PNC Registration Card", FileName: "PNC_Verified.pdf", DriveURL: "https://drive.google.com" }
       ]
     };
 
-    // Mode Switching (Admin Dashboard vs Student/Faculty Portal)
-    const btnAdminMode = document.getElementById("btnAdminMode");
-    const btnPortalMode = document.getElementById("btnPortalMode");
-    const adminSection = document.getElementById("adminSection");
-    const portalSection = document.getElementById("portalSection");
+    let state = { students: [], faculty: [], fees: [], leaves: [], documents: [] };
 
-    btnAdminMode.addEventListener("click", () => {
-      btnAdminMode.classList.add("active-mode");
-      btnPortalMode.classList.remove("active-mode");
-      adminSection.classList.remove("hidden");
-      portalSection.classList.add("hidden");
-    });
+    // Top Mode Switcher (Admin vs Student Portal vs Faculty Portal)
+    const sections = {
+      admin: document.getElementById("adminSection"),
+      student: document.getElementById("studentPortalSection"),
+      faculty: document.getElementById("facultyPortalSection")
+    };
+    const modeBtns = {
+      admin: document.getElementById("btnAdminMode"),
+      student: document.getElementById("btnStudentPortalMode"),
+      faculty: document.getElementById("btnFacultyPortalMode")
+    };
 
-    btnPortalMode.addEventListener("click", () => {
-      btnPortalMode.classList.add("active-mode");
-      btnAdminMode.classList.remove("active-mode");
-      portalSection.classList.remove("hidden");
-      adminSection.classList.add("hidden");
-    });
-
-    // Admin PIN Verification
-    document.getElementById("btnUnlockAdmin").addEventListener("click", async () => {
-      const enteredPin = document.getElementById("adminPinInput").value.trim();
-      if (!enteredPin) return alert("Please enter Admin PIN.");
-      activeAdminPin = enteredPin;
-
-      if (SCRIPT_URL) {
-        await fetchLiveSheetData();
-      } else {
-        if (enteredPin !== "2026") {
-          return alert("Invalid Demo PIN. Use 2026.");
-        }
-      }
-
-      document.getElementById("adminLoginCard").classList.add("hidden");
-      document.getElementById("adminWorkspace").classList.remove("hidden");
-      renderAllTables();
-    });
-
-    // Sync Live Data from Google Sheets
-    async function fetchLiveSheetData() {
-      if (!SCRIPT_URL || !activeAdminPin) return;
-      document.getElementById("syncStatusText").textContent = "Syncing live records from Google Sheets...";
-      try {
-        const res = await fetch(`${SCRIPT_URL}?action=getAll&pin=${encodeURIComponent(activeAdminPin)}`);
-        const json = await res.json();
-        if (json.status === "success") {
-          state.students = json.students || [];
-          state.faculty = json.faculty || [];
-          state.fees = json.fees || [];
-          state.leaves = json.leaves || [];
-          state.documents = json.documents || [];
-          document.getElementById("connectionBadge").textContent = "Live Google Cloud Synced";
-          document.getElementById("syncStatusText").textContent = "Connected to NLCON Google Sheet & Drive Vault.";
-          renderAllTables();
-        } else {
-          alert(json.message || "Sync error.");
-        }
-      } catch (err) {
-        document.getElementById("syncStatusText").textContent = "Offline / Network issue — showing cached data.";
-      }
+    function switchMode(mode) {
+      Object.keys(sections).forEach((k) => {
+        sections[k].classList.toggle("hidden", k !== mode);
+        modeBtns[k].classList.toggle("active-mode", k === mode);
+      });
     }
 
-    document.getElementById("btnRefreshData").addEventListener("click", fetchLiveSheetData);
+    modeBtns.admin.addEventListener("click", () => switchMode("admin"));
+    modeBtns.student.addEventListener("click", () => switchMode("student"));
+    modeBtns.faculty.addEventListener("click", () => switchMode("faculty"));
 
-    // Tab Navigation inside Admin Dashboard
+    // Toggle Semester vs Annual Year dropdown options in Add Student Modal
+    window.toggleStudentClassOptions = function () {
+      const sys = document.getElementById("stSystem").value;
+      const sel = document.getElementById("stClassYear");
+      if (sys === "Annual System") {
+        sel.innerHTML = `
+          <option value="1st Year (Annual)">1st Year (Annual)</option>
+          <option value="2nd Year (Annual)">2nd Year (Annual)</option>
+          <option value="3rd Year (Annual)">3rd Year (Annual)</option>
+          <option value="4th Year (Annual)">4th Year (Annual)</option>
+        `;
+      } else {
+        sel.innerHTML = `
+          <option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option>
+          <option>4th Semester</option><option selected>5th Semester</option><option>6th Semester</option>
+          <option>7th Semester</option><option>8th Semester</option>
+        `;
+      }
+    };
+
+    // STRICT PIN VERIFICATION GATE (Blocks Sheet Sync on Wrong PIN)
+    document.getElementById("btnUnlockAdmin").addEventListener("click", async () => {
+      const enteredPin = document.getElementById("adminPinInput").value.trim();
+      const errBox = document.getElementById("pinErrorBox");
+      errBox.style.display = "none";
+
+      if (!enteredPin) {
+        errBox.textContent = "Please enter the Admin PIN.";
+        errBox.style.display = "block";
+        return;
+      }
+
+      // If live Google Sheet URL is configured, verify PIN directly with Apps Script first
+      if (SCRIPT_URL) {
+        document.getElementById("syncStatusText").textContent = "Verifying Admin PIN with Google Sheets...";
+        try {
+          const res = await fetch(`${SCRIPT_URL}?action=verifyAndGetAll&pin=${encodeURIComponent(enteredPin)}`);
+          const json = await res.json();
+
+          if (json.status === "unauthorized" || json.status !== "success") {
+            verifiedAdminPin = "";
+            errBox.textContent = json.message || "Wrong PIN! Sheet sync blocked.";
+            errBox.style.display = "block";
+            document.getElementById("syncStatusText").textContent = "Access Denied — Wrong PIN entered. Sheet sync blocked.";
+            return;
+          }
+
+          // Correct PIN verified from Google Sheet
+          verifiedAdminPin = enteredPin;
+          state.students = json.students && json.students.length ? json.students : JSON.parse(JSON.stringify(DEMO_DATA.students));
+          state.faculty = json.faculty && json.faculty.length ? json.faculty : JSON.parse(JSON.stringify(DEMO_DATA.faculty));
+          state.fees = json.fees && json.fees.length ? json.fees : JSON.parse(JSON.stringify(DEMO_DATA.fees));
+          state.leaves = json.leaves && json.leaves.length ? json.leaves : JSON.parse(JSON.stringify(DEMO_DATA.leaves));
+          state.documents = json.documents && json.documents.length ? json.documents : JSON.parse(JSON.stringify(DEMO_DATA.documents));
+
+          unlockWorkspaceUI("Live Google Sheet Synced");
+        } catch (err) {
+          errBox.textContent = "Network error while verifying PIN with Google Sheets.";
+          errBox.style.display = "block";
+        }
+      } else {
+        // Offline / Demo mode check (Default PIN: 2026)
+        if (enteredPin !== "2026") {
+          verifiedAdminPin = "";
+          errBox.textContent = "Wrong PIN! Access denied. (Use 2026 for Demo Mode)";
+          errBox.style.display = "block";
+          document.getElementById("syncStatusText").textContent = "Access Denied — Wrong PIN entered.";
+          return;
+        }
+        verifiedAdminPin = enteredPin;
+        state = JSON.parse(JSON.stringify(DEMO_DATA));
+        unlockWorkspaceUI("Demo Mode Unlocked (All Sample Work Loaded)");
+      }
+    });
+
+    function unlockWorkspaceUI(statusLabel) {
+      document.getElementById("adminLoginCard").classList.add("hidden");
+      document.getElementById("adminWorkspace").classList.remove("hidden");
+      document.getElementById("btnRefreshData").classList.remove("hidden");
+      document.getElementById("btnLockAdmin").classList.remove("hidden");
+
+      const badge = document.getElementById("connectionBadge");
+      badge.textContent = statusLabel;
+      badge.classList.remove("locked");
+      document.getElementById("syncStatusText").textContent = "PIN Verified — Full Admin Dashboard & Direct Actions Active.";
+      renderAllTables();
+    }
+
+    // Lock Dashboard Button
+    document.getElementById("btnLockAdmin").addEventListener("click", () => {
+      verifiedAdminPin = "";
+      state = { students: [], faculty: [], fees: [], leaves: [], documents: [] };
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminWorkspace").classList.add("hidden");
+      document.getElementById("adminLoginCard").classList.remove("hidden");
+      document.getElementById("btnRefreshData").classList.add("hidden");
+      document.getElementById("btnLockAdmin").classList.add("hidden");
+      const badge = document.getElementById("connectionBadge");
+      badge.textContent = "Locked (No Sheet Sync)";
+      badge.classList.add("locked");
+      document.getElementById("syncStatusText").textContent = "Dashboard Locked — Enter valid Admin PIN to unlock & sync.";
+    });
+
+    // Manual Re-Sync Button (Only runs if PIN is verified)
+    document.getElementById("btnRefreshData").addEventListener("click", async () => {
+      if (!verifiedAdminPin || !SCRIPT_URL) return renderAllTables();
+      document.getElementById("syncStatusText").textContent = "Refreshing live records from Google Sheets...";
+      const res = await fetch(`${SCRIPT_URL}?action=verifyAndGetAll&pin=${encodeURIComponent(verifiedAdminPin)}`);
+      const json = await res.json();
+      if (json.status === "success") {
+        if (json.students.length) state.students = json.students;
+        if (json.faculty.length) state.faculty = json.faculty;
+        if (json.fees.length) state.fees = json.fees;
+        if (json.leaves.length) state.leaves = json.leaves;
+        if (json.documents.length) state.documents = json.documents;
+        document.getElementById("syncStatusText").textContent = "Latest records synced from Google Sheets.";
+        renderAllTables();
+      }
+    });
+
+    // Admin Module Tabs
     document.getElementById("adminTabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".tab-btn");
       if (!btn) return;
@@ -1085,14 +1311,18 @@
       document.getElementById(target).classList.remove("hidden");
     });
 
-    // Global One-Click Search Filter
     document.getElementById("globalSearchInput").addEventListener("input", renderAllTables);
 
     function renderAllTables() {
+      if (!verifiedAdminPin) return; // Guard: never render data if PIN isn't verified
       const query = document.getElementById("globalSearchInput").value.trim().toLowerCase();
 
-      // Update KPIs
+      // KPIs
       document.getElementById("kpiStudents").textContent = state.students.length;
+      const semCount = state.students.filter((s) => s.StudySystem !== "Annual System").length;
+      const annCount = state.students.filter((s) => s.StudySystem === "Annual System").length;
+      document.getElementById("kpiSystemSplit").textContent = `${semCount} Semester • ${annCount} Annual Year`;
+
       document.getElementById("kpiFaculty").textContent = state.faculty.length;
 
       let totalPendingBalance = 0;
@@ -1110,10 +1340,8 @@
       const pendingLeaves = state.leaves.filter((l) => l.Status === "Pending").length;
       document.getElementById("kpiPendingLeaves").textContent = pendingLeaves;
 
-      // Render Students
-      const filteredStudents = state.students.filter((s) =>
-        JSON.stringify(s).toLowerCase().includes(query)
-      );
+      // 1. Students Table with Direct Dashboard Actions
+      const filteredStudents = state.students.filter((s) => JSON.stringify(s).toLowerCase().includes(query));
       document.getElementById("studentCountBadge").textContent = `${filteredStudents.length} Records`;
       document.getElementById("studentsTableBody").innerHTML = filteredStudents.map((s) => {
         const feeRec = state.fees.find((f) => f.RollNo === s.RollNo);
@@ -1122,102 +1350,112 @@
         return `
           <tr>
             <td><strong>${s.RollNo}</strong></td>
-            <td><strong>${s.FullName}</strong></td>
-            <td>${s.FatherName}</td>
-            <td>${s.Semester}</td>
+            <td><strong>${s.FullName}</strong><br><small style="color:var(--text-muted)">S/D: ${s.FatherName}</small></td>
+            <td><span class="badge badge-system">${s.StudySystem || "Semester System"}</span><br><strong>${s.ClassYear}</strong></td>
             <td>${s.CNIC}<br><small style="color:var(--text-muted)">${s.Phone}</small></td>
             <td><span class="badge ${badgeCls}">${fStatus}</span></td>
-            <td>${s.DocLink ? `<a class="doc-link" href="${s.DocLink}" target="_blank">Open Folder ↗</a>` : "—"}</td>
-            <td><button type="button" class="btn btn-secondary btn-sm" onclick="viewOneClickProfile('${s.RollNo}')">1-Click View</button></td>
+            <td>
+              <div class="direct-actions">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="viewOneClickProfile('${s.RollNo}')">1-Click View</button>
+                ${feeRec && feeRec.Status !== "Paid" ? `<button type="button" class="btn btn-approve btn-sm" onclick="markFeePaid('${feeRec.ChallanNo}')">Clear Fee ✓</button>` : ""}
+                ${s.DocLink ? `<a class="btn btn-secondary btn-sm" href="${s.DocLink}" target="_blank" style="text-decoration:none;">Drive ↗</a>` : ""}
+                <button type="button" class="btn btn-reject btn-sm" onclick="deleteRow('Students', '${s.RollNo}')">Delete</button>
+              </div>
+            </td>
           </tr>
         `;
       }).join("");
 
-      // Render Faculty
-      const filteredFaculty = state.faculty.filter((f) =>
-        JSON.stringify(f).toLowerCase().includes(query)
-      );
+      // 2. Faculty Table with Direct Actions
+      const filteredFaculty = state.faculty.filter((f) => JSON.stringify(f).toLowerCase().includes(query));
       document.getElementById("facultyCountBadge").textContent = `${filteredFaculty.length} Faculty`;
       document.getElementById("facultyTableBody").innerHTML = filteredFaculty.map((f) => `
         <tr>
           <td><strong>${f.EmpID}</strong></td>
           <td><strong>${f.FullName}</strong></td>
-          <td>${f.Designation}</td>
-          <td>${f.Qualification}</td>
+          <td>${f.Designation}<br><small style="color:var(--text-muted)">${f.Qualification}</small></td>
           <td>${f.AssignedSubject}</td>
           <td>${f.Phone}<br><small style="color:var(--text-muted)">${f.CNIC}</small></td>
-          <td><span class="badge badge-active">${f.Status}</span></td>
-          <td>${f.DocLink ? `<a class="doc-link" href="${f.DocLink}" target="_blank">Drive Files ↗</a>` : "—"}</td>
+          <td>
+            <div class="direct-actions">
+              ${f.DocLink ? `<a class="btn btn-secondary btn-sm" href="${f.DocLink}" target="_blank" style="text-decoration:none;">Docs ↗</a>` : ""}
+              <button type="button" class="btn btn-reject btn-sm" onclick="deleteRow('Faculty', '${f.EmpID}')">Delete</button>
+            </div>
+          </td>
         </tr>
       `).join("");
 
-      // Render Fees
-      const filteredFees = state.fees.filter((f) =>
-        JSON.stringify(f).toLowerCase().includes(query)
-      );
+      // 3. Fees Table with Direct Actions
+      const filteredFees = state.fees.filter((f) => JSON.stringify(f).toLowerCase().includes(query));
       document.getElementById("feesTableBody").innerHTML = filteredFees.map((f) => {
         const badgeCls = f.Status === "Paid" ? "badge-paid" : "badge-pending";
         return `
           <tr>
             <td><strong>${f.ChallanNo}</strong></td>
-            <td>${f.RollNo}</td>
-            <td><strong>${f.StudentName}</strong></td>
-            <td>${f.Semester}</td>
+            <td><strong>${f.StudentName}</strong><br><small>${f.RollNo}</small></td>
+            <td>${f.ClassYear}</td>
             <td>Rs. ${Number(f.TotalFee).toLocaleString()}</td>
             <td>Rs. ${Number(f.PaidFee).toLocaleString()}</td>
             <td><strong>Rs. ${Number(f.Balance).toLocaleString()}</strong></td>
             <td><span class="badge ${badgeCls}">${f.Status}</span></td>
             <td>
-              ${f.Status !== "Paid"
-                ? `<button type="button" class="btn btn-approve btn-sm" onclick="markFeePaid('${f.ChallanNo}')">Mark Paid ✓</button>`
-                : `<span style="font-size:0.75rem;color:var(--success-text);font-weight:800;">Cleared</span>`}
+              <div class="direct-actions">
+                ${f.Status !== "Paid"
+                  ? `<button type="button" class="btn btn-approve btn-sm" onclick="markFeePaid('${f.ChallanNo}')">Mark Paid ✓</button>`
+                  : `<span style="font-size:0.74rem;color:var(--success-text);font-weight:800;">Paid ✓</span>`}
+                <button type="button" class="btn btn-reject btn-sm" onclick="deleteRow('Fees', '${f.ChallanNo}')">Delete</button>
+              </div>
             </td>
           </tr>
         `;
       }).join("");
 
-      // Render Leaves
-      const filteredLeaves = state.leaves.filter((l) =>
-        JSON.stringify(l).toLowerCase().includes(query)
-      );
+      // 4. Leaves Table with Direct Decision & Leave Folder Link
+      const filteredLeaves = state.leaves.filter((l) => JSON.stringify(l).toLowerCase().includes(query));
       document.getElementById("leavesTableBody").innerHTML = filteredLeaves.map((l) => {
         const bCls = l.Status === "Approved" ? "badge-approved" : (l.Status === "Rejected" ? "badge-rejected" : "badge-pending");
         return `
           <tr>
             <td><strong>${l.LeaveID}</strong></td>
-            <td>${l.Role}</td>
-            <td><strong>${l.FullName}</strong><br><small>${l.PersonID}</small></td>
-            <td>${l.DeptOrSem}</td>
-            <td><strong>${l.LeaveType}</strong><br><small>${l.FromDate} to ${l.ToDate}</small></td>
-            <td>${l.Reason}</td>
+            <td><span class="badge badge-system">${l.Role}</span><br><strong>${l.FullName}</strong> (${l.PersonID})</td>
+            <td>${l.ProgramClass}</td>
+            <td><strong>${l.LeaveType}</strong><br><small>${l.FromDate} → ${l.ToDate}</small></td>
+            <td>
+              ${l.Reason}
+              ${l.AttachmentURL ? `<br><a class="doc-link" href="${l.AttachmentURL}" target="_blank">📎 View Leave Attachment ↗</a>` : ""}
+            </td>
             <td><span class="badge ${bCls}">${l.Status}</span></td>
             <td>
-              <button type="button" class="btn btn-approve btn-sm" onclick="decideLeave('${l.LeaveID}', 'Approved')">Approve</button>
-              <button type="button" class="btn btn-reject btn-sm" onclick="decideLeave('${l.LeaveID}', 'Rejected')">Reject</button>
+              <div class="direct-actions">
+                <button type="button" class="btn btn-approve btn-sm" onclick="decideLeave('${l.LeaveID}', 'Approved')">Approve</button>
+                <button type="button" class="btn btn-reject btn-sm" onclick="decideLeave('${l.LeaveID}', 'Rejected')">Reject</button>
+              </div>
             </td>
           </tr>
         `;
       }).join("");
 
-      // Render Documents
-      const filteredDocs = state.documents.filter((d) =>
-        JSON.stringify(d).toLowerCase().includes(query)
-      );
+      // 5. Documents Vault Table
+      const filteredDocs = state.documents.filter((d) => JSON.stringify(d).toLowerCase().includes(query));
       document.getElementById("docsTableBody").innerHTML = filteredDocs.map((d) => `
         <tr>
           <td><strong>${d.DocID}</strong></td>
           <td>${d.UploadedAt}</td>
-          <td>${d.Role}</td>
+          <td><span class="badge badge-system">${d.Role === "Faculty" ? "Faculty_Documents" : "Student_Documents"}</span></td>
           <td><strong>${d.FullName}</strong> (${d.PersonID})</td>
-          <td>${d.DocTitle}</td>
-          <td>${d.FileName}</td>
-          <td><a class="doc-link" href="${d.DriveURL}" target="_blank">Open Document ↗</a></td>
+          <td>${d.DocTitle} <small style="color:var(--text-muted)">(${d.FileName})</small></td>
+          <td>
+            <div class="direct-actions">
+              <a class="btn btn-primary btn-sm" href="${d.DriveURL}" target="_blank" style="text-decoration:none;">Open File ↗</a>
+              <button type="button" class="btn btn-reject btn-sm" onclick="deleteRow('Documents', '${d.DocID}')">Delete</button>
+            </div>
+          </td>
         </tr>
       `).join("");
     }
 
-    // One-Click Complete Student Profile Popup
-    window.viewOneClickProfile = function(rollNo) {
+    // One-Click Complete Record Summary
+    window.viewOneClickProfile = function (rollNo) {
       const st = state.students.find((s) => s.RollNo === rollNo);
       if (!st) return;
       const fee = state.fees.find((f) => f.RollNo === rollNo);
@@ -1227,26 +1465,27 @@
       document.getElementById("profileModalBody").innerHTML = `
         <div style="background:var(--surface-alt); padding:12px; border-radius:12px; margin-bottom:10px; border:1px solid var(--border);">
           <div><strong>Name:</strong> ${st.FullName} (S/D of ${st.FatherName})</div>
-          <div><strong>Roll No:</strong> ${st.RollNo} &bull; <strong>Semester:</strong> ${st.Semester}</div>
+          <div><strong>Roll No:</strong> ${st.RollNo} &bull; <strong>System:</strong> ${st.StudySystem} (${st.ClassYear})</div>
           <div><strong>CNIC:</strong> ${st.CNIC} &bull; <strong>Phone:</strong> ${st.Phone}</div>
-          <div><strong>UHS Reg:</strong> ${st.UHSRegNo || "Pending"}</div>
+          <div><strong>Registration No:</strong> ${st.UHSRegNo || "Pending"}</div>
         </div>
         <div style="margin-bottom:10px;">
-          <strong>💳 Fee Deposit Status:</strong> ${fee ? `${fee.Status} (Paid: Rs. ${Number(fee.PaidFee).toLocaleString()} / Total: Rs. ${Number(fee.TotalFee).toLocaleString()})` : "No Fee Record Yet"}
+          <strong>💳 Fee Deposit Status:</strong> ${fee ? `${fee.Status} (Paid: Rs. ${Number(fee.PaidFee).toLocaleString()} / Total: Rs. ${Number(fee.TotalFee).toLocaleString()})` : "No Challan Recorded"}
         </div>
         <div style="margin-bottom:10px;">
-          <strong>📅 Leave History:</strong> ${lvs.length} application(s) on record
+          <strong>📅 Leave Applications:</strong> ${lvs.length} record(s)
         </div>
         <div>
-          <strong>📂 Online Documents (${docs.length}):</strong>
-          ${docs.length ? docs.map((d) => `<div>• <a class="doc-link" href="${d.DriveURL}" target="_blank">${d.DocTitle} (${d.FileName}) ↗</a></div>`).join("") : "No uploaded files yet."}
+          <strong>📂 Uploaded Documents (${docs.length}):</strong>
+          ${docs.length ? docs.map((d) => `<div>• <a class="doc-link" href="${d.DriveURL}" target="_blank">${d.DocTitle} (${d.FileName}) ↗</a></div>`).join("") : "No files uploaded yet."}
         </div>
       `;
       openModal("profileModal");
     };
 
-    // One-Click Fee Status Update
-    window.markFeePaid = async function(challanNo) {
+    // Direct Dashboard Actions (Mark Fee Paid, Approve/Reject Leave, Delete Row)
+    window.markFeePaid = async function (challanNo) {
+      if (!verifiedAdminPin) return;
       const target = state.fees.find((f) => f.ChallanNo === challanNo);
       if (target) {
         target.PaidFee = target.TotalFee;
@@ -1255,32 +1494,48 @@
         renderAllTables();
       }
       if (SCRIPT_URL) {
-        await postToBackend({ action: "updateFeeStatus", pin: activeAdminPin, challanNo, newStatus: "Paid" });
+        await postToBackend({ action: "updateFeeStatus", pin: verifiedAdminPin, challanNo, newStatus: "Paid" });
       }
     };
 
-    // One-Click Leave Approval / Rejection
-    window.decideLeave = async function(leaveId, newStatus) {
+    window.decideLeave = async function (leaveId, newStatus) {
+      if (!verifiedAdminPin) return;
       const target = state.leaves.find((l) => l.LeaveID === leaveId);
       if (target) {
         target.Status = newStatus;
         renderAllTables();
       }
       if (SCRIPT_URL) {
-        await postToBackend({ action: "updateLeaveStatus", pin: activeAdminPin, leaveId, newStatus });
+        await postToBackend({ action: "updateLeaveStatus", pin: verifiedAdminPin, leaveId, newStatus });
       }
     };
 
-    // Form Submissions (Admin Add Student / Faculty / Fee)
+    window.deleteRow = async function (sheetName, recordId) {
+      if (!verifiedAdminPin) return;
+      if (!confirm(`Delete record ${recordId} from ${sheetName}?`)) return;
+      if (sheetName === "Students") state.students = state.students.filter((r) => r.RollNo !== recordId);
+      if (sheetName === "Faculty") state.faculty = state.faculty.filter((r) => r.EmpID !== recordId);
+      if (sheetName === "Fees") state.fees = state.fees.filter((r) => r.ChallanNo !== recordId);
+      if (sheetName === "Documents") state.documents = state.documents.filter((r) => r.DocID !== recordId);
+      renderAllTables();
+
+      if (SCRIPT_URL) {
+        await postToBackend({ action: "deleteRecord", pin: verifiedAdminPin, sheetName, recordId });
+      }
+    };
+
+    // Admin Forms (Add Student, Faculty, Fee)
     document.getElementById("addStudentForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!verifiedAdminPin) return;
       const payload = {
         action: "saveStudent",
-        pin: activeAdminPin,
+        pin: verifiedAdminPin,
         rollNo: document.getElementById("stRoll").value.trim(),
+        studySystem: document.getElementById("stSystem").value,
+        classYear: document.getElementById("stClassYear").value,
         fullName: document.getElementById("stName").value.trim(),
         fatherName: document.getElementById("stFather").value.trim(),
-        semester: document.getElementById("stSem").value,
         cnic: document.getElementById("stCnic").value.trim(),
         phone: document.getElementById("stPhone").value.trim(),
         uhsReg: document.getElementById("stUhs").value.trim(),
@@ -1288,8 +1543,8 @@
       };
       state.students.unshift({
         RollNo: payload.rollNo, FullName: payload.fullName, FatherName: payload.fatherName,
-        Semester: payload.semester, CNIC: payload.cnic, Phone: payload.phone,
-        UHSRegNo: payload.uhsReg, Status: "Active", DocLink: payload.docLink
+        StudySystem: payload.studySystem, ClassYear: payload.classYear,
+        CNIC: payload.cnic, Phone: payload.phone, UHSRegNo: payload.uhsReg, Status: "Active", DocLink: payload.docLink
       });
       renderAllTables();
       closeModal("studentModal");
@@ -1299,9 +1554,10 @@
 
     document.getElementById("addFacultyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!verifiedAdminPin) return;
       const payload = {
         action: "saveFaculty",
-        pin: activeAdminPin,
+        pin: verifiedAdminPin,
         empId: document.getElementById("fcId").value.trim(),
         fullName: document.getElementById("fcName").value.trim(),
         designation: document.getElementById("fcDesig").value.trim(),
@@ -1324,6 +1580,7 @@
 
     document.getElementById("addFeeForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!verifiedAdminPin) return;
       const total = Number(document.getElementById("feTotal").value);
       const paid = Number(document.getElementById("fePaid").value);
       const balance = Math.max(0, total - paid);
@@ -1331,18 +1588,18 @@
 
       const payload = {
         action: "saveFee",
-        pin: activeAdminPin,
+        pin: verifiedAdminPin,
         challanNo: document.getElementById("feChallan").value.trim(),
         rollNo: document.getElementById("feRoll").value.trim(),
         studentName: document.getElementById("feName").value.trim(),
-        semester: document.getElementById("feSem").value.trim(),
+        classYear: document.getElementById("feSem").value.trim(),
         totalFee: total,
         paidFee: paid,
         dueDate: document.getElementById("feDue").value
       };
       state.fees.unshift({
         ChallanNo: payload.challanNo, RollNo: payload.rollNo, StudentName: payload.studentName,
-        Semester: payload.semester, TotalFee: total, PaidFee: paid, Balance: balance, Status: status
+        ClassYear: payload.classYear, TotalFee: total, PaidFee: paid, Balance: balance, Status: status
       });
       renderAllTables();
       closeModal("feeModal");
@@ -1350,51 +1607,99 @@
       if (SCRIPT_URL) await postToBackend(payload);
     });
 
-    // Public Student / Faculty Leave Form
-    document.getElementById("publicLeaveForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const payload = {
-        action: "submitLeave",
-        role: document.getElementById("lvRole").value,
-        personId: document.getElementById("lvPersonId").value.trim(),
-        fullName: document.getElementById("lvFullName").value.trim(),
-        departmentOrSem: document.getElementById("lvDept").value.trim(),
-        leaveType: document.getElementById("lvType").value,
-        fromDate: document.getElementById("lvFrom").value,
-        toDate: document.getElementById("lvTo").value,
-        reason: document.getElementById("lvReason").value.trim()
+    // Helper: Handle Leave Submission (with Optional File to Separate Leave_Applications Folder)
+    async function handleLeaveSubmit(formEl, role, personId, fullName, programClass, leaveType, fromDate, toDate, reason, fileInputEl) {
+      const file = fileInputEl.files[0];
+      if (file && file.size > 5 * 1024 * 1024) {
+        return alert("Attached file must be smaller than 5 MB.");
+      }
+
+      const sendLeave = async (base64Data, fileName, mimeType) => {
+        const payload = {
+          action: "submitLeave",
+          role, personId, fullName, programClass, leaveType, fromDate, toDate, reason,
+          base64Data: base64Data || "",
+          fileName: fileName || "",
+          mimeType: mimeType || ""
+        };
+
+        let savedUrl = "";
+        if (SCRIPT_URL) {
+          const res = await postToBackend(payload);
+          if (res && res.attachmentUrl) savedUrl = res.attachmentUrl;
+        }
+
+        if (verifiedAdminPin) {
+          state.leaves.unshift({
+            LeaveID: "LV-" + Math.floor(1000 + Math.random() * 9000),
+            Role: role, PersonID: personId, FullName: fullName, ProgramClass: programClass,
+            LeaveType: leaveType, FromDate: fromDate, ToDate: toDate, Reason: reason,
+            AttachmentURL: savedUrl, Status: "Pending"
+          });
+          renderAllTables();
+        }
+
+        alert(`${role} leave application submitted and saved in the Leave_Applications folder!`);
+        formEl.reset();
       };
-      state.leaves.unshift({
-        LeaveID: "LV-" + Math.floor(1000 + Math.random() * 9000),
-        Role: payload.role, PersonID: payload.personId, FullName: payload.fullName,
-        DeptOrSem: payload.departmentOrSem, LeaveType: payload.leaveType,
-        FromDate: payload.fromDate, ToDate: payload.toDate, Reason: payload.reason, Status: "Pending"
-      });
-      if (SCRIPT_URL) await postToBackend(payload);
-      alert("Your online leave form has been submitted to the College Admin Office!");
-      e.target.reset();
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => sendLeave(reader.result.split(",")[1], file.name, file.type);
+        reader.readAsDataURL(file);
+      } else {
+        await sendLeave("", "", "");
+      }
+    }
+
+    // Separate Student Leave Form Listener
+    document.getElementById("studentLeaveForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleLeaveSubmit(
+        e.target,
+        "Student",
+        document.getElementById("stLvId").value.trim(),
+        document.getElementById("stLvName").value.trim(),
+        document.getElementById("stLvClass").value,
+        document.getElementById("stLvType").value,
+        document.getElementById("stLvFrom").value,
+        document.getElementById("stLvTo").value,
+        document.getElementById("stLvReason").value.trim(),
+        document.getElementById("stLvFile")
+      );
     });
 
-    // Public Document Upload Form (Converts file to Base64 -> Google Drive Vault)
-    document.getElementById("publicDocForm").addEventListener("submit", async (e) => {
+    // Separate Faculty Leave Form Listener
+    document.getElementById("facultyLeaveForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const fileInput = document.getElementById("docFileInput");
-      const file = fileInput.files[0];
+      handleLeaveSubmit(
+        e.target,
+        "Faculty",
+        document.getElementById("fcLvId").value.trim(),
+        document.getElementById("fcLvName").value.trim(),
+        document.getElementById("fcLvDept").value.trim(),
+        document.getElementById("fcLvType").value,
+        document.getElementById("fcLvFrom").value,
+        document.getElementById("fcLvTo").value,
+        document.getElementById("fcLvReason").value.trim(),
+        document.getElementById("fcLvFile")
+      );
+    });
+
+    // Helper: Handle Separate Document Uploads (Student_Documents vs Faculty_Documents)
+    function handleDocumentUpload(formEl, role, personId, fullName, docTitle, fileInputEl) {
+      const file = fileInputEl.files[0];
       if (!file) return;
       if (file.size > 5 * 1024 * 1024) return alert("Please upload a file smaller than 5 MB.");
 
       const reader = new FileReader();
       reader.onload = async function () {
-        const base64Data = reader.result.split(",")[1];
         const payload = {
           action: "uploadDocument",
-          role: document.getElementById("docRole").value,
-          personId: document.getElementById("docPersonId").value.trim(),
-          fullName: document.getElementById("docFullName").value.trim(),
-          docTitle: document.getElementById("docTitle").value,
+          role, personId, fullName, docTitle,
           fileName: file.name,
           mimeType: file.type,
-          base64Data
+          base64Data: reader.result.split(",")[1]
         };
 
         let driveUrl = "https://drive.google.com";
@@ -1403,17 +1708,45 @@
           if (res && res.url) driveUrl = res.url;
         }
 
-        state.documents.unshift({
-          DocID: "DOC-" + Math.floor(100 + Math.random() * 900),
-          UploadedAt: "Just Now",
-          Role: payload.role, PersonID: payload.personId, FullName: payload.fullName,
-          DocTitle: payload.docTitle, FileName: file.name, DriveURL: driveUrl
-        });
+        if (verifiedAdminPin) {
+          state.documents.unshift({
+            DocID: "DOC-" + Math.floor(100 + Math.random() * 900),
+            UploadedAt: "Just Now",
+            Role: role, PersonID: personId, FullName: fullName,
+            DocTitle: docTitle, FileName: file.name, DriveURL: driveUrl
+          });
+          renderAllTables();
+        }
 
-        alert("Document uploaded and linked to the College Admin Vault!");
-        e.target.reset();
+        const folderName = role === "Faculty" ? "Faculty_Documents" : "Student_Documents";
+        alert(`File uploaded successfully to Google Drive folder: ${folderName}!`);
+        formEl.reset();
       };
       reader.readAsDataURL(file);
+    }
+
+    document.getElementById("studentDocForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleDocumentUpload(
+        e.target,
+        "Student",
+        document.getElementById("stDocId").value.trim(),
+        document.getElementById("stDocName").value.trim(),
+        document.getElementById("stDocTitle").value,
+        document.getElementById("stDocFile")
+      );
+    });
+
+    document.getElementById("facultyDocForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleDocumentUpload(
+        e.target,
+        "Faculty",
+        document.getElementById("fcDocId").value.trim(),
+        document.getElementById("fcDocName").value.trim(),
+        document.getElementById("fcDocTitle").value,
+        document.getElementById("fcDocFile")
+      );
     });
 
     async function postToBackend(payload) {
@@ -1439,7 +1772,7 @@
       SCRIPT_URL = document.getElementById("scriptUrlInput").value.trim();
       localStorage.setItem("nlcon_cms_script_url", SCRIPT_URL);
       closeModal("apiConfigModal");
-      if (SCRIPT_URL && activeAdminPin) fetchLiveSheetData();
+      alert("Google Sheet API URL saved! Enter your Admin PIN to verify and sync.");
     });
 
     function openModal(id) {
@@ -1447,11 +1780,6 @@
     }
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
-    }
-
-    if (SCRIPT_URL) {
-      document.getElementById("connectionBadge").textContent = "Cloud URL Saved";
-      document.getElementById("syncStatusText").textContent = "Google Apps Script configured — Enter Admin PIN to load live records.";
     }
   </script>
 </body>
