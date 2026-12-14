@@ -1237,7 +1237,7 @@
         <div class="settings-row">
           <div>
             <div class="settings-row-title">Reset MCQ Progress</div>
-            <div class="settings-row-sub">Clear selected answers and start over</div>
+            <div class="settings-row-sub">Clear selected answers &amp; reshuffle options</div>
           </div>
           <button type="button" class="rm-btn rm-btn-secondary" id="settingsResetBtn" style="padding: 8px 14px; color: #dc2626;">Reset All</button>
         </div>
@@ -2431,6 +2431,27 @@
       }
     ];
 
+    // Randomize the A/B/C/D option sequence for every MCQ while preserving the exact correct answer
+    function shuffleAllQuestionOptions() {
+      MCQS.forEach((item) => {
+        const paired = item.opts.map((text, idx) => ({
+          text,
+          isCorrect: idx === item.ans
+        }));
+        for (let i = paired.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = paired[i];
+          paired[i] = paired[j];
+          paired[j] = temp;
+        }
+        item.opts = paired.map((p) => p.text);
+        item.ans = paired.findIndex((p) => p.isCorrect);
+      });
+    }
+
+    // Shuffle options on initial page load
+    shuffleAllQuestionOptions();
+
     // Local Storage Keys
     const STORAGE_KEYS = {
       name: "mk_pharma_student_name_v1",
@@ -2650,6 +2671,10 @@
     settingsResetBtn.addEventListener("click", () => {
       userAnswers = {};
       shownUnitPopups = {};
+      shuffleAllQuestionOptions();
+      filteredQuestions = activeUnitFilter === "ALL"
+        ? [...MCQS]
+        : MCQS.filter((q) => q.unit === activeUnitFilter);
       currentIndex = 0;
       settingsModal.classList.remove("open");
       renderQuestion(true);
