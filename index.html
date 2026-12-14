@@ -8,22 +8,24 @@
   <meta name="theme-color" content="#0f766e" />
 
   <!-- Open Graph & Social Share Preview Tags (WhatsApp, Facebook, Telegram, LinkedIn) -->
+  <!-- Upload your book picture as 'og-books.jpg' in the same GitHub folder as index.html -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="MK Study Hub by Mudassir Khan" />
+  <meta property="og:url" content="https://mudassirkhan3.github.io/pharmacology-3rd-semester/" />
   <meta property="og:title" content="MK Study Hub | UHS BSN Sem 3 Pharmacology 60 VVVIP MCQs (Lippincott &amp; Katzung)" />
-  <meta property="og:description" content="Live Practice Portal: 60 UHS BSN 3rd Semester Pharmacology Clinical Scenario MCQs + 30 VVVIP Exam Points with instant rationales and chapter scorecards." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&h=630&q=85" />
-  <meta property="og:image:secure_url" content="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&h=630&q=85" />
-  <meta property="og:image:alt" content="MK Study Hub UHS BSN Semester 3 Pharmacology MCQs Portal" />
+  <meta property="og:description" content="Live Practice Portal: 60 UHS BSN 3rd Semester Pharmacology Clinical Scenario MCQs + 30 VVVIP Exam Points from Katzung &amp; Lippincott with instant rationales and chapter scorecards." />
+  <meta property="og:image" content="https://mudassirkhan3.github.io/pharmacology-3rd-semester/og-books.jpg" />
+  <meta property="og:image:secure_url" content="https://mudassirkhan3.github.io/pharmacology-3rd-semester/og-books.jpg" />
+  <meta property="og:image:alt" content="Katzung &amp; Trevor's Pharmacology and Lippincott Illustrated Reviews Pharmacology - MK Study Hub" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:width" content="720" />
+  <meta property="og:image:height" content="540" />
 
   <!-- Twitter / X Large Card Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="MK Study Hub | UHS BSN Sem 3 Pharmacology 60 VVVIP MCQs (Lippincott &amp; Katzung)" />
   <meta name="twitter:description" content="Practice 60 High-Yield UHS BSN Sem 3 Pharmacology MCQs from Lippincott &amp; Katzung with instant clinical rationales and score tracking." />
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta name="twitter:image" content="https://mudassirkhan3.github.io/pharmacology-3rd-semester/og-books.jpg" />
 
   <style>
     :root {
@@ -855,55 +857,6 @@
       display: flex;
     }
 
-    /* Countdown Launch Gate sits above Student Gate until Monday 14 Dec 2026 4:00 PM PKT */
-    #countdownGateModal {
-      z-index: 80;
-    }
-
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin: 6px 0 4px;
-    }
-
-    .cd-box {
-      background: var(--surface-alt);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 6px;
-      text-align: center;
-    }
-
-    .cd-num {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--primary);
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cd-lbl {
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 3px;
-      letter-spacing: 0.5px;
-    }
-
-    .cd-schedule-box {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-align: center;
-      line-height: 1.45;
-    }
-
     .modal-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1228,48 +1181,8 @@
 </head>
 <body>
 
-  <!-- SCHEDULED LIVE LAUNCH COUNTDOWN GATE (Opens Automatically Monday 14 Dec 2026 at 4:00 PM PKT) -->
-  <div class="modal-backdrop" id="countdownGateModal">
-    <div class="modal-card">
-      <div class="gate-hero">
-        <div class="gate-badge">MK Study Hub • Scheduled Live Launch</div>
-        <div class="gate-title">UHS BSN Sem 3 Pharmacology VVVIP 60 MCQs</div>
-        <div class="gate-sub">Portal unlocks automatically right after Monday's Microbiology paper</div>
-      </div>
-      <div class="form-body">
-        <div class="cd-schedule-box">
-          <strong>Goes Live Automatically:</strong><br />
-          Monday, 14 December 2026 at 4:00 PM (PKT)
-        </div>
-
-        <div class="countdown-grid">
-          <div class="cd-box">
-            <div class="cd-num" id="cdDays">00</div>
-            <div class="cd-lbl">Days</div>
-          </div>
-          <div class="cd-box">
-            <div class="cd-num" id="cdHours">00</div>
-            <div class="cd-lbl">Hours</div>
-          </div>
-          <div class="cd-box">
-            <div class="cd-num" id="cdMins">00</div>
-            <div class="cd-lbl">Mins</div>
-          </div>
-          <div class="cd-box">
-            <div class="cd-num" id="cdSecs">00</div>
-            <div class="cd-lbl">Secs</div>
-          </div>
-        </div>
-
-        <a href="slip.html" class="primary-submit-btn" style="text-align:center; text-decoration:none; display:block; background: linear-gradient(135deg, #d97706, #b45309);">
-          ⚡ Preview 30 VVVIP MCQ Points (All Chapters) →
-        </a>
-      </div>
-    </div>
-  </div>
-
   <!-- MANDATORY STUDENT ENTRY GATE MODAL -->
-  <div class="modal-backdrop" id="studentGateModal">
+  <div class="modal-backdrop open" id="studentGateModal">
     <div class="modal-card">
       <div class="gate-hero">
         <div class="gate-badge">MK Study Hub • UHS BSN Sem 3</div>
@@ -1538,9 +1451,6 @@
   <script>
     // PRIVATE GOOGLE APPS SCRIPT WEB APP URL (Hidden from UI; visible only in source code):
     const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzQWdTqMb0Kw11ZJhabE496U111ckMgMTZZffvRSYJqJ160734amb8hezj3WhHDmUwO/exec";
-
-    // SCHEDULED LIVE LAUNCH: Monday, 14 December 2026 at 4:00 PM PKT (UTC+05:00)
-    const GO_LIVE_TIMESTAMP = new Date("2026-12-14T16:00:00+05:00").getTime();
 
     const UNITS = [
       { id: "1", shortName: "Unit I: Intro to Pharma", fullName: "Unit I • Introduction to Pharmacology" },
@@ -2163,7 +2073,7 @@
           "Plasminogen activator inhibitor-1"
         ],
         ans: 0,
-        exp: "Protein C has a much shorter half-life (~8 hours) than clotting factors II, IX, and X. Warfarin initially depletes Protein C faster than procoagulant factors, causing a transient hypercoagable state and microvascular thrombosis.",
+        exp: "Protein C has a much shorter half-life (~8 hours) than clotting factors II, IX, and X. Warfarin initially depletes Protein C faster than procoagulant factors, causing a transient hypercoagulable state and microvascular thrombosis.",
         ref: "Ref: Lippincott Pharmacology (8th Ed.), Ch. 34 • Katzung (14th Ed.), Ch. 34"
       },
       {
@@ -2539,12 +2449,6 @@
     let shownUnitPopups = {};
 
     // DOM References
-    const countdownGateModal = document.getElementById("countdownGateModal");
-    const cdDays = document.getElementById("cdDays");
-    const cdHours = document.getElementById("cdHours");
-    const cdMins = document.getElementById("cdMins");
-    const cdSecs = document.getElementById("cdSecs");
-
     const studentGateModal = document.getElementById("studentGateModal");
     const studentGateForm = document.getElementById("studentGateForm");
     const gateStudentName = document.getElementById("gateStudentName");
@@ -2613,60 +2517,6 @@
     const rmMiniList = document.getElementById("rmMiniList");
     const rmCloseBtn = document.getElementById("rmCloseBtn");
     const rmContinueBtn = document.getElementById("rmContinueBtn");
-
-    // Scheduled Countdown Timer Logic -> Automatically unlocks live on Mon 14 Dec 2026 at 4:00 PM PKT
-    let launchInterval = null;
-    let isPortalLive = false;
-
-    function padTwo(num) {
-      return String(num).padStart(2, "0");
-    }
-
-    function activatePortalLive() {
-      if (isPortalLive) return;
-      isPortalLive = true;
-      if (launchInterval) {
-        clearInterval(launchInterval);
-        launchInterval = null;
-      }
-      countdownGateModal.classList.remove("open");
-      studentGateModal.classList.add("open");
-    }
-
-    function updateCountdownTimer() {
-      const now = Date.now();
-      const diff = GO_LIVE_TIMESTAMP - now;
-
-      if (diff <= 0) {
-        cdDays.textContent = "00";
-        cdHours.textContent = "00";
-        cdMins.textContent = "00";
-        cdSecs.textContent = "00";
-        activatePortalLive();
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-
-      cdDays.textContent = padTwo(days);
-      cdHours.textContent = padTwo(hours);
-      cdMins.textContent = padTwo(mins);
-      cdSecs.textContent = padTwo(secs);
-    }
-
-    function initLaunchSchedule() {
-      if (Date.now() >= GO_LIVE_TIMESTAMP) {
-        activatePortalLive();
-      } else {
-        countdownGateModal.classList.add("open");
-        studentGateModal.classList.remove("open");
-        updateCountdownTimer();
-        launchInterval = setInterval(updateCountdownTimer, 1000);
-      }
-    }
 
     function updateStudentBannerUI() {
       if (studentName) {
@@ -3239,12 +3089,11 @@
       if (e.target === resultModal) resultModal.classList.remove("open");
     });
 
-    // Pre-fill saved student name/institute in entry gate (always requires clicking Start once live)
+    // Pre-fill saved student name/institute in entry gate
     if (studentName) gateStudentName.value = studentName;
     if (instituteName) gateInstituteName.value = instituteName;
     updateStudentBannerUI();
     renderQuestion(false);
-    initLaunchSchedule();
   </script>
 </body>
 </html>
