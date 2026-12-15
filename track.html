@@ -146,10 +146,10 @@
     <!-- ==================== 1. TRACK LEAVE STATUS SECTION ==================== -->
     <section class="card">
       <div class="card-title" id="trackTitle">Track Student Leave Application Status</div>
-      <div class="card-sub" id="trackSub">Enter your Leave Tracking ID (e.g., LV-2026-1001) or Roll No to view live admin decision &amp; remarks</div>
+      <div class="card-sub" id="trackSub">Enter your Leave Tracking ID (e.g., LV-2026-1001), Roll No, or Name to check live status</div>
 
       <div class="search-bar">
-        <input type="text" id="trackQueryInput" placeholder="Enter Tracking ID (LV-2026-XXXX) or Roll No..." />
+        <input type="text" id="trackQueryInput" placeholder="Enter Tracking ID (LV-2026-XXXX), Roll No, or Name..." />
         <button type="button" class="btn-primary" id="trackSearchBtn">Check Leave Status</button>
       </div>
 
@@ -168,19 +168,31 @@
         </div>
         <div class="field">
           <label id="apIdLabel">BSN Roll Number *</label>
-          <input type="text" id="apId" required placeholder="e.g., BSN-5TH-01" />
+          <input type="text" id="apId" required placeholder="e.g., BSN-4TH-PROF-01 or BSN-5TH-01" />
         </div>
         <div class="field">
-          <label id="apDeptLabel">Current Semester *</label>
+          <label id="apDeptLabel">Class / Semester / Annual Year *</label>
           <select id="apSemSelect">
-            <option value="BSN 1st Semester">BSN 1st Semester</option>
-            <option value="BSN 2nd Semester">BSN 2nd Semester</option>
-            <option value="BSN 3rd Semester">BSN 3rd Semester</option>
-            <option value="BSN 4th Semester">BSN 4th Semester</option>
-            <option value="BSN 5th Semester" selected>BSN 5th Semester</option>
-            <option value="BSN 6th Semester">BSN 6th Semester</option>
-            <option value="BSN 7th Semester">BSN 7th Semester</option>
-            <option value="BSN 8th Semester">BSN 8th Semester</option>
+            <optgroup label="Annual System Classes">
+              <option value="Annual 1st Year">Annual 1st Year</option>
+              <option value="Annual 2nd Year">Annual 2nd Year</option>
+              <option value="Annual 3rd Year">Annual 3rd Year</option>
+              <option value="Annual 4th Professional Year">Annual 4th Professional Year</option>
+            </optgroup>
+            <optgroup label="BSN Semester System">
+              <option value="BSN 1st Semester">BSN 1st Semester</option>
+              <option value="BSN 2nd Semester">BSN 2nd Semester</option>
+              <option value="BSN 3rd Semester">BSN 3rd Semester</option>
+              <option value="BSN 4th Semester">BSN 4th Semester</option>
+              <option value="BSN 5th Semester" selected>BSN 5th Semester</option>
+              <option value="BSN 6th Semester">BSN 6th Semester</option>
+              <option value="BSN 7th Semester">BSN 7th Semester</option>
+              <option value="BSN 8th Semester">BSN 8th Semester</option>
+            </optgroup>
+            <optgroup label="Post-RN BSN">
+              <option value="Post-RN 1st Year">Post-RN 1st Year</option>
+              <option value="Post-RN 2nd Year">Post-RN 2nd Year</option>
+            </optgroup>
           </select>
           <input type="text" id="apDeptInput" style="display:none;" placeholder="e.g., Pharmacology / Adult Health Nursing" />
         </div>
@@ -244,7 +256,9 @@
     // MUST MATCH THE EXACT GOOGLE APPS SCRIPT WEB APP URL USED IN index.html
     // =========================================================================
     const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
-    const scriptUrl = localStorage.getItem("nlin_cms_script_url_v2") || DEFAULT_SCRIPT_URL;
+    const scriptUrl = localStorage.getItem("nlin_cms_script_url_v3") || DEFAULT_SCRIPT_URL;
+    const PORTAL_STORAGE_KEY = "nlin_portal_persistent_cache_v3";
+    const ADMIN_STORAGE_KEY = "nlin_cms_master_db_v3";
 
     let currentRole = "Student";
     let portalData = {
@@ -254,16 +268,46 @@
       docs: []
     };
 
-    // Load shared local fallback if opened on same browser
-    try {
-      const localAdmin = JSON.parse(localStorage.getItem("nlin_cms_master_db_v2") || "null");
-      if (localAdmin) {
-        portalData.leaves = localAdmin.leaves || [];
-        portalData.notices = localAdmin.notices || [];
-        portalData.exams = localAdmin.exams || [];
-        portalData.docs = localAdmin.docs || [];
-      }
-    } catch {}
+    function loadLocalCache() {
+      try {
+        const pCache = JSON.parse(localStorage.getItem(PORTAL_STORAGE_KEY) || "null");
+        if (pCache) {
+          portalData.leaves = mergeByKey(pCache.leaves, portalData.leaves, "trackingId");
+          portalData.notices = mergeByKey(pCache.notices, portalData.notices, "id");
+          portalData.exams = mergeByKey(pCache.exams, portalData.exams, "id");
+          portalData.docs = mergeByKey(pCache.docs, portalData.docs, "docId");
+        }
+        const aCache = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "null");
+        if (aCache) {
+          portalData.leaves = mergeByKey(aCache.leaves, portalData.leaves, "trackingId");
+          portalData.notices = mergeByKey(aCache.notices, portalData.notices, "id");
+          portalData.exams = mergeByKey(aCache.exams, portalData.exams, "id");
+          portalData.docs = mergeByKey(aCache.docs, portalData.docs, "docId");
+        }
+      } catch {}
+    }
+
+    function saveLocalCache() {
+      localStorage.setItem(PORTAL_STORAGE_KEY, JSON.stringify(portalData));
+      try {
+        const aCache = JSON.parse(localStorage.getItem(ADMIN_STORAGE_KEY) || "{}");
+        aCache.leaves = mergeByKey(portalData.leaves, aCache.leaves || [], "trackingId");
+        localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(aCache));
+      } catch {}
+    }
+
+    function mergeByKey(primaryArr, secondaryArr, keyName) {
+      const map = new Map();
+      (secondaryArr || []).forEach((item) => {
+        if (item && item[keyName]) map.set(String(item[keyName]).trim().toUpperCase(), item);
+      });
+      (primaryArr || []).forEach((item) => {
+        if (item && item[keyName]) map.set(String(item[keyName]).trim().toUpperCase(), item);
+      });
+      return Array.from(map.values());
+    }
+
+    loadLocalCache();
 
     function isUrlReady() {
       return Boolean(scriptUrl && scriptUrl.startsWith("https://script.google.com/") && !scriptUrl.includes("YOUR_DEPLOYMENT_ID"));
@@ -294,19 +338,19 @@
 
       if (role === "Student") {
         document.getElementById("trackTitle").textContent = "Track Student Leave Application Status";
-        document.getElementById("trackSub").textContent = "Enter your Leave Tracking ID (e.g., LV-2026-1001) or BSN Roll No";
-        document.getElementById("trackQueryInput").placeholder = "Enter Tracking ID (LV-2026-XXXX) or Roll No...";
+        document.getElementById("trackSub").textContent = "Enter your Leave Tracking ID (e.g., LV-2026-1001), Roll No, or Name";
+        document.getElementById("trackQueryInput").placeholder = "Enter Tracking ID (LV-2026-XXXX), Roll No, or Name...";
         document.getElementById("applyTitle").textContent = "Submit Student Leave Form";
         document.getElementById("apIdLabel").textContent = "BSN Roll Number *";
-        document.getElementById("apId").placeholder = "e.g., BSN-5TH-01";
-        document.getElementById("apDeptLabel").textContent = "Current Semester *";
+        document.getElementById("apId").placeholder = "e.g., BSN-4TH-PROF-01 or BSN-5TH-01";
+        document.getElementById("apDeptLabel").textContent = "Class / Semester / Annual Year *";
         document.getElementById("apSemSelect").style.display = "block";
         document.getElementById("apDeptInput").style.display = "none";
         document.getElementById("noticeFeedTitle").textContent = "Student Official Notices";
       } else {
         document.getElementById("trackTitle").textContent = "Track Faculty Leave Application Status";
-        document.getElementById("trackSub").textContent = "Enter your Leave Tracking ID (e.g., LV-2026-1001) or Faculty Employee ID";
-        document.getElementById("trackQueryInput").placeholder = "Enter Tracking ID (LV-2026-XXXX) or Faculty ID...";
+        document.getElementById("trackSub").textContent = "Enter your Leave Tracking ID (e.g., LV-2026-1001), Faculty ID, or Name";
+        document.getElementById("trackQueryInput").placeholder = "Enter Tracking ID (LV-2026-XXXX), Faculty ID, or Name...";
         document.getElementById("applyTitle").textContent = "Submit Faculty Leave Form";
         document.getElementById("apIdLabel").textContent = "Faculty / Employee ID *";
         document.getElementById("apId").placeholder = "e.g., NLIN-FAC-01";
@@ -315,28 +359,30 @@
         document.getElementById("apDeptInput").style.display = "block";
         document.getElementById("noticeFeedTitle").textContent = "Faculty Circulars & Notices";
       }
-      document.getElementById("trackResultsContainer").innerHTML = "";
+      if (document.getElementById("trackQueryInput").value.trim()) searchLeaveStatus();
       renderFeeds();
     }
 
     studentRoleTab.addEventListener("click", () => switchRole("Student"));
     facultyRoleTab.addEventListener("click", () => switchRole("Faculty"));
 
-    // ==================== SYNC LIVE DATA FROM GOOGLE SHEET ====================
+    // ==================== SYNC LIVE DATA FROM GOOGLE SHEET (NO-CACHE) ====================
     async function fetchPortalData() {
+      loadLocalCache();
       if (!isUrlReady()) {
         renderFeeds();
         return;
       }
       try {
-        const res = await fetch(`${scriptUrl}?action=getPortalData`);
+        const res = await fetch(`${scriptUrl}?action=getPortalData&t=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           if (data && data.ok) {
-            portalData.leaves = data.leaves || [];
-            portalData.notices = data.notices || [];
-            portalData.exams = data.exams || [];
-            portalData.docs = data.docs || [];
+            if (Array.isArray(data.leaves)) portalData.leaves = mergeByKey(data.leaves, portalData.leaves, "trackingId");
+            if (Array.isArray(data.notices)) portalData.notices = mergeByKey(data.notices, portalData.notices, "id");
+            if (Array.isArray(data.exams)) portalData.exams = mergeByKey(data.exams, portalData.exams, "id");
+            if (Array.isArray(data.docs)) portalData.docs = mergeByKey(data.docs, portalData.docs, "docId");
+            saveLocalCache();
           }
         }
       } catch {}
@@ -349,22 +395,27 @@
       showAlert("success", "Synced latest statuses from NLIN Admin Office.");
     });
 
-    // ==================== TRACK LEAVE STATUS ====================
-    function searchLeaveStatus() {
+    // ==================== TRACK LEAVE STATUS (NEVER EXPIRES) ====================
+    async function searchLeaveStatus() {
       const q = document.getElementById("trackQueryInput").value.trim().toLowerCase();
       const box = document.getElementById("trackResultsContainer");
       if (!q) {
-        box.innerHTML = `<p style="color:var(--muted);font-size:0.84rem;">Please enter a Tracking ID or ${currentRole === "Student" ? "Roll No" : "Faculty ID"}.</p>`;
+        box.innerHTML = `<p style="color:var(--muted);font-size:0.84rem;">Please enter a Tracking ID, Roll No / Faculty ID, or Name.</p>`;
         return;
       }
+
+      // Refresh live sheet first if online so status updates from Admin appear immediately
+      await fetchPortalData();
+
       const matches = portalData.leaves.filter((l) => {
-        const roleMatch = l.role === currentRole;
-        const idMatch = String(l.trackingId || "").toLowerCase() === q || String(l.applicantId || "").toLowerCase() === q;
-        return roleMatch && idMatch;
+        const tid = String(l.trackingId || "").trim().toLowerCase();
+        const aid = String(l.applicantId || "").trim().toLowerCase();
+        const nm = String(l.name || "").trim().toLowerCase();
+        return tid === q || aid === q || (q.length >= 3 && nm.includes(q));
       });
 
       if (!matches.length) {
-        box.innerHTML = `<div class="result-box">No <strong>${currentRole}</strong> leave record found for "<strong>${esc(q.toUpperCase())}</strong>". Check your Tracking ID or switch between Student/Faculty tabs above.</div>`;
+        box.innerHTML = `<div class="result-box">No leave record found for "<strong>${esc(q.toUpperCase())}</strong>". Please verify your Tracking ID (e.g., <code>LV-2026-1001</code>) or Roll No / Faculty ID.</div>`;
         return;
       }
 
@@ -376,7 +427,7 @@
         return `
           <div class="result-box">
             <div class="result-top">
-              <div><strong>${esc(m.trackingId)}</strong> • ${esc(m.name)} (${esc(m.applicantId)})</div>
+              <div><span class="badge ${m.role === "Faculty" ? "warn" : "ok"}">${esc(m.role)}</span> <strong>${esc(m.trackingId)}</strong> • ${esc(m.name)} (${esc(m.applicantId)})</div>
               <span class="badge ${cls}">${esc(m.status)}</span>
             </div>
             <div style="font-size:0.82rem;color:var(--muted);margin-bottom:4px;">
@@ -440,6 +491,10 @@
           submittedAt: pktNow()
         };
 
+        // Save persistently right away so it never disappears
+        portalData.leaves.unshift(record);
+        saveLocalCache();
+
         if (isUrlReady()) {
           const res = await fetch(scriptUrl, {
             method: "POST",
@@ -448,21 +503,16 @@
           });
           if (res.ok) {
             const out = await res.json();
-            if (out && out.fileUrl) record.docUrl = out.fileUrl;
+            if (out && out.fileUrl) {
+              record.docUrl = out.fileUrl;
+              saveLocalCache();
+            }
           }
         }
 
-        // Sync local cache as well
-        portalData.leaves.unshift(record);
-        try {
-          const localAdmin = JSON.parse(localStorage.getItem("nlin_cms_master_db_v2") || "{}");
-          localAdmin.leaves = [record, ...(localAdmin.leaves || [])];
-          localStorage.setItem("nlin_cms_master_db_v2", JSON.stringify(localAdmin));
-        } catch {}
-
         e.target.reset();
         document.getElementById("trackQueryInput").value = record.trackingId;
-        searchLeaveStatus();
+        await searchLeaveStatus();
         showAlert("success", `Leave submitted! Save your Tracking ID: <strong>${record.trackingId}</strong>`);
       } catch (err) {
         showAlert("error", err.message);
@@ -523,7 +573,14 @@
       return s;
     }
 
-    fetchPortalData();
+    // Support URL param ?id=LV-2026-XXXX for instant one-click tracking links
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("id")) {
+      document.getElementById("trackQueryInput").value = urlParams.get("id");
+      searchLeaveStatus();
+    } else {
+      fetchPortalData();
+    }
   </script>
 </body>
 </html>
