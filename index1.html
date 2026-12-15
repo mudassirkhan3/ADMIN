@@ -92,17 +92,10 @@
       text-align: center;
     }
     .lock-badge {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
+      width: 54px; height: 54px; border-radius: 16px;
       background: linear-gradient(135deg, #0f766e, #0284c7);
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 1.05rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
+      color: #ffffff; font-weight: 900; font-size: 1.05rem;
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;
     }
     .lock-card h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
     .lock-card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
@@ -111,12 +104,12 @@
     .hero {
       background: linear-gradient(135deg, #0f766e 0%, #0369a1 58%, #1e3a8a 100%);
       color: #ffffff;
-      padding: 20px 18px 28px;
+      padding: 20px 18px 30px;
       border-bottom-left-radius: 24px;
       border-bottom-right-radius: 24px;
       box-shadow: 0 10px 26px rgba(3, 105, 161, 0.25);
     }
-    .hero-inner { max-width: 1180px; margin: 0 auto; }
+    .hero-inner { max-width: 1200px; margin: 0 auto; }
     .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-badge {
@@ -145,7 +138,49 @@
     }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.26); }
 
-    .container { max-width: 1180px; margin: -16px auto 0; padding: 0 14px; }
+    .container { max-width: 1200px; margin: -18px auto 0; padding: 0 14px; }
+
+    /* Universal Search Bar */
+    .global-search-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .global-search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .global-search-row input {
+      flex: 1 1 280px;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .global-results {
+      margin-top: 12px;
+      display: none;
+      max-height: 320px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .global-results.show { display: block; }
+    .g-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 7px;
+      font-size: 0.83rem;
+    }
 
     /* Navigation Tabs */
     .nav-tabs {
@@ -237,7 +272,6 @@
     .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .toolbar input, .toolbar select { flex: 1 1 200px; }
 
-    /* Sub-tabs inside Leave Panel */
     .sub-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .sub-btn {
       padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
@@ -273,7 +307,7 @@
 
     .notice-card { background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
     .notice-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .footer { max-width: 1180px; margin: 24px auto 0; padding: 0 14px; text-align: center; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .footer { max-width: 1200px; margin: 24px auto 0; padding: 0 14px; text-align: center; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -300,7 +334,7 @@
           <div class="brand-badge">NLIN</div>
           <div>
             <h1>New Life Institute of Nursing, Multan — CMS Admin</h1>
-            <p>Students, Faculty, Fee Ledger, Leave Approvals, Document Vault, Exams &amp; Notices</p>
+            <p>Semester &amp; Annual (4th Prof) Cohorts • Faculty • Fee Ledger • Leave Tracking • Document Vault</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -318,6 +352,16 @@
   </header>
 
   <main class="container">
+    <!-- ==================== UNIVERSAL SEARCH BAR (SEARCH ANY DATA) ==================== -->
+    <div class="global-search-card">
+      <div class="global-search-row">
+        <input type="text" id="universalSearchInput" placeholder="Search ANY data across CMS (Student Roll No, Name, CNIC, Faculty ID, Tracking ID LV-2026-..., Fee Voucher, Exam, Notice)..." />
+        <button type="button" class="btn-secondary btn-sm" id="clearUniversalSearchBtn">Clear</button>
+      </div>
+      <div class="global-results" id="universalSearchResults"></div>
+    </div>
+
+    <!-- ==================== MAIN MODULE TABS ==================== -->
     <nav class="nav-tabs">
       <button type="button" class="nav-btn active" data-tab="overviewPanel">1. Overview</button>
       <button type="button" class="nav-btn" data-tab="studentsPanel">2. Students + Docs</button>
@@ -377,6 +421,7 @@
           </div>
           <div class="field full" style="flex-direction:row;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn-primary" id="saveConfigBtn">Save &amp; Sync All Modules</button>
+            <button type="button" class="btn-secondary" id="initSheetsBtn">Auto-Create Sheet Columns Now</button>
           </div>
         </div>
       </div>
@@ -402,7 +447,7 @@
       <div class="panel-header">
         <div>
           <div class="panel-title">Student Directory &amp; Document Upload</div>
-          <div class="panel-sub">Register BSN students, CNIC/Matric/FSc/PNC documents, and manage semester status</div>
+          <div class="panel-sub">Supports Semester System (1st–8th Sem) and Annual System (1st Year to 4th Professional Class)</div>
         </div>
         <button type="button" class="btn-secondary btn-sm" id="exportStudentsCsvBtn">Export Students CSV</button>
       </div>
@@ -416,23 +461,35 @@
           </div>
           <div class="field">
             <label>Roll No / Reg ID *</label>
-            <input type="text" id="stRoll" required placeholder="e.g., BSN-5TH-01" />
+            <input type="text" id="stRoll" required placeholder="e.g., BSN-4TH-PROF-01 or BSN-5TH-01" />
           </div>
           <div class="field">
             <label>Father's Name *</label>
             <input type="text" id="stFather" required placeholder="Father Name" />
           </div>
           <div class="field">
-            <label>Semester *</label>
+            <label>Class / Semester / Annual Year *</label>
             <select id="stSemester" required>
-              <option value="BSN 1st Semester">BSN 1st Semester</option>
-              <option value="BSN 2nd Semester">BSN 2nd Semester</option>
-              <option value="BSN 3rd Semester">BSN 3rd Semester</option>
-              <option value="BSN 4th Semester">BSN 4th Semester</option>
-              <option value="BSN 5th Semester" selected>BSN 5th Semester</option>
-              <option value="BSN 6th Semester">BSN 6th Semester</option>
-              <option value="BSN 7th Semester">BSN 7th Semester</option>
-              <option value="BSN 8th Semester">BSN 8th Semester</option>
+              <optgroup label="Annual System Classes">
+                <option value="Annual 1st Year">Annual 1st Year</option>
+                <option value="Annual 2nd Year">Annual 2nd Year</option>
+                <option value="Annual 3rd Year">Annual 3rd Year</option>
+                <option value="Annual 4th Professional Year">Annual 4th Professional Year</option>
+              </optgroup>
+              <optgroup label="BSN Semester System">
+                <option value="BSN 1st Semester">BSN 1st Semester</option>
+                <option value="BSN 2nd Semester">BSN 2nd Semester</option>
+                <option value="BSN 3rd Semester">BSN 3rd Semester</option>
+                <option value="BSN 4th Semester">BSN 4th Semester</option>
+                <option value="BSN 5th Semester" selected>BSN 5th Semester</option>
+                <option value="BSN 6th Semester">BSN 6th Semester</option>
+                <option value="BSN 7th Semester">BSN 7th Semester</option>
+                <option value="BSN 8th Semester">BSN 8th Semester</option>
+              </optgroup>
+              <optgroup label="Post-RN BSN">
+                <option value="Post-RN 1st Year">Post-RN 1st Year</option>
+                <option value="Post-RN 2nd Year">Post-RN 2nd Year</option>
+              </optgroup>
             </select>
           </div>
           <div class="field">
@@ -444,8 +501,8 @@
             <input type="text" id="stCnic" placeholder="36302-XXXXXXX-X" />
           </div>
           <div class="field">
-            <label>Current CGPA / FSc %</label>
-            <input type="text" id="stCgpa" placeholder="e.g., 3.19 CGPA" />
+            <label>Current CGPA / Annual Marks %</label>
+            <input type="text" id="stCgpa" placeholder="e.g., 3.19 CGPA or 76%" />
           </div>
           <div class="field">
             <label>Academic Status</label>
@@ -468,7 +525,11 @@
       <div class="toolbar">
         <input type="text" id="stSearchInput" placeholder="Search by name, roll no, CNIC, or phone..." />
         <select id="stSemFilter">
-          <option value="ALL">All Semesters</option>
+          <option value="ALL">All Semesters &amp; Annual Classes</option>
+          <option value="Annual 1st Year">Annual 1st Year</option>
+          <option value="Annual 2nd Year">Annual 2nd Year</option>
+          <option value="Annual 3rd Year">Annual 3rd Year</option>
+          <option value="Annual 4th Professional Year">Annual 4th Professional Year</option>
           <option value="BSN 1st Semester">BSN 1st Semester</option>
           <option value="BSN 2nd Semester">BSN 2nd Semester</option>
           <option value="BSN 3rd Semester">BSN 3rd Semester</option>
@@ -477,6 +538,8 @@
           <option value="BSN 6th Semester">BSN 6th Semester</option>
           <option value="BSN 7th Semester">BSN 7th Semester</option>
           <option value="BSN 8th Semester">BSN 8th Semester</option>
+          <option value="Post-RN 1st Year">Post-RN 1st Year</option>
+          <option value="Post-RN 2nd Year">Post-RN 2nd Year</option>
         </select>
       </div>
 
@@ -486,9 +549,9 @@
             <tr>
               <th>Roll No</th>
               <th>Student &amp; Father</th>
-              <th>Semester</th>
+              <th>Class / Semester</th>
               <th>Phone / CNIC</th>
-              <th>CGPA</th>
+              <th>CGPA / %</th>
               <th>Document</th>
               <th>Status</th>
               <th>Actions</th>
@@ -589,7 +652,7 @@
       <div class="panel-header">
         <div>
           <div class="panel-title">Fee Management, Challans &amp; Receipt Uploads</div>
-          <div class="panel-sub">Track semester tuition, clinical/exam fees, Raast/bank receipts, and payment clearance</div>
+          <div class="panel-sub">Track semester/annual tuition, UHS exam fees, Raast/bank receipts, and payment clearance</div>
         </div>
         <button type="button" class="btn-secondary btn-sm" id="exportFeesCsvBtn">Export Fee Ledger CSV</button>
       </div>
@@ -599,15 +662,15 @@
         <form id="feeForm" class="form-grid">
           <div class="field">
             <label>Student Roll No *</label>
-            <input type="text" id="feRoll" required placeholder="e.g., BSN-5TH-01" />
+            <input type="text" id="feRoll" required placeholder="e.g., BSN-4TH-PROF-01" />
           </div>
           <div class="field">
             <label>Student Name *</label>
             <input type="text" id="feName" required placeholder="Full Name" />
           </div>
           <div class="field">
-            <label>Semester &amp; Fee Type *</label>
-            <input type="text" id="feType" required placeholder="e.g., 5th Sem Tuition / UHS Exam Fee" />
+            <label>Class / Semester &amp; Fee Type *</label>
+            <input type="text" id="feType" required placeholder="e.g., Annual 4th Prof Tuition / UHS Fee" />
           </div>
           <div class="field">
             <label>Total Fee (PKR) *</label>
@@ -694,11 +757,11 @@
           </div>
           <div class="field">
             <label>Roll No / Faculty ID *</label>
-            <input type="text" id="lvId" required placeholder="e.g., BSN-5TH-01 or NLIN-FAC-01" />
+            <input type="text" id="lvId" required placeholder="e.g., BSN-4TH-PROF-01 or NLIN-FAC-01" />
           </div>
           <div class="field">
-            <label>Semester / Department *</label>
-            <input type="text" id="lvDept" required placeholder="e.g., BSN 5th Semester / Pharmacology" />
+            <label>Class / Semester / Department *</label>
+            <input type="text" id="lvDept" required placeholder="e.g., Annual 4th Professional Year / BSN 5th Sem" />
           </div>
           <div class="field">
             <label>Leave Type *</label>
@@ -747,7 +810,7 @@
             <tr>
               <th>Tracking ID</th>
               <th>Role &amp; Applicant</th>
-              <th>Sem / Dept</th>
+              <th>Class / Dept</th>
               <th>Dates &amp; Type</th>
               <th>Reason &amp; Doc</th>
               <th>Status &amp; Admin Remark</th>
@@ -764,7 +827,7 @@
       <div class="panel-header">
         <div>
           <div class="panel-title">Institutional Document Vault &amp; Uploads</div>
-          <div class="panel-sub">Upload and organize UHS date sheets, PNC circulars, clinical rosters, and syllabus files</div>
+          <div class="panel-sub">Upload UHS date sheets, PNC circulars, 4th Prof clinical rosters, and syllabus files</div>
         </div>
       </div>
 
@@ -773,7 +836,7 @@
         <form id="docVaultForm" class="form-grid">
           <div class="field">
             <label>Document Title *</label>
-            <input type="text" id="dcTitle" required placeholder="e.g., UHS BSN 5th Sem Date Sheet 2026" />
+            <input type="text" id="dcTitle" required placeholder="e.g., UHS 4th Professional Annual Date Sheet 2026" />
           </div>
           <div class="field">
             <label>Category *</label>
@@ -835,17 +898,28 @@
         <form id="examForm" class="form-grid">
           <div class="field">
             <label>Subject / Module *</label>
-            <input type="text" id="exSubject" required placeholder="e.g., Pharmacology / Adult Health Nursing" />
+            <input type="text" id="exSubject" required placeholder="e.g., Community Health / Pharmacology / Nursing Management" />
           </div>
           <div class="field">
-            <label>Target Semester *</label>
+            <label>Target Class / Semester *</label>
             <select id="exSemester">
-              <option value="BSN 1st Semester">BSN 1st Semester</option>
-              <option value="BSN 2nd Semester">BSN 2nd Semester</option>
-              <option value="BSN 3rd Semester">BSN 3rd Semester</option>
-              <option value="BSN 4th Semester">BSN 4th Semester</option>
-              <option value="BSN 5th Semester" selected>BSN 5th Semester</option>
-              <option value="All Semesters">All Semesters</option>
+              <optgroup label="Annual System Classes">
+                <option value="Annual 1st Year">Annual 1st Year</option>
+                <option value="Annual 2nd Year">Annual 2nd Year</option>
+                <option value="Annual 3rd Year">Annual 3rd Year</option>
+                <option value="Annual 4th Professional Year">Annual 4th Professional Year</option>
+              </optgroup>
+              <optgroup label="BSN Semester System">
+                <option value="BSN 1st Semester">BSN 1st Semester</option>
+                <option value="BSN 2nd Semester">BSN 2nd Semester</option>
+                <option value="BSN 3rd Semester">BSN 3rd Semester</option>
+                <option value="BSN 4th Semester">BSN 4th Semester</option>
+                <option value="BSN 5th Semester" selected>BSN 5th Semester</option>
+                <option value="BSN 6th Semester">BSN 6th Semester</option>
+                <option value="BSN 7th Semester">BSN 7th Semester</option>
+                <option value="BSN 8th Semester">BSN 8th Semester</option>
+              </optgroup>
+              <option value="All Classes">All Classes</option>
             </select>
           </div>
           <div class="field">
@@ -881,7 +955,7 @@
             <tr>
               <th>Date</th>
               <th>Subject / Module</th>
-              <th>Semester</th>
+              <th>Class / Semester</th>
               <th>Type</th>
               <th>Time &amp; Venue</th>
               <th>Faculty</th>
@@ -906,7 +980,7 @@
         <form id="noticeForm" class="form-grid">
           <div class="field">
             <label>Notice Title *</label>
-            <input type="text" id="ntTitle" required placeholder="e.g., BSN 5th Semester Clinical Logbook Submission" />
+            <input type="text" id="ntTitle" required placeholder="e.g., Annual 4th Professional & BSN 5th Sem Clinical Schedule" />
           </div>
           <div class="field">
             <label>Audience *</label>
@@ -950,10 +1024,10 @@
     const DEFAULT_ADMIN_SCRIPT_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
 
     const KEYS = {
-      url: "nlin_cms_script_url_v2",
-      pin: "nlin_cms_admin_pin_v2",
-      unlocked: "nlin_cms_unlocked_v2",
-      data: "nlin_cms_master_db_v2"
+      url: "nlin_cms_script_url_v3",
+      pin: "nlin_cms_admin_pin_v3",
+      unlocked: "nlin_cms_unlocked_v3",
+      data: "nlin_cms_master_db_v3"
     };
 
     let scriptUrl = localStorage.getItem(KEYS.url) || DEFAULT_ADMIN_SCRIPT_URL;
@@ -981,7 +1055,8 @@
     // Starter NLIN records if empty
     if (!db.students.length && !db.faculty.length && !db.leaves.length) {
       db.students = [
-        { id: "ST-101", rollNo: "BSN-5TH-01", name: "Mudassir Hussain Khan", fatherName: "Hussain Khan", semester: "BSN 5th Semester", phone: "0300-0000001", cnic: "36302-0000000-1", cgpa: "3.19", status: "Active", docName: "", docUrl: "" }
+        { id: "ST-101", rollNo: "BSN-5TH-01", name: "Mudassir Hussain Khan", fatherName: "Hussain Khan", semester: "BSN 5th Semester", phone: "0300-0000001", cnic: "36302-0000000-1", cgpa: "3.19", status: "Active", docName: "", docUrl: "" },
+        { id: "ST-102", rollNo: "BSN-4TH-PROF-01", name: "Ayesha Tariq", fatherName: "Tariq Mahmood", semester: "Annual 4th Professional Year", phone: "0301-0000012", cnic: "36302-0000012-2", cgpa: "78.5%", status: "Active", docName: "", docUrl: "" }
       ];
       db.faculty = [
         { facultyId: "NLIN-FAC-01", name: "Nursing Lecturer (Pharmacology)", designation: "Nursing Lecturer", department: "Pharmacology", qualification: "MSN • PNC Registered", phone: "0300-0000099", status: "Active", docName: "", docUrl: "" }
@@ -993,13 +1068,25 @@
         { trackingId: "LV-2026-1001", role: "Student", applicantId: "BSN-5TH-01", name: "Mudassir Hussain Khan", deptOrSem: "BSN 5th Semester", leaveType: "Academic / Official Duty", fromDate: "2026-12-17", toDate: "2026-12-17", phone: "0300-0000001", reason: "UHS academic coordination.", docName: "", docUrl: "", status: "Approved", adminRemark: "Approved by Principal Office", submittedAt: "15 Dec 2026" }
       ];
       db.notices = [
-        { id: "NT-101", title: "BSN 5th Semester PERLs Portfolio & Clinical Logbook Verification", audience: "Student", priority: "Urgent", body: "All BSN 5th Semester students must submit their completed PERLs portfolio and signed clinical logbooks.", date: "15 Dec 2026" }
+        { id: "NT-101", title: "Annual 4th Professional & BSN 5th Sem Clinical Logbook Check", audience: "Student", priority: "Urgent", body: "All Annual 4th Professional Year and BSN 5th Semester students must complete their clinical logbooks.", date: "15 Dec 2026" }
       ];
       saveLocalDb();
     }
 
     function saveLocalDb() {
       localStorage.setItem(KEYS.data, JSON.stringify(db));
+    }
+
+    // Merge remote Google Sheet records with any local records not yet returned so nothing disappears
+    function mergeByKey(remoteArr, localArr, keyName) {
+      const map = new Map();
+      (localArr || []).forEach((item) => {
+        if (item && item[keyName]) map.set(String(item[keyName]).trim().toUpperCase(), item);
+      });
+      (remoteArr || []).forEach((item) => {
+        if (item && item[keyName]) map.set(String(item[keyName]).trim().toUpperCase(), item);
+      });
+      return Array.from(map.values());
     }
 
     function pktNow() {
@@ -1064,9 +1151,7 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action, timestamp: pktNow(), ...payload })
         });
-        if (res.ok) {
-          return await res.json();
-        }
+        if (res.ok) return await res.json();
         return { ok: false };
       } catch {
         return { ok: false };
@@ -1081,17 +1166,17 @@
       }
       setConnBadge(true, "Syncing...");
       try {
-        const res = await fetch(`${scriptUrl}?action=getAllCmsData`);
+        const res = await fetch(`${scriptUrl}?action=getAllCmsData&t=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           if (data && data.ok) {
-            if (Array.isArray(data.students)) db.students = data.students;
-            if (Array.isArray(data.faculty)) db.faculty = data.faculty;
-            if (Array.isArray(data.fees)) db.fees = data.fees;
-            if (Array.isArray(data.leaves)) db.leaves = data.leaves;
-            if (Array.isArray(data.docs)) db.docs = data.docs;
-            if (Array.isArray(data.exams)) db.exams = data.exams;
-            if (Array.isArray(data.notices)) db.notices = data.notices;
+            if (Array.isArray(data.students)) db.students = mergeByKey(data.students, db.students, "rollNo");
+            if (Array.isArray(data.faculty)) db.faculty = mergeByKey(data.faculty, db.faculty, "facultyId");
+            if (Array.isArray(data.fees)) db.fees = mergeByKey(data.fees, db.fees, "voucherId");
+            if (Array.isArray(data.leaves)) db.leaves = mergeByKey(data.leaves, db.leaves, "trackingId");
+            if (Array.isArray(data.docs)) db.docs = mergeByKey(data.docs, db.docs, "docId");
+            if (Array.isArray(data.exams)) db.exams = mergeByKey(data.exams, db.exams, "id");
+            if (Array.isArray(data.notices)) db.notices = mergeByKey(data.notices, db.notices, "id");
             saveLocalDb();
             setConnBadge(true, "Google Sheet Live");
             showGlobalAlert("success", "Synced all NLIN CMS data (Students, Faculty, Fees, Leaves & Docs).");
@@ -1102,6 +1187,85 @@
       }
       renderAll();
     }
+
+    // ==================== UNIVERSAL SEARCH BAR (SEARCH ANY DATA) ====================
+    function openTabById(tabId) {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === tabId));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
+    }
+
+    function runUniversalSearch() {
+      const q = document.getElementById("universalSearchInput").value.trim().toLowerCase();
+      const box = document.getElementById("universalSearchResults");
+      if (!q) {
+        box.classList.remove("show");
+        box.innerHTML = "";
+        return;
+      }
+
+      const matches = [];
+      db.students.forEach((s) => {
+        if ([s.rollNo, s.name, s.fatherName, s.semester, s.phone, s.cnic].some((v) => String(v || "").toLowerCase().includes(q))) {
+          matches.push({ module: "Student", tab: "studentsPanel", title: `${s.rollNo} — ${s.name}`, sub: `${s.semester} • Phone: ${s.phone}`, badge: s.status });
+        }
+      });
+      db.faculty.forEach((f) => {
+        if ([f.facultyId, f.name, f.designation, f.department, f.phone].some((v) => String(v || "").toLowerCase().includes(q))) {
+          matches.push({ module: "Faculty", tab: "facultyPanel", title: `${f.facultyId} — ${f.name}`, sub: `${f.designation} (${f.department})`, badge: f.status });
+        }
+      });
+      db.fees.forEach((f) => {
+        if ([f.voucherId, f.rollNo, f.name, f.feeType, f.refNo].some((v) => String(v || "").toLowerCase().includes(q))) {
+          matches.push({ module: "Fee Voucher", tab: "feesPanel", title: `${f.voucherId} — ${f.name} (${f.rollNo})`, sub: `${f.feeType} • Paid PKR ${f.paidAmount}/${f.totalAmount}`, badge: f.status });
+        }
+      });
+      db.leaves.forEach((l) => {
+        if ([l.trackingId, l.applicantId, l.name, l.role, l.deptOrSem, l.leaveType, l.reason].some((v) => String(v || "").toLowerCase().includes(q))) {
+          matches.push({ module: `Leave (${l.role})`, tab: "leavesPanel", title: `${l.trackingId} — ${l.name} (${l.applicantId})`, sub: `${l.leaveType} (${fmtDate(l.fromDate)} → ${fmtDate(l.toDate)})`, badge: l.status });
+        }
+      });
+      db.docs.forEach((d) => {
+        if ([d.docId, d.title, d.category, d.audience].some((v) => String(v || "").toLowerCase().includes(q))) {
+          matches.push({ module: "Document Vault", tab: "docsPanel", title: `${d.docId} — ${d.title}`, sub: `${d.category} • ${d.audience}`, badge: "File" });
+        }
+      });
+      db.exams.forEach((ex) => {
+        if ([ex.subject, ex.semester, ex.type, ex.venue, ex.faculty].some((v) => String(v || "").toLowerCase().includes(q))) {
+          matches.push({ module: "Exam/Clinical", tab: "examsPanel", title: `${ex.subject} (${ex.semester})`, sub: `${fmtDate(ex.date)} • ${ex.venue}`, badge: ex.type });
+        }
+      });
+      db.notices.forEach((n) => {
+        if ([n.title, n.body, n.audience, n.priority].some((v) => String(v || "").toLowerCase().includes(q))) {
+          matches.push({ module: "Notice", tab: "noticesPanel", title: n.title, sub: `Audience: ${n.audience} • ${n.date}`, badge: n.priority });
+        }
+      });
+
+      box.classList.add("show");
+      if (!matches.length) {
+        box.innerHTML = `<div style="font-size:0.83rem;color:var(--muted);padding:6px;">No matching records found across Students, Faculty, Fees, Leaves, Docs, or Notices.</div>`;
+        return;
+      }
+
+      box.innerHTML = matches.slice(0, 20).map((m) => `
+        <div class="g-item">
+          <div>
+            <span class="badge warn">${esc(m.module)}</span>
+            <strong style="margin-left:6px;">${esc(m.title)}</strong>
+            <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">${esc(m.sub)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="badge ok">${esc(m.badge)}</span>
+            <button type="button" class="btn-secondary btn-sm" onclick="openTabById('${m.tab}')">Open</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("universalSearchInput").addEventListener("input", runUniversalSearch);
+    document.getElementById("clearUniversalSearchBtn").addEventListener("click", () => {
+      document.getElementById("universalSearchInput").value = "";
+      runUniversalSearch();
+    });
 
     // ==================== PIN LOCK & TABS ====================
     const adminLockOverlay = document.getElementById("adminLockOverlay");
@@ -1126,12 +1290,7 @@
     });
 
     document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
-      });
+      btn.addEventListener("click", () => openTabById(btn.getAttribute("data-tab")));
     });
 
     document.getElementById("themeBtn").addEventListener("click", (e) => {
@@ -1148,6 +1307,13 @@
       if (p) { adminPin = p; localStorage.setItem(KEYS.pin, adminPin); document.getElementById("newPinInput").value = ""; }
       syncAllFromGoogleSheet();
       showGlobalAlert("success", "CMS configuration saved.");
+    });
+
+    document.getElementById("initSheetsBtn").addEventListener("click", async () => {
+      if (!isUrlReady()) return showGlobalAlert("error", "Enter your Google Apps Script /exec URL first.");
+      const res = await apiPost("setupAllSheets", {});
+      if (res && res.ok) showGlobalAlert("success", "All Google Sheet tabs and column headers auto-created!");
+      else showGlobalAlert("info", "Setup command sent to Google Apps Script.");
     });
 
     // ==================== 1. OVERVIEW KPIS ====================
@@ -1219,7 +1385,7 @@
       const q = document.getElementById("stSearchInput").value.trim().toLowerCase();
       const sem = document.getElementById("stSemFilter").value;
       const list = db.students.filter((s) => {
-        const mQ = !q || [s.name, s.rollNo, s.phone, s.cnic].some((v) => String(v || "").toLowerCase().includes(q));
+        const mQ = !q || [s.name, s.rollNo, s.phone, s.cnic, s.semester].some((v) => String(v || "").toLowerCase().includes(q));
         return mQ && (sem === "ALL" || s.semester === sem);
       });
       const tbody = document.getElementById("studentsTableBody");
