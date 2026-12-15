@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLIN CMS Admin Dashboard | New Life Institute of Nursing, Multan</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #f59e0b;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --ok-border: #16a34a;
+      --bad-bg: #fee2e2;
+      --bad-text: #991b1b;
+      --bad-border: #dc2626;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark {
+      --bg: #060b16;
+      --surface: #0f172a;
+      --surface-alt: #162036;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
+      --primary-soft: #115e59;
+      --accent: #38bdf8;
+      --accent-soft: #0c4a6e;
+      --warn-bg: #451a03;
+      --warn-text: #fde68a;
+      --warn-border: #d97706;
+      --ok-bg: #052e16;
+      --ok-text: #bbf7d0;
+      --ok-border: #22c55e;
+      --bad-bg: #450a0a;
+      --bad-text: #fecaca;
+      --bad-border: #ef4444;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 54px;
+    }
+
+    /* Admin Lock Screen */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 11, 22, 0.9);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .lock-overlay.hidden { display: none; }
+    .lock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 22px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .lock-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .lock-card h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .lock-card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 58%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 20px 18px 28px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 10px 26px rgba(3, 105, 161, 0.25);
+    }
+    .hero-inner { max-width: 1180px; margin: 0 auto; }
+    .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 50px; height: 50px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1rem; flex-shrink: 0;
+    }
+    .hero h1 { font-size: 1.2rem; font-weight: 800; line-height: 1.25; }
+    .hero p { font-size: 0.82rem; opacity: 0.92; margin-top: 2px; }
+    .hero-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .conn-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 6px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+    }
+    .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+    .conn-dot.offline { background: #fbbf24; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff; padding: 7px 12px; border-radius: 10px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .container { max-width: 1180px; margin: -16px auto 0; padding: 0 14px; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 980px) { .nav-tabs { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 560px) { .nav-tabs { grid-template-columns: repeat(2, 1fr); } }
+
+    .nav-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+    }
+    .panel.active { display: block; }
+    .panel-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+    .panel-title { font-size: 1.08rem; font-weight: 800; }
+    .panel-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 760px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 15px; padding: 14px 15px; }
+    .kpi-label { font-size: 0.72rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 1.45rem; font-weight: 900; margin-top: 4px; color: var(--primary); }
+    .kpi-foot { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    /* Forms & Inputs */
+    .form-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 18px; }
+    .form-box-title { font-size: 0.9rem; font-weight: 800; margin-bottom: 12px; color: var(--primary); }
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 0.88rem; font-family: inherit; outline: none;
+    }
+    input[type="file"] { padding: 7px 10px; font-size: 0.82rem; }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    textarea { min-height: 72px; resize: vertical; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #ffffff; border: none; border-radius: 11px;
+      padding: 10px 16px; font-size: 0.88rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--surface-alt); color: var(--text);
+      border: 1.5px solid var(--border); border-radius: 11px;
+      padding: 9px 13px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-sm { padding: 5px 9px; font-size: 0.75rem; border-radius: 8px; }
+    .btn-danger { background: var(--bad-bg); color: var(--bad-text); border: 1px solid var(--bad-border); }
+
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .toolbar input, .toolbar select { flex: 1 1 200px; }
+
+    /* Sub-tabs inside Leave Panel */
+    .sub-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .sub-btn {
+      padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+      border: 1.5px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer;
+    }
+    .sub-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Tables & Badges */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-alt); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 820px; }
+    th, td { padding: 10px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: var(--surface); font-weight: 800; font-size: 0.73rem; color: var(--muted); text-transform: uppercase; }
+
+    .badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; border: 1px solid transparent;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .badge.bad { background: var(--bad-bg); color: var(--bad-text); border-color: var(--bad-border); }
+
+    .doc-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 9px; border-radius: 8px; background: var(--accent-soft);
+      color: var(--accent); font-weight: 800; font-size: 0.75rem; text-decoration: none;
+    }
+
+    .alert { margin: 12px 0; padding: 11px 14px; border-radius: 11px; font-size: 0.84rem; font-weight: 700; display: none; }
+    .alert.show { display: block; }
+    .alert.success { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .alert.error { background: var(--bad-bg); color: var(--bad-text); border: 1px solid var(--bad-border); }
+    .alert.info { background: var(--accent-soft); color: var(--text); border: 1px solid var(--accent); }
+
+    .notice-card { background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+    .notice-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .footer { max-width: 1180px; margin: 24px auto 0; padding: 0 14px; text-align: center; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== ADMIN PIN LOCK OVERLAY ==================== -->
+  <div class="lock-overlay" id="adminLockOverlay">
+    <div class="lock-card">
+      <div class="lock-badge">NLIN</div>
+      <h2>NLIN CMS Admin Dashboard</h2>
+      <p>New Life Institute of Nursing, Multan • Authorized Administration Only</p>
+      <form id="adminUnlockForm" style="display:flex;flex-direction:column;gap:10px;">
+        <input type="password" id="adminPinInput" placeholder="Enter Admin PIN (Default: 2026)" required />
+        <button type="submit" class="btn-primary">Unlock CMS Dashboard</button>
+      </form>
+      <div class="alert error" id="lockErrorAlert" style="margin-top:10px;">Incorrect Admin PIN. Try again.</div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-badge">NLIN</div>
+          <div>
+            <h1>New Life Institute of Nursing, Multan — CMS Admin</h1>
+            <p>Students, Faculty, Fee Ledger, Leave Approvals, Document Vault, Exams &amp; Notices</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <span class="conn-pill">
+            <span class="conn-dot" id="sheetDot"></span>
+            <span id="sheetStatusText">Checking Sheet...</span>
+          </span>
+          <a href="track.html" target="_blank" class="btn-ghost">Open Student/Faculty Portal ↗</a>
+          <button type="button" class="btn-ghost" id="syncAllBtn">Sync All</button>
+          <button type="button" class="btn-ghost" id="themeBtn">Dark Mode</button>
+          <button type="button" class="btn-ghost" id="lockNowBtn">Lock</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="nav-tabs">
+      <button type="button" class="nav-btn active" data-tab="overviewPanel">1. Overview</button>
+      <button type="button" class="nav-btn" data-tab="studentsPanel">2. Students + Docs</button>
+      <button type="button" class="nav-btn" data-tab="facultyPanel">3. Faculty + Docs</button>
+      <button type="button" class="nav-btn" data-tab="feesPanel">4. Fees &amp; Vouchers</button>
+      <button type="button" class="nav-btn" data-tab="leavesPanel">5. Leave Approvals</button>
+      <button type="button" class="nav-btn" data-tab="docsPanel">6. Document Vault</button>
+      <button type="button" class="nav-btn" data-tab="examsPanel">7. Exams &amp; Clinicals</button>
+      <button type="button" class="nav-btn" data-tab="noticesPanel">8. Official Notices</button>
+    </nav>
+
+    <div class="alert" id="globalAlert"></div>
+
+    <!-- ==================== 1. OVERVIEW PANEL ==================== -->
+    <section class="panel active" id="overviewPanel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Institute CMS Overview</div>
+          <div class="panel-sub">Real-time operational summary connected to Google Sheets, Google Drive &amp; track.html</div>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="exportFullBackupBtn">Export Full JSON Backup</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Students &amp; Faculty</div>
+          <div class="kpi-val" id="kpiPeople">0 / 0</div>
+          <div class="kpi-foot" id="kpiPeopleSub">0 Active Students • 0 Faculty</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pending Leaves</div>
+          <div class="kpi-val" id="kpiLeaves">0</div>
+          <div class="kpi-foot" id="kpiLeavesSub">0 Student • 0 Faculty Pending</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Fee Clearance</div>
+          <div class="kpi-val" id="kpiFees">0 Paid</div>
+          <div class="kpi-foot" id="kpiFeesSub">PKR 0 Collected</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Vault Docs &amp; Notices</div>
+          <div class="kpi-val" id="kpiDocs">0</div>
+          <div class="kpi-foot" id="kpiDocsSub">0 Notices • 0 Exam Schedules</div>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <div class="form-box-title">Google Apps Script Backend Connection &amp; Admin PIN</div>
+        <div class="form-grid">
+          <div class="field" style="grid-column: span 2;">
+            <label for="scriptUrlInput">Google Apps Script Web App URL (/exec)</label>
+            <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="field">
+            <label for="newPinInput">Change Admin PIN</label>
+            <input type="text" id="newPinInput" placeholder="Default: 2026" />
+          </div>
+          <div class="field full" style="flex-direction:row;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="saveConfigBtn">Save &amp; Sync All Modules</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-title" style="font-size:0.96rem;margin-bottom:10px;">Recent Administrative Activity</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time (PKT)</th>
+              <th>Module</th>
+              <th>Record</th>
+              <th>Action Details</th>
+            </tr>
+          </thead>
+          <tbody id="activityLogBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 2. STUDENT RECORDS + DOC UPLOAD ==================== -->
+    <section class="panel" id="studentsPanel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Student Directory &amp; Document Upload</div>
+          <div class="panel-sub">Register BSN students, CNIC/Matric/FSc/PNC documents, and manage semester status</div>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="exportStudentsCsvBtn">Export Students CSV</button>
+      </div>
+
+      <div class="form-box">
+        <div class="form-box-title">+ Register Student &amp; Upload Dossier Document</div>
+        <form id="studentForm" class="form-grid">
+          <div class="field">
+            <label>Full Name *</label>
+            <input type="text" id="stName" required placeholder="e.g., Mudassir Hussain Khan" />
+          </div>
+          <div class="field">
+            <label>Roll No / Reg ID *</label>
+            <input type="text" id="stRoll" required placeholder="e.g., BSN-5TH-01" />
+          </div>
+          <div class="field">
+            <label>Father's Name *</label>
+            <input type="text" id="stFather" required placeholder="Father Name" />
+          </div>
+          <div class="field">
+            <label>Semester *</label>
+            <select id="stSemester" required>
+              <option value="BSN 1st Semester">BSN 1st Semester</option>
+              <option value="BSN 2nd Semester">BSN 2nd Semester</option>
+              <option value="BSN 3rd Semester">BSN 3rd Semester</option>
+              <option value="BSN 4th Semester">BSN 4th Semester</option>
+              <option value="BSN 5th Semester" selected>BSN 5th Semester</option>
+              <option value="BSN 6th Semester">BSN 6th Semester</option>
+              <option value="BSN 7th Semester">BSN 7th Semester</option>
+              <option value="BSN 8th Semester">BSN 8th Semester</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Phone / WhatsApp *</label>
+            <input type="tel" id="stPhone" required placeholder="03XX-XXXXXXX" />
+          </div>
+          <div class="field">
+            <label>CNIC / B-Form No</label>
+            <input type="text" id="stCnic" placeholder="36302-XXXXXXX-X" />
+          </div>
+          <div class="field">
+            <label>Current CGPA / FSc %</label>
+            <input type="text" id="stCgpa" placeholder="e.g., 3.19 CGPA" />
+          </div>
+          <div class="field">
+            <label>Academic Status</label>
+            <select id="stStatus">
+              <option value="Active">Active</option>
+              <option value="Probation">Probation</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Upload Student Document (CNIC / Result / Form PDF or Image)</label>
+            <input type="file" id="stDocFile" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" />
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn-primary" id="stSubmitBtn">Save Student &amp; Upload Document</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="stSearchInput" placeholder="Search by name, roll no, CNIC, or phone..." />
+        <select id="stSemFilter">
+          <option value="ALL">All Semesters</option>
+          <option value="BSN 1st Semester">BSN 1st Semester</option>
+          <option value="BSN 2nd Semester">BSN 2nd Semester</option>
+          <option value="BSN 3rd Semester">BSN 3rd Semester</option>
+          <option value="BSN 4th Semester">BSN 4th Semester</option>
+          <option value="BSN 5th Semester">BSN 5th Semester</option>
+          <option value="BSN 6th Semester">BSN 6th Semester</option>
+          <option value="BSN 7th Semester">BSN 7th Semester</option>
+          <option value="BSN 8th Semester">BSN 8th Semester</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Student &amp; Father</th>
+              <th>Semester</th>
+              <th>Phone / CNIC</th>
+              <th>CGPA</th>
+              <th>Document</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FACULTY RECORDS + DOC UPLOAD ==================== -->
+    <section class="panel" id="facultyPanel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Faculty &amp; Staff Directory + Document Upload</div>
+          <div class="panel-sub">Manage nursing lecturers, clinical instructors, PNC licenses, and appointment documents</div>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="exportFacultyCsvBtn">Export Faculty CSV</button>
+      </div>
+
+      <div class="form-box">
+        <div class="form-box-title">+ Add Faculty Member &amp; Upload Credentials</div>
+        <form id="facultyForm" class="form-grid">
+          <div class="field">
+            <label>Faculty Full Name *</label>
+            <input type="text" id="fcName" required placeholder="e.g., Sir / Madam Full Name" />
+          </div>
+          <div class="field">
+            <label>Employee / Faculty ID *</label>
+            <input type="text" id="fcId" required placeholder="e.g., NLIN-FAC-01" />
+          </div>
+          <div class="field">
+            <label>Designation *</label>
+            <select id="fcDesignation">
+              <option value="Principal">Principal</option>
+              <option value="Vice Principal">Vice Principal</option>
+              <option value="Assistant Professor">Assistant Professor</option>
+              <option value="Nursing Lecturer" selected>Nursing Lecturer</option>
+              <option value="Clinical Instructor">Clinical Instructor</option>
+              <option value="Admin Officer">Admin Officer</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Department / Specialty *</label>
+            <input type="text" id="fcDept" required placeholder="e.g., Pharmacology / Adult Health Nursing" />
+          </div>
+          <div class="field">
+            <label>Qualification &amp; PNC Reg #</label>
+            <input type="text" id="fcQual" placeholder="e.g., MSN • PNC #12345" />
+          </div>
+          <div class="field">
+            <label>Phone / WhatsApp *</label>
+            <input type="tel" id="fcPhone" required placeholder="03XX-XXXXXXX" />
+          </div>
+          <div class="field">
+            <label>Duty Status</label>
+            <select id="fcStatus">
+              <option value="Active">Active</option>
+              <option value="On Leave">On Leave</option>
+              <option value="Visiting">Visiting</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label>Upload Faculty Document (CV / PNC License / CNIC / Appointment Letter)</label>
+            <input type="file" id="fcDocFile" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" />
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn-primary" id="fcSubmitBtn">Save Faculty Record &amp; Upload Doc</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="fcSearchInput" placeholder="Search faculty by name, ID, designation, or department..." />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Faculty ID</th>
+              <th>Name &amp; Designation</th>
+              <th>Department</th>
+              <th>Qualification / PNC</th>
+              <th>Phone</th>
+              <th>Document</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="facultyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FEE & VOUCHER LEDGER + RECEIPT UPLOAD ==================== -->
+    <section class="panel" id="feesPanel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Fee Management, Challans &amp; Receipt Uploads</div>
+          <div class="panel-sub">Track semester tuition, clinical/exam fees, Raast/bank receipts, and payment clearance</div>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="exportFeesCsvBtn">Export Fee Ledger CSV</button>
+      </div>
+
+      <div class="form-box">
+        <div class="form-box-title">+ Record Fee Entry &amp; Upload Challan / Receipt</div>
+        <form id="feeForm" class="form-grid">
+          <div class="field">
+            <label>Student Roll No *</label>
+            <input type="text" id="feRoll" required placeholder="e.g., BSN-5TH-01" />
+          </div>
+          <div class="field">
+            <label>Student Name *</label>
+            <input type="text" id="feName" required placeholder="Full Name" />
+          </div>
+          <div class="field">
+            <label>Semester &amp; Fee Type *</label>
+            <input type="text" id="feType" required placeholder="e.g., 5th Sem Tuition / UHS Exam Fee" />
+          </div>
+          <div class="field">
+            <label>Total Fee (PKR) *</label>
+            <input type="number" id="feTotal" required placeholder="e.g., 65000" />
+          </div>
+          <div class="field">
+            <label>Paid Amount (PKR) *</label>
+            <input type="number" id="fePaid" required placeholder="e.g., 65000" />
+          </div>
+          <div class="field">
+            <label>Payment Status *</label>
+            <select id="feStatus">
+              <option value="Paid">Paid</option>
+              <option value="Partial">Partial</option>
+              <option value="Unpaid">Unpaid</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Challan / Raast Reference #</label>
+            <input type="text" id="feRef" placeholder="e.g., RAAST-998812" />
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label>Upload Fee Challan / Bank Deposit Slip (Image or PDF)</label>
+            <input type="file" id="feDocFile" accept=".pdf,.png,.jpg,.jpeg" />
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn-primary" id="feSubmitBtn">Save Fee Record &amp; Receipt</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="feSearchInput" placeholder="Search by roll no, student name, or challan reference..." />
+        <select id="feStatusFilter">
+          <option value="ALL">All Payment Statuses</option>
+          <option value="Paid">Paid</option>
+          <option value="Partial">Partial</option>
+          <option value="Unpaid">Unpaid</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Voucher ID</th>
+              <th>Student (Roll No)</th>
+              <th>Fee Type</th>
+              <th>Total / Paid / Due</th>
+              <th>Ref #</th>
+              <th>Receipt</th>
+              <th>Status</th>
+              <th>Admin Actions</th>
+            </tr>
+          </thead>
+          <tbody id="feesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 5. LEAVE MANAGEMENT (SYNCED WITH track.html) ==================== -->
+    <section class="panel" id="leavesPanel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Student &amp; Faculty Leave Management (Connected to track.html)</div>
+          <div class="panel-sub">Review medical/personal leave requests, view uploaded proof, and update live status for track.html</div>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="exportLeavesCsvBtn">Export Leaves CSV</button>
+      </div>
+
+      <div class="form-box">
+        <div class="form-box-title">+ Submit Leave Application on Behalf of Student or Faculty</div>
+        <form id="adminLeaveForm" class="form-grid">
+          <div class="field">
+            <label>Applicant Role *</label>
+            <select id="lvRole">
+              <option value="Student">Student</option>
+              <option value="Faculty">Faculty</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Full Name *</label>
+            <input type="text" id="lvName" required placeholder="Applicant Name" />
+          </div>
+          <div class="field">
+            <label>Roll No / Faculty ID *</label>
+            <input type="text" id="lvId" required placeholder="e.g., BSN-5TH-01 or NLIN-FAC-01" />
+          </div>
+          <div class="field">
+            <label>Semester / Department *</label>
+            <input type="text" id="lvDept" required placeholder="e.g., BSN 5th Semester / Pharmacology" />
+          </div>
+          <div class="field">
+            <label>Leave Type *</label>
+            <select id="lvType">
+              <option value="Medical Leave">Medical Leave</option>
+              <option value="Urgent Personal Work">Urgent Personal Work</option>
+              <option value="Family Emergency">Family Emergency</option>
+              <option value="Academic / Official Duty">Academic / Official Duty</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Phone / WhatsApp *</label>
+            <input type="tel" id="lvPhone" required placeholder="03XX-XXXXXXX" />
+          </div>
+          <div class="field">
+            <label>From Date *</label>
+            <input type="date" id="lvFrom" required />
+          </div>
+          <div class="field">
+            <label>To Date *</label>
+            <input type="date" id="lvTo" required />
+          </div>
+          <div class="field">
+            <label>Upload Medical Certificate / Supporting Document</label>
+            <input type="file" id="lvDocFile" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" />
+          </div>
+          <div class="field full">
+            <label>Reason for Leave *</label>
+            <textarea id="lvReason" required placeholder="State detailed reason..."></textarea>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn-primary" id="lvSubmitBtn">Submit &amp; Generate Tracking ID</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="sub-tabs">
+        <button type="button" class="sub-btn active" data-lvrole="ALL">All Leaves</button>
+        <button type="button" class="sub-btn" data-lvrole="Student">Student Leaves Only</button>
+        <button type="button" class="sub-btn" data-lvrole="Faculty">Faculty Leaves Only</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tracking ID</th>
+              <th>Role &amp; Applicant</th>
+              <th>Sem / Dept</th>
+              <th>Dates &amp; Type</th>
+              <th>Reason &amp; Doc</th>
+              <th>Status &amp; Admin Remark</th>
+              <th>Admin Action</th>
+            </tr>
+          </thead>
+          <tbody id="leavesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CENTRAL DOCUMENT VAULT ==================== -->
+    <section class="panel" id="docsPanel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Institutional Document Vault &amp; Uploads</div>
+          <div class="panel-sub">Upload and organize UHS date sheets, PNC circulars, clinical rosters, and syllabus files</div>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <div class="form-box-title">+ Upload Institutional Document to Google Drive Vault</div>
+        <form id="docVaultForm" class="form-grid">
+          <div class="field">
+            <label>Document Title *</label>
+            <input type="text" id="dcTitle" required placeholder="e.g., UHS BSN 5th Sem Date Sheet 2026" />
+          </div>
+          <div class="field">
+            <label>Category *</label>
+            <select id="dcCategory">
+              <option value="UHS Circular / Date Sheet">UHS Circular / Date Sheet</option>
+              <option value="Clinical Duty Roster">Clinical Duty Roster</option>
+              <option value="PNC / Regulatory">PNC / Regulatory</option>
+              <option value="Study Material / Syllabus">Study Material / Syllabus</option>
+              <option value="Admin Form / Policy">Admin Form / Policy</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Target Audience *</label>
+            <select id="dcAudience">
+              <option value="All (Students & Faculty)">All (Students &amp; Faculty)</option>
+              <option value="Students Only">Students Only</option>
+              <option value="Faculty Only">Faculty Only</option>
+              <option value="Admin Confidential">Admin Confidential</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Select File (PDF, Image, Word, Excel) *</label>
+            <input type="file" id="dcFile" required accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx" />
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn-primary" id="dcSubmitBtn">Upload File to Google Drive Vault</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Doc ID</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Audience</th>
+              <th>Uploaded On</th>
+              <th>File Link</th>
+            </tr>
+          </thead>
+          <tbody id="docsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 7. EXAMS & CLINICALS PANEL ==================== -->
+    <section class="panel" id="examsPanel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Exams, Viva &amp; Clinical Duty Schedule</div>
+          <div class="panel-sub">Published directly to Student and Faculty views on track.html</div>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <div class="form-box-title">+ Add Exam or Clinical Schedule</div>
+        <form id="examForm" class="form-grid">
+          <div class="field">
+            <label>Subject / Module *</label>
+            <input type="text" id="exSubject" required placeholder="e.g., Pharmacology / Adult Health Nursing" />
+          </div>
+          <div class="field">
+            <label>Target Semester *</label>
+            <select id="exSemester">
+              <option value="BSN 1st Semester">BSN 1st Semester</option>
+              <option value="BSN 2nd Semester">BSN 2nd Semester</option>
+              <option value="BSN 3rd Semester">BSN 3rd Semester</option>
+              <option value="BSN 4th Semester">BSN 4th Semester</option>
+              <option value="BSN 5th Semester" selected>BSN 5th Semester</option>
+              <option value="All Semesters">All Semesters</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Assessment Type *</label>
+            <select id="exType">
+              <option value="Theory Exam">Theory Exam</option>
+              <option value="OSCE / Viva">OSCE / Viva</option>
+              <option value="Clinical Rotation">Clinical Rotation</option>
+              <option value="Presentation">Presentation</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Date *</label>
+            <input type="date" id="exDate" required />
+          </div>
+          <div class="field">
+            <label>Time &amp; Venue *</label>
+            <input type="text" id="exVenue" required placeholder="e.g., 09:00 AM • Hall A / Hospital Ward" />
+          </div>
+          <div class="field">
+            <label>In-Charge Faculty</label>
+            <input type="text" id="exFaculty" placeholder="Faculty Name" />
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn-primary">Publish Schedule</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Subject / Module</th>
+              <th>Semester</th>
+              <th>Type</th>
+              <th>Time &amp; Venue</th>
+              <th>Faculty</th>
+            </tr>
+          </thead>
+          <tbody id="examsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 8. OFFICIAL NOTICES PANEL ==================== -->
+    <section class="panel" id="noticesPanel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">Official Notice Board (Synced with track.html)</div>
+          <div class="panel-sub">Target announcements specifically to Students, Faculty, or Everyone</div>
+        </div>
+      </div>
+
+      <div class="form-box">
+        <div class="form-box-title">+ Post Official Circular</div>
+        <form id="noticeForm" class="form-grid">
+          <div class="field">
+            <label>Notice Title *</label>
+            <input type="text" id="ntTitle" required placeholder="e.g., BSN 5th Semester Clinical Logbook Submission" />
+          </div>
+          <div class="field">
+            <label>Audience *</label>
+            <select id="ntAudience">
+              <option value="All">All (Students &amp; Faculty)</option>
+              <option value="Student">Students Only</option>
+              <option value="Faculty">Faculty Only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Priority *</label>
+            <select id="ntPriority">
+              <option value="Urgent">Urgent</option>
+              <option value="Academic">Academic</option>
+              <option value="Clinical">Clinical</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Circular Message *</label>
+            <textarea id="ntBody" required placeholder="Write complete circular details..."></textarea>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn-primary">Publish Notice</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="noticesListContainer"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    New Life Institute of Nursing (NLIN), Multan • CMS Admin Dashboard • Connected with track.html &amp; Google Sheets
+  </footer>
+
+  <script>
+    // =========================================================================
+    // REPLACE WITH YOUR GOOGLE APPS SCRIPT WEB APP URL (/exec)
+    // =========================================================================
+    const DEFAULT_ADMIN_SCRIPT_URL = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec";
+
+    const KEYS = {
+      url: "nlin_cms_script_url_v2",
+      pin: "nlin_cms_admin_pin_v2",
+      unlocked: "nlin_cms_unlocked_v2",
+      data: "nlin_cms_master_db_v2"
+    };
+
+    let scriptUrl = localStorage.getItem(KEYS.url) || DEFAULT_ADMIN_SCRIPT_URL;
+    let adminPin = localStorage.getItem(KEYS.pin) || "2026";
+    let leaveRoleFilter = "ALL";
+
+    let db = {
+      students: [],
+      faculty: [],
+      fees: [],
+      leaves: [],
+      docs: [],
+      exams: [],
+      notices: [],
+      logs: []
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEYS.data) || "null");
+      if (saved && typeof saved === "object") {
+        db = { ...db, ...saved };
+      }
+    } catch {}
+
+    // Starter NLIN records if empty
+    if (!db.students.length && !db.faculty.length && !db.leaves.length) {
+      db.students = [
+        { id: "ST-101", rollNo: "BSN-5TH-01", name: "Mudassir Hussain Khan", fatherName: "Hussain Khan", semester: "BSN 5th Semester", phone: "0300-0000001", cnic: "36302-0000000-1", cgpa: "3.19", status: "Active", docName: "", docUrl: "" }
+      ];
+      db.faculty = [
+        { facultyId: "NLIN-FAC-01", name: "Nursing Lecturer (Pharmacology)", designation: "Nursing Lecturer", department: "Pharmacology", qualification: "MSN • PNC Registered", phone: "0300-0000099", status: "Active", docName: "", docUrl: "" }
+      ];
+      db.fees = [
+        { voucherId: "FEE-2026-101", rollNo: "BSN-5TH-01", name: "Mudassir Hussain Khan", feeType: "BSN 5th Semester Tuition", totalAmount: 65000, paidAmount: 65000, status: "Paid", refNo: "RAAST-88412", docName: "", docUrl: "" }
+      ];
+      db.leaves = [
+        { trackingId: "LV-2026-1001", role: "Student", applicantId: "BSN-5TH-01", name: "Mudassir Hussain Khan", deptOrSem: "BSN 5th Semester", leaveType: "Academic / Official Duty", fromDate: "2026-12-17", toDate: "2026-12-17", phone: "0300-0000001", reason: "UHS academic coordination.", docName: "", docUrl: "", status: "Approved", adminRemark: "Approved by Principal Office", submittedAt: "15 Dec 2026" }
+      ];
+      db.notices = [
+        { id: "NT-101", title: "BSN 5th Semester PERLs Portfolio & Clinical Logbook Verification", audience: "Student", priority: "Urgent", body: "All BSN 5th Semester students must submit their completed PERLs portfolio and signed clinical logbooks.", date: "15 Dec 2026" }
+      ];
+      saveLocalDb();
+    }
+
+    function saveLocalDb() {
+      localStorage.setItem(KEYS.data, JSON.stringify(db));
+    }
+
+    function pktNow() {
+      return new Date().toLocaleString("en-PK", {
+        timeZone: "Asia/Karachi",
+        year: "numeric", month: "short", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: true
+      }) + " PKT";
+    }
+
+    function logActivity(moduleName, recordLabel, details) {
+      db.logs.unshift({ time: pktNow(), module: moduleName, record: recordLabel, details });
+      if (db.logs.length > 40) db.logs.pop();
+      saveLocalDb();
+      renderActivityLog();
+    }
+
+    function isUrlReady() {
+      return Boolean(scriptUrl && scriptUrl.startsWith("https://script.google.com/") && !scriptUrl.includes("YOUR_DEPLOYMENT_ID"));
+    }
+
+    function setConnBadge(ok, label) {
+      document.getElementById("sheetDot").classList.toggle("offline", !ok);
+      document.getElementById("sheetStatusText").textContent = label;
+    }
+
+    function showGlobalAlert(type, msg) {
+      const el = document.getElementById("globalAlert");
+      el.className = `alert show ${type}`;
+      el.innerHTML = msg;
+      setTimeout(() => { el.className = "alert"; }, 5000);
+    }
+
+    // ==================== FILE TO BASE64 HELPER (MAX 5MB) ====================
+    function readFileAsPayload(fileInput) {
+      return new Promise((resolve, reject) => {
+        const file = fileInput && fileInput.files && fileInput.files[0];
+        if (!file) return resolve(null);
+        if (file.size > 5 * 1024 * 1024) {
+          return reject(new Error("File exceeds 5 MB limit. Please upload a smaller PDF or compressed image."));
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = String(reader.result).split(",")[1];
+          resolve({
+            fileName: file.name,
+            mimeType: file.type || "application/octet-stream",
+            base64Data: base64
+          });
+        };
+        reader.onerror = () => reject(new Error("Could not read selected file."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ==================== BACKEND API CALL ====================
+    async function apiPost(action, payload) {
+      if (!isUrlReady()) return { ok: false, localOnly: true };
+      try {
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, timestamp: pktNow(), ...payload })
+        });
+        if (res.ok) {
+          return await res.json();
+        }
+        return { ok: false };
+      } catch {
+        return { ok: false };
+      }
+    }
+
+    async function syncAllFromGoogleSheet() {
+      if (!isUrlReady()) {
+        setConnBadge(false, "Set Sheet URL");
+        renderAll();
+        return;
+      }
+      setConnBadge(true, "Syncing...");
+      try {
+        const res = await fetch(`${scriptUrl}?action=getAllCmsData`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok) {
+            if (Array.isArray(data.students)) db.students = data.students;
+            if (Array.isArray(data.faculty)) db.faculty = data.faculty;
+            if (Array.isArray(data.fees)) db.fees = data.fees;
+            if (Array.isArray(data.leaves)) db.leaves = data.leaves;
+            if (Array.isArray(data.docs)) db.docs = data.docs;
+            if (Array.isArray(data.exams)) db.exams = data.exams;
+            if (Array.isArray(data.notices)) db.notices = data.notices;
+            saveLocalDb();
+            setConnBadge(true, "Google Sheet Live");
+            showGlobalAlert("success", "Synced all NLIN CMS data (Students, Faculty, Fees, Leaves & Docs).");
+          }
+        }
+      } catch {
+        setConnBadge(false, "Local Cache Mode");
+      }
+      renderAll();
+    }
+
+    // ==================== PIN LOCK & TABS ====================
+    const adminLockOverlay = document.getElementById("adminLockOverlay");
+    if (sessionStorage.getItem(KEYS.unlocked) === "1") adminLockOverlay.classList.add("hidden");
+
+    document.getElementById("adminUnlockForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (document.getElementById("adminPinInput").value.trim() === adminPin) {
+        sessionStorage.setItem(KEYS.unlocked, "1");
+        adminLockOverlay.classList.add("hidden");
+        document.getElementById("lockErrorAlert").classList.remove("show");
+        document.getElementById("adminPinInput").value = "";
+        syncAllFromGoogleSheet();
+      } else {
+        document.getElementById("lockErrorAlert").classList.add("show");
+      }
+    });
+
+    document.getElementById("lockNowBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(KEYS.unlocked);
+      adminLockOverlay.classList.remove("hidden");
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.getAttribute("data-tab")).classList.add("active");
+      });
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", (e) => {
+      document.body.classList.toggle("dark");
+      e.target.textContent = document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
+    });
+
+    document.getElementById("syncAllBtn").addEventListener("click", syncAllFromGoogleSheet);
+    document.getElementById("scriptUrlInput").value = isUrlReady() ? scriptUrl : "";
+    document.getElementById("saveConfigBtn").addEventListener("click", () => {
+      const u = document.getElementById("scriptUrlInput").value.trim();
+      const p = document.getElementById("newPinInput").value.trim();
+      if (u) { scriptUrl = u; localStorage.setItem(KEYS.url, scriptUrl); }
+      if (p) { adminPin = p; localStorage.setItem(KEYS.pin, adminPin); document.getElementById("newPinInput").value = ""; }
+      syncAllFromGoogleSheet();
+      showGlobalAlert("success", "CMS configuration saved.");
+    });
+
+    // ==================== 1. OVERVIEW KPIS ====================
+    function updateKpis() {
+      const activeSt = db.students.filter((s) => s.status === "Active").length;
+      document.getElementById("kpiPeople").textContent = `${db.students.length} / ${db.faculty.length}`;
+      document.getElementById("kpiPeopleSub").textContent = `${activeSt} Active Students • ${db.faculty.length} Faculty`;
+
+      const pendStLv = db.leaves.filter((l) => l.role === "Student" && l.status === "Pending").length;
+      const pendFcLv = db.leaves.filter((l) => l.role === "Faculty" && l.status === "Pending").length;
+      document.getElementById("kpiLeaves").textContent = pendStLv + pendFcLv;
+      document.getElementById("kpiLeavesSub").textContent = `${pendStLv} Student • ${pendFcLv} Faculty Pending`;
+
+      const paidFees = db.fees.filter((f) => f.status === "Paid").length;
+      const totalCollected = db.fees.reduce((sum, f) => sum + (Number(f.paidAmount) || 0), 0);
+      document.getElementById("kpiFees").textContent = `${paidFees} / ${db.fees.length}`;
+      document.getElementById("kpiFeesSub").textContent = `PKR ${totalCollected.toLocaleString()} Collected`;
+
+      document.getElementById("kpiDocs").textContent = db.docs.length;
+      document.getElementById("kpiDocsSub").textContent = `${db.notices.length} Notices • ${db.exams.length} Exams`;
+    }
+
+    function renderActivityLog() {
+      const tbody = document.getElementById("activityLogBody");
+      if (!db.logs.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:16px;">No administrative actions logged yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = db.logs.slice(0, 15).map((l) => `
+        <tr><td>${esc(l.time)}</td><td><strong>${esc(l.module)}</strong></td><td>${esc(l.record)}</td><td>${esc(l.details)}</td></tr>
+      `).join("");
+    }
+
+    // ==================== 2. STUDENTS + DOC UPLOAD ====================
+    document.getElementById("studentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("stSubmitBtn");
+      btn.disabled = true; btn.textContent = "Uploading & Saving...";
+      try {
+        const filePayload = await readFileAsPayload(document.getElementById("stDocFile"));
+        const item = {
+          id: "ST-" + Math.floor(100 + Math.random() * 900),
+          name: document.getElementById("stName").value.trim(),
+          rollNo: document.getElementById("stRoll").value.trim().toUpperCase(),
+          fatherName: document.getElementById("stFather").value.trim(),
+          semester: document.getElementById("stSemester").value,
+          phone: document.getElementById("stPhone").value.trim(),
+          cnic: document.getElementById("stCnic").value.trim() || "—",
+          cgpa: document.getElementById("stCgpa").value.trim() || "—",
+          status: document.getElementById("stStatus").value,
+          docName: filePayload ? filePayload.fileName : "",
+          docUrl: filePayload ? "Local-Attached" : ""
+        };
+        const resp = await apiPost("addStudent", { ...item, file: filePayload, folderCategory: "Students" });
+        if (resp && resp.fileUrl) item.docUrl = resp.fileUrl;
+        db.students.unshift(item);
+        saveLocalDb(); renderAll();
+        logActivity("Students", `${item.rollNo} (${item.name})`, `Saved to ${item.semester}${item.docName ? " + Doc" : ""}`);
+        e.target.reset();
+        showGlobalAlert("success", `Student ${item.name} (${item.rollNo}) registered.`);
+      } catch (err) {
+        showGlobalAlert("error", err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "Save Student & Upload Document";
+      }
+    });
+
+    function renderStudents() {
+      const q = document.getElementById("stSearchInput").value.trim().toLowerCase();
+      const sem = document.getElementById("stSemFilter").value;
+      const list = db.students.filter((s) => {
+        const mQ = !q || [s.name, s.rollNo, s.phone, s.cnic].some((v) => String(v || "").toLowerCase().includes(q));
+        return mQ && (sem === "ALL" || s.semester === sem);
+      });
+      const tbody = document.getElementById("studentsTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:16px;">No student records found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((s) => {
+        const cls = s.status === "Active" ? "ok" : s.status === "Probation" ? "bad" : "warn";
+        return `
+          <tr>
+            <td><strong>${esc(s.rollNo)}</strong></td>
+            <td><strong>${esc(s.name)}</strong><br><span style="color:var(--muted);font-size:0.75rem;">S/D of ${esc(s.fatherName || "—")}</span></td>
+            <td>${esc(s.semester)}</td>
+            <td>${esc(s.phone)}<br><span style="color:var(--muted);font-size:0.75rem;">${esc(s.cnic || "")}</span></td>
+            <td>${esc(s.cgpa)}</td>
+            <td>${renderDocBadge(s.docUrl, s.docName)}</td>
+            <td><span class="badge ${cls}">${esc(s.status)}</span></td>
+            <td><button type="button" class="btn-secondary btn-sm" onclick="cycleStudentStatus('${esc(s.rollNo)}')">Change Status</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.cycleStudentStatus = async function(rollNo) {
+      const order = ["Active", "Probation", "Completed"];
+      let target = null;
+      db.students = db.students.map((s) => {
+        if (s.rollNo === rollNo) {
+          target = { ...s, status: order[(order.indexOf(s.status) + 1) % order.length] };
+          return target;
+        }
+        return s;
+      });
+      saveLocalDb(); renderAll();
+      if (target) {
+        logActivity("Students", rollNo, `Status → ${target.status}`);
+        await apiPost("updateStudentStatus", target);
+      }
+    };
+    document.getElementById("stSearchInput").addEventListener("input", renderStudents);
+    document.getElementById("stSemFilter").addEventListener("change", renderStudents);
+
+    // ==================== 3. FACULTY + DOC UPLOAD ====================
+    document.getElementById("facultyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("fcSubmitBtn");
+      btn.disabled = true; btn.textContent = "Uploading & Saving...";
+      try {
+        const filePayload = await readFileAsPayload(document.getElementById("fcDocFile"));
+        const item = {
+          facultyId: document.getElementById("fcId").value.trim().toUpperCase(),
+          name: document.getElementById("fcName").value.trim(),
+          designation: document.getElementById("fcDesignation").value,
+          department: document.getElementById("fcDept").value.trim(),
+          qualification: document.getElementById("fcQual").value.trim() || "—",
+          phone: document.getElementById("fcPhone").value.trim(),
+          status: document.getElementById("fcStatus").value,
+          docName: filePayload ? filePayload.fileName : "",
+          docUrl: filePayload ? "Local-Attached" : ""
+        };
+        const resp = await apiPost("addFaculty", { ...item, file: filePayload, folderCategory: "Faculty" });
+        if (resp && resp.fileUrl) item.docUrl = resp.fileUrl;
+        db.faculty.unshift(item);
+        saveLocalDb(); renderAll();
+        logActivity("Faculty", `${item.facultyId} (${item.name})`, `${item.designation} • ${item.department}`);
+        e.target.reset();
+        showGlobalAlert("success", `Faculty record ${item.name} saved.`);
+      } catch (err) {
+        showGlobalAlert("error", err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "Save Faculty Record & Upload Doc";
+      }
+    });
+
+    function renderFaculty() {
+      const q = document.getElementById("fcSearchInput").value.trim().toLowerCase();
+      const list = db.faculty.filter((f) => !q || [f.name, f.facultyId, f.designation, f.department].some((v) => String(v || "").toLowerCase().includes(q)));
+      const tbody = document.getElementById("facultyTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:16px;">No faculty records found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((f) => {
+        const cls = f.status === "Active" ? "ok" : f.status === "On Leave" ? "warn" : "bad";
+        return `
+          <tr>
+            <td><strong>${esc(f.facultyId)}</strong></td>
+            <td><strong>${esc(f.name)}</strong><br><span style="color:var(--muted);font-size:0.75rem;">${esc(f.designation)}</span></td>
+            <td>${esc(f.department)}</td>
+            <td>${esc(f.qualification)}</td>
+            <td>${esc(f.phone)}</td>
+            <td>${renderDocBadge(f.docUrl, f.docName)}</td>
+            <td><span class="badge ${cls}">${esc(f.status)}</span></td>
+            <td><button type="button" class="btn-secondary btn-sm" onclick="cycleFacultyStatus('${esc(f.facultyId)}')">Toggle Duty</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.cycleFacultyStatus = async function(facultyId) {
+      const order = ["Active", "On Leave", "Visiting"];
+      let target = null;
+      db.faculty = db.faculty.map((f) => {
+        if (f.facultyId === facultyId) {
+          target = { ...f, status: order[(order.indexOf(f.status) + 1) % order.length] };
+          return target;
+        }
+        return f;
+      });
+      saveLocalDb(); renderAll();
+      if (target) {
+        logActivity("Faculty", facultyId, `Status → ${target.status}`);
+        await apiPost("updateFacultyStatus", target);
+      }
+    };
+    document.getElementById("fcSearchInput").addEventListener("input", renderFaculty);
+
+    // ==================== 4. FEES & RECEIPTS ====================
+    document.getElementById("feeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("feSubmitBtn");
+      btn.disabled = true; btn.textContent = "Uploading & Saving...";
+      try {
+        const filePayload = await readFileAsPayload(document.getElementById("feDocFile"));
+        const item = {
+          voucherId: "FEE-" + new Date().getFullYear() + "-" + Math.floor(100 + Math.random() * 900),
+          rollNo: document.getElementById("feRoll").value.trim().toUpperCase(),
+          name: document.getElementById("feName").value.trim(),
+          feeType: document.getElementById("feType").value.trim(),
+          totalAmount: Number(document.getElementById("feTotal").value) || 0,
+          paidAmount: Number(document.getElementById("fePaid").value) || 0,
+          status: document.getElementById("feStatus").value,
+          refNo: document.getElementById("feRef").value.trim() || "—",
+          docName: filePayload ? filePayload.fileName : "",
+          docUrl: filePayload ? "Local-Attached" : ""
+        };
+        const resp = await apiPost("addFeeRecord", { ...item, file: filePayload, folderCategory: "FeeReceipts" });
+        if (resp && resp.fileUrl) item.docUrl = resp.fileUrl;
+        db.fees.unshift(item);
+        saveLocalDb(); renderAll();
+        logActivity("Fees", `${item.voucherId} (${item.rollNo})`, `${item.status} • PKR ${item.paidAmount}/${item.totalAmount}`);
+        e.target.reset();
+        showGlobalAlert("success", `Fee voucher ${item.voucherId} recorded.`);
+      } catch (err) {
+        showGlobalAlert("error", err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "Save Fee Record & Receipt";
+      }
+    });
+
+    function renderFees() {
+      const q = document.getElementById("feSearchInput").value.trim().toLowerCase();
+      const st = document.getElementById("feStatusFilter").value;
+      const list = db.fees.filter((f) => {
+        const mQ = !q || [f.rollNo, f.name, f.voucherId, f.refNo].some((v) => String(v || "").toLowerCase().includes(q));
+        return mQ && (st === "ALL" || f.status === st);
+      });
+      const tbody = document.getElementById("feesTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:16px;">No fee records found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((f) => {
+        const due = Math.max(0, (Number(f.totalAmount) || 0) - (Number(f.paidAmount) || 0));
+        const cls = f.status === "Paid" ? "ok" : f.status === "Partial" ? "warn" : "bad";
+        return `
+          <tr>
+            <td><strong>${esc(f.voucherId)}</strong></td>
+            <td><strong>${esc(f.name)}</strong><br><span style="color:var(--muted);font-size:0.75rem;">${esc(f.rollNo)}</span></td>
+            <td>${esc(f.feeType)}</td>
+            <td>Total: ${Number(f.totalAmount).toLocaleString()}<br>Paid: <strong>${Number(f.paidAmount).toLocaleString()}</strong> | Due: ${due.toLocaleString()}</td>
+            <td>${esc(f.refNo)}</td>
+            <td>${renderDocBadge(f.docUrl, f.docName)}</td>
+            <td><span class="badge ${cls}">${esc(f.status)}</span></td>
+            <td><button type="button" class="btn-secondary btn-sm" onclick="markFeePaid('${esc(f.voucherId)}')">Mark Full Paid</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.markFeePaid = async function(voucherId) {
+      let target = null;
+      db.fees = db.fees.map((f) => {
+        if (f.voucherId === voucherId) {
+          target = { ...f, paidAmount: f.totalAmount, status: "Paid" };
+          return target;
+        }
+        return f;
+      });
+      saveLocalDb(); renderAll();
+      if (target) {
+        logActivity("Fees", voucherId, `Cleared full PKR ${target.totalAmount}`);
+        await apiPost("updateFeeStatus", target);
+      }
+    };
+    document.getElementById("feSearchInput").addEventListener("input", renderFees);
+    document.getElementById("feStatusFilter").addEventListener("change", renderFees);
+
+    // ==================== 5. LEAVE MANAGEMENT (CONNECTED TO track.html) ====================
+    document.getElementById("adminLeaveForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("lvSubmitBtn");
+      btn.disabled = true; btn.textContent = "Submitting Leave...";
+      try {
+        const filePayload = await readFileAsPayload(document.getElementById("lvDocFile"));
+        const item = {
+          trackingId: "LV-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000),
+          role: document.getElementById("lvRole").value,
+          name: document.getElementById("lvName").value.trim(),
+          applicantId: document.getElementById("lvId").value.trim().toUpperCase(),
+          deptOrSem: document.getElementById("lvDept").value.trim(),
+          leaveType: document.getElementById("lvType").value,
+          phone: document.getElementById("lvPhone").value.trim(),
+          fromDate: document.getElementById("lvFrom").value,
+          toDate: document.getElementById("lvTo").value,
+          reason: document.getElementById("lvReason").value.trim(),
+          docName: filePayload ? filePayload.fileName : "",
+          docUrl: filePayload ? "Local-Attached" : "",
+          status: "Pending",
+          adminRemark: "Submitted via Admin Office",
+          submittedAt: pktNow()
+        };
+        const resp = await apiPost("submitLeave", { ...item, file: filePayload, folderCategory: "LeaveDocs" });
+        if (resp && resp.fileUrl) item.docUrl = resp.fileUrl;
+        db.leaves.unshift(item);
+        saveLocalDb(); renderAll();
+        logActivity("Leaves", `${item.trackingId} (${item.role})`, `${item.name} • ${item.leaveType}`);
+        e.target.reset();
+        showGlobalAlert("success", `Leave created. Tracking ID: <strong>${item.trackingId}</strong>`);
+      } catch (err) {
+        showGlobalAlert("error", err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "Submit & Generate Tracking ID";
+      }
+    });
+
+    document.querySelectorAll(".sub-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".sub-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        leaveRoleFilter = btn.getAttribute("data-lvrole");
+        renderLeaves();
+      });
+    });
+
+    function renderLeaves() {
+      const list = db.leaves.filter((l) => leaveRoleFilter === "ALL" || l.role === leaveRoleFilter);
+      const tbody = document.getElementById("leavesTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:16px;">No leave applications in this view.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((l) => {
+        const cls = l.status === "Approved" ? "ok" : l.status === "Rejected" ? "bad" : "warn";
+        const roleBadge = l.role === "Faculty" ? `<span class="badge warn">Faculty</span>` : `<span class="badge ok">Student</span>`;
+        return `
+          <tr>
+            <td><strong>${esc(l.trackingId)}</strong><br><span style="font-size:0.72rem;color:var(--muted);">${esc(l.submittedAt || "")}</span></td>
+            <td>${roleBadge}<br><strong>${esc(l.name)}</strong><br><span style="font-size:0.75rem;color:var(--muted);">ID: ${esc(l.applicantId)} • ${esc(l.phone)}</span></td>
+            <td>${esc(l.deptOrSem)}</td>
+            <td><strong>${esc(l.leaveType)}</strong><br><span style="font-size:0.76rem;">${esc(fmtDate(l.fromDate))} → ${esc(fmtDate(l.toDate))}</span></td>
+            <td><div style="max-width:210px;font-size:0.78rem;margin-bottom:4px;">${esc(l.reason)}</div>${renderDocBadge(l.docUrl, l.docName)}</td>
+            <td><span class="badge ${cls}">${esc(l.status)}</span><br><span style="font-size:0.74rem;color:var(--muted);">${esc(l.adminRemark || "—")}</span></td>
+            <td>
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <button type="button" class="btn-secondary btn-sm" onclick="decideLeave('${esc(l.trackingId)}','Approved')">Approve</button>
+                <button type="button" class="btn-secondary btn-sm btn-danger" onclick="decideLeave('${esc(l.trackingId)}','Rejected')">Reject</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.decideLeave = async function(trackingId, newStatus) {
+      const remark = prompt(`Enter Admin Remark for ${trackingId} (${newStatus}):`, newStatus === "Approved" ? "Approved. Ensure duty/class handover." : "Rejected. Contact Admin Office.");
+      if (remark === null) return;
+      let target = null;
+      db.leaves = db.leaves.map((l) => {
+        if (l.trackingId === trackingId) {
+          target = { ...l, status: newStatus, adminRemark: remark.trim() || newStatus };
+          return target;
+        }
+        return l;
+      });
+      saveLocalDb(); renderAll();
+      if (target) {
+        logActivity("Leaves", trackingId, `${newStatus} — "${target.adminRemark}"`);
+        await apiPost("updateLeaveStatus", target);
+        showGlobalAlert("success", `Leave ${trackingId} marked as ${newStatus} and synced to track.html.`);
+      }
+    };
+
+    // ==================== 6. DOCUMENT VAULT ====================
+    document.getElementById("docVaultForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("dcSubmitBtn");
+      btn.disabled = true; btn.textContent = "Uploading to Google Drive...";
+      try {
+        const filePayload = await readFileAsPayload(document.getElementById("dcFile"));
+        if (!filePayload) throw new Error("Please select a file to upload.");
+        const item = {
+          docId: "DOC-" + Math.floor(1000 + Math.random() * 9000),
+          title: document.getElementById("dcTitle").value.trim(),
+          category: document.getElementById("dcCategory").value,
+          audience: document.getElementById("dcAudience").value,
+          uploadedAt: pktNow(),
+          fileName: filePayload.fileName,
+          fileUrl: "Local-Attached"
+        };
+        const resp = await apiPost("uploadVaultDoc", { ...item, file: filePayload, folderCategory: "DocumentVault" });
+        if (resp && resp.fileUrl) item.fileUrl = resp.fileUrl;
+        db.docs.unshift(item);
+        saveLocalDb(); renderAll();
+        logActivity("Document Vault", item.docId, `${item.title} (${item.audience})`);
+        e.target.reset();
+        showGlobalAlert("success", `Document "${item.title}" uploaded to vault.`);
+      } catch (err) {
+        showGlobalAlert("error", err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "Upload File to Google Drive Vault";
+      }
+    });
+
+    function renderDocs() {
+      const tbody = document.getElementById("docsTableBody");
+      if (!db.docs.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:16px;">No documents uploaded to vault yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = db.docs.map((d) => `
+        <tr>
+          <td><strong>${esc(d.docId)}</strong></td>
+          <td>${esc(d.title)}</td>
+          <td><span class="badge warn">${esc(d.category)}</span></td>
+          <td>${esc(d.audience)}</td>
+          <td>${esc(d.uploadedAt)}</td>
+          <td>${renderDocBadge(d.fileUrl, d.fileName)}</td>
+        </tr>
+      `).join("");
+    }
+
+    // ==================== 7. EXAMS & 8. NOTICES ====================
+    document.getElementById("examForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const item = {
+        id: "EX-" + Math.floor(100 + Math.random() * 900),
+        subject: document.getElementById("exSubject").value.trim(),
+        semester: document.getElementById("exSemester").value,
+        type: document.getElementById("exType").value,
+        date: document.getElementById("exDate").value,
+        venue: document.getElementById("exVenue").value.trim(),
+        faculty: document.getElementById("exFaculty").value.trim() || "NLIN Faculty"
+      };
+      db.exams.unshift(item);
+      saveLocalDb(); renderAll();
+      logActivity("Exams", item.subject, `${item.semester} • ${item.date}`);
+      e.target.reset();
+      await apiPost("addExam", item);
+      showGlobalAlert("success", "Schedule published to track.html.");
+    });
+
+    function renderExams() {
+      const tbody = document.getElementById("examsTableBody");
+      if (!db.exams.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:16px;">No exams scheduled yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = db.exams.map((ex) => `
+        <tr>
+          <td><strong>${esc(fmtDate(ex.date))}</strong></td>
+          <td>${esc(ex.subject)}</td>
+          <td>${esc(ex.semester)}</td>
+          <td><span class="badge warn">${esc(ex.type)}</span></td>
+          <td>${esc(ex.venue)}</td>
+          <td>${esc(ex.faculty)}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("noticeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const item = {
+        id: "NT-" + Math.floor(100 + Math.random() * 900),
+        title: document.getElementById("ntTitle").value.trim(),
+        audience: document.getElementById("ntAudience").value,
+        priority: document.getElementById("ntPriority").value,
+        body: document.getElementById("ntBody").value.trim(),
+        date: pktNow()
+      };
+      db.notices.unshift(item);
+      saveLocalDb(); renderAll();
+      logActivity("Notices", item.title, `Audience: ${item.audience} | ${item.priority}`);
+      e.target.reset();
+      await apiPost("addNotice", item);
+      showGlobalAlert("success", "Official notice published.");
+    });
+
+    function renderNotices() {
+      const box = document.getElementById("noticesListContainer");
+      if (!db.notices.length) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:0.85rem;">No notices posted yet.</p>`;
+        return;
+      }
+      box.innerHTML = db.notices.map((n) => {
+        const cls = n.priority === "Urgent" ? "bad" : n.priority === "Clinical" ? "warn" : "ok";
+        return `
+          <div class="notice-card">
+            <div class="notice-top">
+              <strong>${esc(n.title)}</strong>
+              <div style="display:flex;gap:6px;">
+                <span class="badge warn">${esc(n.audience || "All")}</span>
+                <span class="badge ${cls}">${esc(n.priority)}</span>
+              </div>
+            </div>
+            <p style="font-size:0.85rem;margin-bottom:6px;">${esc(n.body)}</p>
+            <div style="font-size:0.74rem;color:var(--muted);">Posted: ${esc(n.date)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== HELPERS & EXPORTS ====================
+    function renderDocBadge(url, name) {
+      if (!url && !name) return `<span style="color:var(--muted);font-size:0.75rem;">No file</span>`;
+      if (url && url.startsWith("http")) {
+        return `<a href="${esc(url)}" target="_blank" rel="noopener" class="doc-link">View Doc ↗</a>`;
+      }
+      return `<span class="badge ok">${esc(name || "Attached")}</span>`;
+    }
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCsv(filename, rows, cols) {
+      const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
+      downloadFile(filename, csv, "text/csv;charset=utf-8;");
+    }
+
+    document.getElementById("exportStudentsCsvBtn").addEventListener("click", () => exportCsv("NLIN_Students.csv", db.students, ["rollNo", "name", "fatherName", "semester", "phone", "cnic", "cgpa", "status", "docUrl"]));
+    document.getElementById("exportFacultyCsvBtn").addEventListener("click", () => exportCsv("NLIN_Faculty.csv", db.faculty, ["facultyId", "name", "designation", "department", "qualification", "phone", "status", "docUrl"]));
+    document.getElementById("exportFeesCsvBtn").addEventListener("click", () => exportCsv("NLIN_Fees.csv", db.fees, ["voucherId", "rollNo", "name", "feeType", "totalAmount", "paidAmount", "status", "refNo", "docUrl"]));
+    document.getElementById("exportLeavesCsvBtn").addEventListener("click", () => exportCsv("NLIN_Leaves.csv", db.leaves, ["trackingId", "role", "applicantId", "name", "deptOrSem", "leaveType", "fromDate", "toDate", "status", "adminRemark", "docUrl"]));
+    document.getElementById("exportFullBackupBtn").addEventListener("click", () => downloadFile("NLIN_Full_CMS_Backup.json", JSON.stringify(db, null, 2), "application/json"));
+
+    function esc(v) {
+      return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function fmtDate(v) {
+      if (!v) return "—";
+      const s = String(v);
+      if (s.includes("T") && !isNaN(Date.parse(s))) return new Date(s).toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" });
+      return s;
+    }
+
+    function renderAll() {
+      updateKpis();
+      renderStudents();
+      renderFaculty();
+      renderFees();
+      renderLeaves();
+      renderDocs();
+      renderExams();
+      renderNotices();
+      renderActivityLog();
+    }
+
+    renderAll();
+    if (isUrlReady()) {
+      setConnBadge(true, "Google Sheet Connected");
+      if (sessionStorage.getItem(KEYS.unlocked) === "1") syncAllFromGoogleSheet();
+    } else {
+      setConnBadge(false, "Set Sheet URL");
+    }
+  </script>
+</body>
+</html>
